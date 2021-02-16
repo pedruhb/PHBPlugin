@@ -18,7 +18,8 @@ public class SistemaMencao  {
         String mensagem = event.chatMessage.getMessage();
         Integer roomid = event.habbo.getHabboInfo().getCurrentRoom().getId();
         Integer rank = event.habbo.getHabboInfo().getRank().getId();
-        Integer rankmencaostaff = 10;
+        Integer rankmencaostaff = Integer.valueOf(Emulator.getConfig().getValue("phbplugin.mencao.staff.minrank"));
+        Integer rankmencaoeveryone = Integer.valueOf(Emulator.getConfig().getValue("phbplugin.mencao.everyone.minrank"));
 
         /// Sistema de resposta de menção
         if(event.habbo.getHabboStats().cache.contains("respondermencao")){
@@ -83,7 +84,7 @@ public class SistemaMencao  {
                 String json = CreateJson.toString();
                 */
 
-                if (rank > rankmencaostaff && para.toLowerCase().equals("everyone")) {
+                if (rank > rankmencaoeveryone && para.toLowerCase().equals("everyone")) {
                     //PHBPlugin.sendJsonForAll(json);
                     //WebSocketManager.getInstance().getClientManager().broadcastMessage(enviar);
                     PHBPlugin.sendWSForAll(enviar);

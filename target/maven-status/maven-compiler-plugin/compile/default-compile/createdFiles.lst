@@ -1,5 +1,4 @@
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectFreezeUserEffect$JsonData.class
-com\eu\habbo\phbplugin\wireds\effects\WiredEffectUserTeleportUserToFurni$JsonData.class
 com\eu\habbo\phbplugin\utils\JsonFactory.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\PingComposer.class
 com\eu\habbo\phbplugin\override_packets\outgoing\OverrideUserProfileComposer.class
@@ -89,7 +88,6 @@ com\eu\habbo\phbplugin\commands\GiveCreditsCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\PuxarCommand.class
 com\eu\habbo\phbplugin\commands\SetRoomAsPublicRoomCommand.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\HelloWorldComposer.class
-com\eu\habbo\phbplugin\wireds\effects\WiredEffectUserTeleportUserToFurni.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserHanditem.class
 com\eu\habbo\phbplugin\websockets\incoming\common\SSOTicketEvent.class
 com\eu\habbo\phbplugin\eventloader\LoadPlayerCommands.class
@@ -97,7 +95,6 @@ com\eu\habbo\phbplugin\mencao\SistemaMencao.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\ImageComposer.class
 com\eu\habbo\phbplugin\wireds\WiredHandler.class
 com\eu\habbo\phbplugin\websockets\incoming\common\EmpurrarCommand$JSONEmpurrarCommand.class
-com\eu\habbo\phbplugin\wireds\effects\WiredEffectUserTeleportUserToFurni$1.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectUserWalkToFurni.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserHanditem$1.class
 com\eu\habbo\phbplugin\websockets\incoming\common\AbracarCommand$JSONAbracarCommand.class

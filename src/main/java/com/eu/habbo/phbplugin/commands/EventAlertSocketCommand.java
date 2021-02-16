@@ -50,8 +50,10 @@ public class EventAlertSocketCommand extends Command
         }
 
         /// Abre o quarto
-        gameClient.getHabbo().getHabboInfo().getCurrentRoom().setState(RoomState.OPEN);
-        gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_abrirquarto.ok"));
+        if(Integer.valueOf(Emulator.getConfig().getValue("phbplugin.eventalert.abrirquarto.enabled")) == 1) {
+            gameClient.getHabbo().getHabboInfo().getCurrentRoom().setState(RoomState.OPEN);
+            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_abrirquarto.ok"));
+        }
 
         /// Envia o alerta
         PHBPlugin.sendWSForAllEvent(new EventAlert(Emulator.getTexts().getValue("commands.text.cmd_eventalert.titulo"),
@@ -77,8 +79,10 @@ public class EventAlertSocketCommand extends Command
 
 
         /// Fecha quarto
-        gameClient.getHabbo().whisper( Emulator.getTexts().getValue("commands.text.cmd_eventalert.roomclose"));
-        FechaQuarto(gameClient.getHabbo());
+        if(Integer.valueOf(Emulator.getConfig().getValue("phbplugin.eventalert.fecharquarto.enabled")) == 1) {
+            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_eventalert.roomclose"));
+            FechaQuarto(gameClient.getHabbo());
+        }
 
         /*
         /// Sistema antigo de fakesocket
@@ -110,7 +114,7 @@ public class EventAlertSocketCommand extends Command
                         return;
                     } else {
                         runtask = true;
-                        Emulator.getThreading().run(this, 12 * 1000);
+                        Emulator.getThreading().run(this, Integer.valueOf(Emulator.getConfig().getValue("phbplugin.eventalert.fecharquarto.tempo")) * 1000);
                     }
             }});
     }

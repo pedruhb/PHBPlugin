@@ -14,6 +14,7 @@ public class LoadConfig {
 
             Emulator.getConfig().register("fun.cmd_hug.enable", "9");
 
+
             Emulator.getConfig().register("commands.option.cmd_loteria.contar", "contar");
             Emulator.getConfig().register("commands.option.cmd_loteria.premiar", "premiar");
             Emulator.getConfig().register("commands.option.cmd_loteria.lista", "lista");
@@ -22,6 +23,8 @@ public class LoadConfig {
 
             Emulator.getConfig().register("commands.cmd_premiar.badge.prefix", "NVLL");
             Emulator.getConfig().register("commands.cmd_premiar.badge.max", "100");
+            Emulator.getConfig().register("commands.cmd_premiar.remove.old.badge", "0");
+            Emulator.getConfig().register("commands.cmd_premiar.seasonal.id", "103");
 
             Emulator.getConfig().register("interaction.arca.seasonal.id", "103");
 
@@ -39,6 +42,21 @@ public class LoadConfig {
             Emulator.getConfig().register("commands.cooldown.time.empurrar", "5");
 
             Emulator.getConfig().register("commands.coloradd.imagelink", "https://i.imgur.com/8XdXPZ8.png");
+
+            Emulator.getConfig().register("phbplugin.mencao.staff.minrank", "10");
+            Emulator.getConfig().register("phbplugin.mencao.everyone.minrank", "10");
+
+            Emulator.getConfig().register("phbplugin.eventalert.fecharquarto.tempo", "12");
+            Emulator.getConfig().register("phbplugin.eventalert.abrirquarto.enabled", "1");
+            Emulator.getConfig().register("phbplugin.eventalert.fecharquarto.enabled", "1");
+
+            Emulator.getConfig().register("phbplugin.habboair.alertaincompativel.enabled", "1");
+            Emulator.getConfig().register("phbplugin.habboair.prefixsso", "SSO");
+
+            Emulator.getConfig().register("phbplugin.comprasltd.alert.enabled", "1");
+
+            Emulator.getConfig().register("phbplugin.peak.enabled", "1");
+            Emulator.getConfig().register("phbplugin.peak.time", "5");
 
 
         } catch (Exception ex) {

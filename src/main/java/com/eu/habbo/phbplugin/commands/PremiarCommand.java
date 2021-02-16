@@ -6,11 +6,19 @@ import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.rooms.RoomUnitEffect;
 import com.eu.habbo.habbohotel.users.Habbo;
+import com.eu.habbo.habbohotel.users.HabboBadge;
+import com.eu.habbo.habbohotel.users.inventory.BadgesComponent;
 import com.eu.habbo.messages.ServerMessage;
 import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertComposer;
 import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertKeys;
+import com.eu.habbo.messages.outgoing.inventory.InventoryBadgesComposer;
+import com.eu.habbo.messages.outgoing.inventory.InventoryItemsComposer;
+import com.eu.habbo.messages.outgoing.inventory.InventoryRefreshComposer;
+import com.eu.habbo.messages.outgoing.users.UserBadgesComposer;
 import com.eu.habbo.plugin.events.users.UserKickEvent;
 import gnu.trove.map.hash.THashMap;
+import gnu.trove.map.hash.TIntObjectHashMap;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.Map;
@@ -85,13 +93,20 @@ public class PremiarCommand extends Command {
             /// Dá emblema para usuário
             String NovoEmblema = prefixoemblema + (game_level + 1);
             if((game_level+1) <= Integer.parseInt(Emulator.getConfig().getValue("commands.cmd_premiar.badge.max"))) {
-                ///habbo.getInventory().getBadgesComponent().removeBadge(prefixoemblema+game_level); /// remove emblema anterior
+
+                /// Remove emblema antigo do usuário
+                if(Integer.parseInt(Emulator.getConfig().getValue("commands.cmd_premiar.remove.old.badge")) == 1){
+                    if(habbo.getInventory().getBadgesComponent().hasBadge(prefixoemblema+game_level)){
+                        BadgesComponent.deleteBadge(habbo.getHabboInfo().getUsername(), prefixoemblema+game_level);
+                    }
+                }
+
                 habbo.addBadge(NovoEmblema);
             }
 
             /// Dá moedas para o usuário
             habbo.giveCredits(creditos); /// Créditos
-            habbo.givePoints(103,gotw); /// Gotw
+            habbo.givePoints(Integer.parseInt(Emulator.getConfig().getValue("commands.cmd_premiar.seasonal.id")),gotw); /// Gotw
             habbo.givePoints(5, diamantes); /// Diamantes
             habbo.givePoints(0,duckets); // Duckets
 
