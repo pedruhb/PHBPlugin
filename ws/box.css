@@ -1,0 +1,636 @@
+
+body {
+    font-family: Ubuntu,-apple-system,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;
+}
+
+body {
+    font-family: 'normal';
+    overflow: hidden;
+}
+
+@font-face {
+    font-family: 'normal';
+    src: url('power.woff2');
+}
+
+@font-face {
+    font-family: 'habbofont';
+    src: url('habbfont.woff2');
+}
+
+.ne1 {
+    position: fixed;
+    z-index: 999999999;
+    left: -1000px;
+    background: #3D3D3D;
+    width: 430px;
+    height: calc(100% - 50px);
+    top: 0;
+}
+.ne2 {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 355px 115px 0;
+    border-color: #3d3d3d transparent transparent transparent;
+    right: -100px;
+}
+.ne3 {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 140px 0 140px 55px;
+    border-color: transparent transparent transparent #232323;
+    right: -55px;
+    top: 310px;
+}
+.ne4 {
+    position: absolute;
+    cursor: pointer;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 140px 0 140px 55px;
+    border-color: transparent transparent transparent #2f2f2f;
+    right: -42px;
+    top: 310px;
+}
+.ne5 {
+    position: absolute;
+    height: 25px;
+    width: 25px;
+    background: url("../img/bienvenue.png") -95px -49px;
+    left: -45px;
+    top: -13px;
+}
+.ne6 {
+    position: absolute;
+    height: 37px;
+    width: 113px;
+    background: #2f2f2f;
+    border-radius: 9px;
+    right: -50px;
+    top: 20px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(0,0,0,.3);
+}
+.ne7 {
+    position: absolute;
+    width: 84px;
+    height: 25px;
+    background: url("../img/bienvenue.png") -4px -61px;
+    left: 17px;
+    top: 7px;
+}
+.ne8 {
+    position: absolute;
+    height: calc(100% - 110px);
+    width: 374px;
+    overflow: auto;
+    top: 90px;
+    left: 20px;
+    padding-right: 10px;
+    overflow-x: hidden;
+}
+.ne9 {
+    font-family:normal;
+    position: relative;
+    font-size: 220%;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    color: #fff;
+}
+.ne30 {
+    position: relative;
+    cursor: pointer;
+    margin-bottom: 25px;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 8px;
+    width: 100%;
+}
+.ne30 {
+    position: relative;
+    cursor: pointer;
+    margin-bottom: 25px;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 8px;
+    width: 100%;
+}
+.ne25 {
+    position: relative;
+    cursor: pointer;
+    margin-bottom: 25px;
+    height: 160px;
+    border-radius: 8px;
+    width: 100%;
+    background: #00aef0;
+}
+.ne26 {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+.ne27 {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+.ne28 {
+    position: absolute;
+    padding: 7px;
+    width: calc(100% - 14px);
+    color: #fff;
+    bottom: 10px;
+    background: rgba(0,0,0,.5);
+    font-size: 120%;
+    font-family:normal;
+}
+.ne29 {
+    position: absolute;
+    height: 53px;
+    top: -15px;
+    right: 10px;
+    width: 45px;
+    background: url("https://www.habbocity.me/app/assets/img/bienvenue.png?5g5g") -3px -4px;
+    font-size: 120%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.ne8::-webkit-scrollbar{width:6px}
+.ne8::-webkit-scrollbar-track{background:0 0}
+.ne8::-webkit-scrollbar-thumb{background:#d2d2d2;border-radius:6px}
+
+
+:focus {
+    outline: 0;
+}
+.list_txt {overflow:auto; width: 431px; height:302px;}
+.youtube {border: none; }
+.youtube_frame{    background: #444;
+    float: left;
+    width: 431px;
+    height: 302px;
+    margin-top: 0px;
+    margin-left: 5px;
+    margin-right: 9px;}
+    .list_musica {     overflow: auto;
+        width: 300px;
+        height: 274px;
+        margin-top: 12px;
+        float: left; }
+        .box_musica {background: url(https://i.imgur.com/O06SkYH.png);height: 42px; }
+
+        .txt_1 {padding: 3px 0px 1px 8px; margin-top: 3px;}
+        .txt_2 {font-size: 13px; color: #666; margin-top: -2px; float: left;}
+
+
+        .illumina-box::-webkit-scrollbar {
+            width: 17px;
+        }
+        .illumina-box::-webkit-scrollbar-track {
+            background: url(https://i.imgur.com/EhAxTRS.png);
+            border: 1px solid #000;
+            border-radius: 4px;
+
+        }
+        .illumina-box::-webkit-scrollbar-thumb {
+            background: url(https://i.imgur.com/GJ60rOw.png);
+            border: 2px solid #000;
+            margin-top: 15px;
+            height: 7px;
+            border-radius: 5px;
+        }
+        .illumina-box::-webkit-scrollbar-thumb:hover {
+
+        }
+
+
+        .fullscreen-alert {
+            color:#ffffff;
+            display: none;
+            width: 100%;
+            height: 100%;
+            z-index: 8805;
+            position: absolute;
+            background-color: rgba(0,0,0,.85);
+        }
+
+
+        .fullscreen-alert-content {
+         position: relative;
+         top: 50%;
+         left: 50%;
+         -webkit-transform: translate(-50%,-50%);
+         -moz-transform: translate(-50%,-50%);
+         -ms-transform: translate(-50%,-50%);
+         -o-transform: translate(-50%,-50%);
+         transform: translate(-50%,-50%);
+         text-align: center;
+     }
+
+
+     .fullscreen-alert-content h1 {
+        color: #77bfe1;
+        font-size: 28px;
+    }
+
+
+    .fullscreen-alert-icon {
+        color: #fff;
+        margin-bottom: 5px;
+    }
+
+    .fullscreen-alert-line{
+        width: 25%;
+        margin: 5px auto;
+        border-top: 1px solid rgba(119,191,225,.35);
+    }
+
+    .fullscreen-alert-msg{
+        color: #ffffff;
+        position: relative;
+        max-height: 450px;
+        overflow-y: auto;
+    }
+
+
+    .fullscreen-alert-button{
+        color: #fff;
+        background-color: #047c42;
+        width: 40px;
+        height: 40px;
+        border-radius: 32px;
+        box-shadow: inset 2px 2px 0 #8eda55, inset 2px -2px 0 #8eda55, inset -2px 2px 0 #8eda55, inset -2px -2px 0 #8eda55;
+        font-size: 18px;
+        line-height: 40px;
+        text-align: center;
+        text-shadow: 1px 1px 0 rgba(0,0,0,.7);
+        margin: 0 auto;
+        cursor: pointer;
+    }
+
+
+
+
+    .illumina-box {
+        background-color: #e2e2e2;
+        border-radius: 5px;
+        box-shadow: 0 0 20px rgba(0,0,0,.7), 0 0 0 1px #000;
+        border-top: 2px solid #fff;
+        border-bottom: 2px solid #3D3D3D;
+        padding: 10px;
+        margin: auto;
+        position: absolute;
+        z-index: 8801;
+        word-wrap: break-word;
+    }
+
+
+    .illumina-box span {
+        font-size: 12px;
+    }
+
+
+    .center {
+        text-align: center;
+    }
+
+    .illumina-box input[type="text"] {
+        background-color: #e2e2e2;
+        border-radius: 5px;
+        box-shadow: 0 0 0 1px #7a7a7a;
+        border: none;
+        border-top: 2px solid #fff;
+        border-bottom: 2px solid #d3d3d3;
+        padding: 8px;
+        margin: 4px 8px 0 auto;
+        display: block;
+        cursor: text;
+        width: 92%;
+    }
+
+
+    .illumina-box button {
+        box-shadow: 0 0 0 1px #7a7a7a;
+        padding: 3px 8px;
+        border-radius: 4px;
+        position: relative;
+        box-sizing: border-box;
+        border: none;
+        margin-top: 25px;
+        border-top: 2px solid #fff;
+        border-bottom: 2px solid #d3d3d3;
+        cursor: pointer;
+    }
+
+
+
+    .illumina-box-title {
+        font-family: Arial, serif;
+        font-size: .68em;
+        font-weight: 700;
+        color: #0b0b0b;
+        padding: 5px;
+        margin-top: -6px;
+        margin-bottom: 5px;
+        text-align: left;
+    }
+
+    .illumina-button-minimize {
+        background-image: url("../img/illumina-minimize.png");
+        width: 20px;
+        height: 20px;
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        cursor: pointer;
+    }
+
+    .illumina-button-add {
+        background-image: url("../img/illumina-add.png");
+        width: 20px;
+        height: 20px;
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        cursor: pointer;
+    }
+
+    .illumina-button-close {
+        background-image: url("../img/illumina-close.png");
+        width: 20px;
+        height: 20px;
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        cursor: pointer;
+    }
+
+
+    /*INVITE CARD*/
+    body {
+        overflow: hidden;
+    }
+
+    .lateral-card {
+        overflow: hidden;
+        z-index: 897;
+        display: none;
+        position: absolute;
+        width: 15%;
+        top: 195px;
+        left: 85%;
+        border-radius: 10px 0 0 10px;
+        background-color: #3d3d3d;
+        float: right;
+    }
+
+    .lateral-card .close{
+        width: 20px;
+        height: 100%;
+        display: block;
+        border-radius: 10px 0 0 10px;
+        position: inherit;
+        z-index: 899;
+        cursor: pointer;
+        background: #2a2924 url("../img/lateral-card-close.png") no-repeat center center;
+    }
+
+    .lateral-card .image{
+        width: 100%;
+        height: 75px;
+        display: block;
+        z-index: 898;
+        max-height: calc(100% - 600px);
+        border-radius: 10px 0 0 10px;
+        position: relative;
+        cursor: pointer;
+        border-bottom: solid #2a2924 1px;
+        background-size: 20%;
+        background: url("../img/test-image.png") center center;
+
+    }
+
+    .lateral-card .content{
+        margin-left: 25px;
+        position: relative;
+        height: 45%;
+        color: #ffffff;
+    }
+
+    .lateral-card .content h4{
+        margin-top: 5px;
+        margin-bottom: 0;
+        margin-right: 10px;
+        text-align: center;
+    }
+
+    .lateral-card hr{
+        width: calc(100% + 25px);
+        margin-left: -25px;
+        border: solid #2a2924 0.5px;
+        margin-bottom: 0;
+
+    }
+
+    .lateral-card .content p{
+        margin-top: 0;
+        text-align: center;
+        word-break: keep-all;
+        margin-bottom: 0;
+        height: 75%;
+    }
+
+
+    .lateral-card  .button{
+        width: calc(100% - 20px);
+        color: #ffffff;
+        cursor: pointer;
+        display: inline-block;
+        position: relative;
+        margin-top: 10px;
+        margin-left: 20px;
+        font-size: large;
+        padding: 5%;
+        text-decoration: none;
+        background-color: #2a2924;
+
+    }
+
+
+    #notifcontainer{position:fixed;display:none;width:350px;top:120px;max-height:calc(100% - 20px);left:0;z-index:9999999999}
+    .notifelement{position:absolute;border-radius:10px;width:220px;left:-500px;margin-bottom:20px;padding-bottom: 55px;background: rgba(39, 39, 39, 0.75);-webkit-box-shadow:0 0 57px 0 rgba(0,0,0,.39);-moz-box-shadow:0 0 57px 0 rgba(0,0,0,.39);box-shadow:0 0 57px 0 rgba(0,0,0,.39);}
+   
+#ntf1 {
+    position: relative;
+    left: 10px;
+    border-bottom: 2px solid #1f1f1f21;
+    width: calc(100% - 30px);
+    height: 46px;
+}
+
+#ntf2 {
+    position: absolute;
+    width: 36px;
+    top: 10px;
+    height: 28px;
+    background: url(https://images.habbografx.me/1613096660.png) -162px -222px;
+}
+
+#ntf3 {
+    color: white;
+    position: absolute;
+    font-size: 120%;
+    left: 35px;
+    font-family: 'normal';
+    top: 13px;
+}
+
+#ntf4 {
+    position: relative;
+    font-family: 'habbofont';
+    word-wrap: break-word;
+    font-size: 113%;
+    color: #FFFFFF;
+    width: calc(100% - 30px);
+    left: 15px;
+    margin-top: 10px;
+}
+
+#ntf5 {
+    position: absolute;
+    cursor: pointer;
+    padding: 7px 15px;
+    font-size: 100%;
+    color: #fff;
+    background: #7f7ffb;;
+    bottom: 10px;
+    right: 10px;
+    border-radius: 12px;
+}
+
+#ntf5:hover {
+    opacity: 0.7;
+}
+
+#ntf6 {
+    font-family: 'normal';
+    left: 20px;
+    cursor: pointer;
+    border-radius: 10px;
+    position: absolute;
+    top: -50px;
+    background: #d21108;
+    display: flex;
+    justify-content: center;
+    color: white;
+    height: 40px;
+    align-items: center;
+    width: 220px;
+    font-size: 116%;
+}
+
+#ntf6:hover {
+    background: #ec2f26;
+}
+
+#ntf7 {
+    position: absolute;
+    height: 12px;
+    top: 11px;
+    left: 12px;
+    width: 12px;
+    background: url(https://images.habbografx.me/1613096711.png) -21px -1px;
+}
+
+#ntf8 {
+    position: absolute;
+    height: 17px;
+    top: 8px;
+    left: 9px;
+    width: 19px;
+    background: url(https://images.habbografx.me/1613096711.png) -1px -1px;
+}
+
+#ntf9 {
+    position: absolute;
+    cursor: pointer;
+    padding: 7px 15px;
+    border: 2px solid rgb(21, 20, 20, 0.08);
+    font-size: 100%;
+    color: #c74646;
+    background: #1b1b1bcf;
+    bottom: 10px;
+    left: 10px;
+    border-radius: 12px;
+    height: 14px;
+    width: 0px;
+}
+
+#ntf10 {
+    position: absolute;
+    height: 16px;
+    top: 5px;
+    left: 9px;
+    width: 14px;
+    background: url(https://images.habbografx.me/1613096711.png) -34px -1px;
+}
+
+#ntf11 {
+    position: absolute;
+    color: #d0d0d0;
+    font-size: 0%;
+    left: 30px;
+    font-family: 'normal';
+    top: 6px;
+}
+
+#ntf12 {
+    position: absolute;
+    display: none;
+    left: 0px;
+    top: 0;
+    height: 100%;
+    border-radius: 12px;
+    width: 100%;
+    background: white;
+}
+
+#ntf13 {
+    width: calc(100% - 20px);
+    font-family: 'Normal';
+    font-size: 100%;
+    overflow: hidden;
+    padding: 10px;
+    resize: none;
+    border: none;
+    background: transparent;
+    height: 50px;
+    position: absolute;
+}
+
+#ntf13:focus {
+    outline: none;
+}
+
+#ntf14 {
+}
+
+
+input:focus {
+    outline: none;
+}
+
+
+
+body {
+    font-family: normal;
+    overflow: hidden;
+}#hotel13{position:fixed;min-height:370px;width:460px;top:0;left:0;user-select:none;background:rgba(19,32,48,.8);z-index: 99999;top:120px;border-radius:2px}#hotel14{position:relative;width:590px;min-height:275px;left:50%;margin-left:-520px;top:50%;margin-top:45px}#hotel15{position:absolute;left:100px;height:26px;width:26px;background:#ff9248;border-radius:100%;top:5px}#hotel16{position:absolute;height:20px;width:9px;left:9px;top:3px}#hotel17{position:absolute;font-size:150%;color:#fff;left:130px;text-transform:uppercase;top:8px;}#hotel18{position:absolute;border-radius:2px;font-size:120%;background:#ff9248;padding:1px 17px 1px 7px;top:-20px;right:110px;color:#fff}#hotel19{position:absolute;left:460px;top:-25px;margin-top:-27px;}#hotel20{position:relative;float:left;height:250px;width:220px;top:80px;overflow:hidden;display:flex;justify-content:center;align-items:center;left:-100px}#hotel21{position:absolute;padding:15px;left:100px;font-size:120%;color:#fff;background:rgba(7,13,20,.5);width:325px;border-radius:7px;top:45px}#hotel22x{text-overflow:ellipsis;word-wrap:break-word;display:-webkit-box;max-height:500px;-webkit-line-clamp:13;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:40px}#hotel22{position:relative;font-size:120%;color:#fff;right:5px;width:355px;border-radius:7px;padding-bottom:60px;margin-left:15px;float:left;margin-top:125px}#hotel23{position:relative;top:0;font-size:85%;left:90px}#hotel24{position:relative;float:left;height:46px;left:-60px;user-select:none;cursor:pointer;padding:0 25px;background:#ad1952;border:3px solid #e97a99;display:flex;justify-content:center;align-items:center;color:#fff;font-size:120%;margin-right:13px;box-shadow:0 3px 0 rgba(0,0,0,.3)}#hotel24:hover{background:#d11f62;border:3px solid #ee99b0}#hotel24:active{border:3px solid #ad1952;background:#ad1952}#hotel25{position:relative;float:left;height:46px;right:60px;user-select:none;cursor:pointer;padding:0 30px;background:#04a057;border:3px solid #bbf699;display:flex;justify-content:center;align-items:center;color:#fff;font-size:120%;box-shadow:0 3px 0 rgba(0,0,0,.3)}

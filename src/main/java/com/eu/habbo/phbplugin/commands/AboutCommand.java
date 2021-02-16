@@ -1,0 +1,53 @@
+package com.eu.habbo.phbplugin.commands;
+
+import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.catalog.CatalogManager;
+import com.eu.habbo.habbohotel.commands.Command;
+import com.eu.habbo.habbohotel.gameclients.GameClient;
+import com.eu.habbo.habbohotel.users.HabboManager;
+import com.eu.habbo.messages.outgoing.generic.alerts.MessagesForYouComposer;
+
+import java.util.Collections;
+import java.util.concurrent.TimeUnit;
+
+
+public class AboutCommand extends Command {
+    public AboutCommand() {
+        super(null, new String[]{"about", "info", "online", "server", "onlines"});
+    }
+
+    @Override
+    public boolean handle(GameClient gameClient, String[] params) {
+
+        Emulator.getRuntime().gc();
+
+        int seconds = Emulator.getIntUnixTimestamp() - Emulator.getTimeStarted();
+        int day = (int) TimeUnit.SECONDS.toDays(seconds);
+        long hours = TimeUnit.SECONDS.toHours(seconds) - (day * 24);
+        long minute = TimeUnit.SECONDS.toMinutes(seconds) - (TimeUnit.SECONDS.toHours(seconds) * 60);
+        long second = TimeUnit.SECONDS.toSeconds(seconds) - (TimeUnit.SECONDS.toMinutes(seconds) * 60);
+
+        String message = "<b>Arcturus Morningstar + PHBPlugin</b>\r\n";
+
+        if (Emulator.getConfig().getBoolean("info.shown", true)) {
+            message += "<b>Estatísticas do hotel</b>\r" +
+                    "- Usuários online: " + Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "\r" +
+                    "- Quartos ativos: " + Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size() + "\r" +
+                    "- Loja:  " + Emulator.getGameEnvironment().getCatalogManager().catalogPages.size() + " páginas com " + CatalogManager.catalogItemAmount + " items. \r" +
+                    "- Mobis: " + Emulator.getGameEnvironment().getItemManager().getItems().size() + " definições de items" + "\r" +
+                    "\n" +
+                    "<b>Estatísticas do servidor</b>\r" +
+                    "- Uptime: " + day + (day > 1 ? " dias, " : " dia, ") + hours + (hours > 1 ? " horas, " : " hora, ") + minute + (minute > 1 ? " minutos, " : " minuto, ") + second + (second > 1 ? " segundos!" : " segundo!") + "\r" +
+                    "- Uso de RAM: " + (Emulator.getRuntime().totalMemory() - Emulator.getRuntime().freeMemory()) / (1024 * 1024) + "/" + (Emulator.getRuntime().freeMemory()) / (1024 * 1024) + "MB\r" +
+                    "- Núcleos do processador: " + Emulator.getRuntime().availableProcessors() + "\r" +
+                    "- Memória total: " + Emulator.getRuntime().maxMemory() / (1024 * 1024) + "MB" + "\r\n";
+        }
+
+        message += "\r" +
+
+                "<b>Obrigado por usar Arcturus. Relate problemas no fórum http://arcturus.wf \r\r" +
+                "    - O General";
+        gameClient.getHabbo().alert(message);
+        return true;
+    }
+}

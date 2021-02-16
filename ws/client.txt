@@ -1,0 +1,19 @@
+<div id="youtube-player" style="z-index:9999999"></div>
+<div id="twitch-player" style="z-index:9999999"></div>
+<div id="img-container" style="z-index:9999999"></div>
+<div id="pornhub-player" style="z-index:9999999"></div>
+<div id="facebook-player" style="z-index:9999999"></div>
+<div id="xvideos-player" style="z-index:9999999"></div>
+<div id="spotify-player" style="z-index:9999999"></div>
+<div id="notifcontainer" style="display: block;top: 68px;z-index: 12222;"> </div>
+<div id="tv_youtube" style="display: none;">
+	<div class="illumina-box" style="z-index: 999;width: 746px;">
+		<div class="illumina-box-title">&nbsp;</div><div onclick="fechatv()" class="illumina-button-close"></div>
+		<div class="youtube_frame" id="youtube_frame"><div id="fundo_sem_video"><center style="padding-top: 34%;color: white;">Selecione um vídeo para assistir</center></div></div>
+		<div class="list_musica">
+			<div class="scrollbar_txt" id="lista_videos">
+			</div>
+		</div>
+	</div>
+</div>
+<div id="listalerte" style="font-family: normal;"></div>

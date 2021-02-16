@@ -1,0 +1,82 @@
+package com.eu.habbo.phbplugin.eventloader;
+
+import com.eu.habbo.Emulator;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+import com.eu.habbo.phbplugin.PHBPlugin;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+
+public class RegisterCommandsPermissions {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(PHBPlugin.class);
+
+    public static void checkDatabase() {
+        LOGGER.info("[PHB Plugin] - Carregando permissoes...");
+        boolean reloadPermissions = false;
+        reloadPermissions = registerPermission("cmd_slime", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_hug", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_nuke", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_afk", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_tptome", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_superpull", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_superpush", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_eventalert", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_mencionar", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_premiar", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_roomvideo", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_sexo", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_abrirquarto", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_fecharquarto", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_prefixo", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_prefixocor", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_nomecor", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_loteriacomprar", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_loteria", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_hotelvideo", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_eventosoff", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_cataltd", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_givecredits", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_givepoints", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_roompublic", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_emptyphb", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_furnidata", "'0', '1'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_amarrar", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_bater", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_ondeta", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_disablesex", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("acc_hotel.alert.ltd.buy", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("acc_removermobis", "'0', '1'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_hotelimage", "'0', '1'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_roomimage", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_coloradd", "'0', '1'", "1", reloadPermissions);
+
+        if (reloadPermissions)
+        {
+            Emulator.getGameEnvironment().getPermissionsManager().reload();
+        }
+
+    }
+
+    private static boolean registerPermission(String name, String options, String defaultValue, boolean defaultReturn)
+    {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection())
+        {
+            try (PreparedStatement statement = connection.prepareStatement("ALTER TABLE  `permissions` ADD  `" + name +"` ENUM(  " + options + " ) NOT NULL DEFAULT  '" + defaultValue + "'"))
+            {
+                statement.execute();
+                LOGGER.info("[PHB Plugin] - Adicionando permissao para o comando \"" + name +"\"!");
+                return true;
+            }
+        }
+        catch (SQLException e)
+        {}
+
+        return defaultReturn;
+    }
+
+}

@@ -1,0 +1,12 @@
+package com.eu.habbo.phbplugin.websockets.outgoing.common;
+
+import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
+import com.google.gson.JsonPrimitive;
+
+public class EntryRoomComposer extends OutgoingWebMessage {
+
+    public EntryRoomComposer(Integer roomId) {
+        super("entryroom");
+        this.data.add("roomid", new JsonPrimitive(roomId));
+    }
+}
