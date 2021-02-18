@@ -1,9 +1,7 @@
 package com.eu.habbo.phbplugin;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.items.Item;
 import com.eu.habbo.habbohotel.items.ItemInteraction;
-import com.eu.habbo.habbohotel.items.interactions.wired.effects.WiredEffectMoveFurniTo;
 import com.eu.habbo.habbohotel.permissions.PermissionSetting;
 import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.messages.ICallable;
@@ -15,6 +13,9 @@ import com.eu.habbo.phbplugin.eventloader.FurnitureClickedEvent;
 import com.eu.habbo.phbplugin.eventloader.HabboPurchasesCatalogItemEvent;
 import com.eu.habbo.phbplugin.eventloader.OverrideRoomPickupItemEvent;
 import com.eu.habbo.phbplugin.interactiontypes.*;
+import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemHead;
+import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemLegs;
+import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemPlanet;
 import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRequestMarketplaceConfigEvent;
 import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRequestUserProfileEvent;
 import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRequestWearingBadgesEvent;
@@ -43,12 +44,11 @@ import java.util.TimerTask;
 
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
 import gnu.trove.map.hash.THashMap;
-import gnu.trove.procedure.TObjectProcedure;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import static com.eu.habbo.phbplugin.eventloader.loadAll.loadAll;
 import static com.eu.habbo.phbplugin.eventloader.RegisterCommandsPermissions.checkDatabase;
-import static com.eu.habbo.phbplugin.mencao.SistemaMencao.Mencao;
+import static com.eu.habbo.phbplugin.chat.SistemaMencao.Mencao;
 
 public class PHBPlugin extends HabboPlugin implements EventListener {
     public static PHBPlugin INSTANCE = null;
@@ -221,6 +221,12 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_userfreeze_phb", WiredEffectFreezeUserEffect.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_senduservideoimagesocket_phb", WiredEffectSendUserVideoImage.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_closedices_phb", WiredEffectCloseDices.class));
+
+        /// Botem
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_leg", InteractionBotemPlanet.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_head", InteractionBotemHead.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_planet", InteractionBotemLegs.class));
+
     }
 
     public static void sendWSForAll(OutgoingWebMessage enviar) {
@@ -349,6 +355,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
                     event.habbo.getHabboStats().cache.put("nome_cor", set.getString("nome_cor"));
                     event.habbo.getHabboStats().cache.put("event_alert", set.getString("event_alert"));
                     event.habbo.getHabboStats().cache.put("sex_enabled", set.getString("sex_enabled"));
+                    event.habbo.getHabboStats().cache.put("texto_cor", set.getString("texto_cor"));
                 }
             }
         } catch (SQLException e) {

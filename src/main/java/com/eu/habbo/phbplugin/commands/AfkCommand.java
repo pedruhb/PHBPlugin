@@ -19,9 +19,9 @@ import java.util.List;
 import java.util.Map;
 
 public class AfkCommand extends Command implements EventListener {
-    private static HashMap<Integer, Integer> userAFKMap = new HashMap<Integer, Integer>();
-    private static HashMap<Integer, Integer> requiresUpdate = new HashMap<>();
-    private static boolean started = false;
+    private static final HashMap<Integer, Integer> userAFKMap = new HashMap<Integer, Integer>();
+    private static final HashMap<Integer, Integer> requiresUpdate = new HashMap<>();
+    private static final boolean started = false;
 
     public AfkCommand(String permission, String[] keys) {
         super(permission, keys);

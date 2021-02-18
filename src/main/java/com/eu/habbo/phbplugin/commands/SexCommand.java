@@ -113,7 +113,7 @@ public class SexCommand extends Command
                             new Thread().sleep(1000);
                             gameClient.getHabbo().talk("*Sentindo prazer*", RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*Corta as unhas e faz o dj em mim amor*", RoomChatMessageBubbles.HEARTS);;
+                            habbo.talk("*Corta as unhas e faz o dj em mim amor*", RoomChatMessageBubbles.HEARTS);
                         }
                         // M & F / F & M
                         else {

@@ -21,6 +21,7 @@ public class PrefixoCorCommand extends Command
     {
         if (strings.length < 2) {
             gameClient.getHabbo().whisper("Você deve digitar :corprefixo cor");
+            gameClient.getHabbo().whisper("Escolha entre as cores: preto, verde, vermelho, amarelo, azul, marrom ou roxo, rainbow ou aleatorio. Você também pode ver mais cores na loja.");
             return false;
         }
 
@@ -41,8 +42,12 @@ public class PrefixoCorCommand extends Command
             CorCodigo = "#742F25";
         } else if(Cor.equals("roxo")){
             CorCodigo = "#D300FF";
+        } else if(Cor.equals("rainbow")){
+            CorCodigo = "rainbow";
+        } else if(Cor.equals("aleatorio")){
+            CorCodigo = "aleatorio";
         } else {
-            gameClient.getHabbo().whisper("Escolha entre as cores: preto, verde, vermelho, amarelo, azul, marrom ou roxo.");
+            gameClient.getHabbo().whisper("Escolha entre as cores: preto, verde, vermelho, amarelo, azul, marrom ou roxo, rainbow ou aleatorio.");
             return false;
         }
 

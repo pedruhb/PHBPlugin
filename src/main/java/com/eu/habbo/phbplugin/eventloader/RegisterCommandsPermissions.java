@@ -54,6 +54,7 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_hotelimage", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_roomimage", "'0', '1'", "1", reloadPermissions);
         reloadPermissions = registerPermission("cmd_coloradd", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_cortexto", "'0', '1'", "1", reloadPermissions);
 
         if (reloadPermissions)
         {

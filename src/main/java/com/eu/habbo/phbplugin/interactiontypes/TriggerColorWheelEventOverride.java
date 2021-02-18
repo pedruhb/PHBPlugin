@@ -20,21 +20,6 @@ public class TriggerColorWheelEventOverride extends MessageHandler {
         HabboItem item = room.getHabboItem(itemId);
         String itemid = String.valueOf(item.getId());
 
-        /*
-        /// User wheel cooldown
-        if(client.getHabbo().getHabboInfo().getRank().getId() < 10) {
-            if (item.getBaseItem().getInteractionType().getType() == InteractionColorWheel.class) {
-                if (client.getHabbo().getHabboStats().cache.containsKey(itemid)) {
-                    Integer last_use = Integer.valueOf(client.getHabbo().getHabboStats().cache.get(itemid).toString());
-                    if (((last_use + 10) - Emulator.getIntUnixTimestamp()) > 1) {
-                        Integer faltam = (last_use + 10) - Emulator.getIntUnixTimestamp();
-                        client.getHabbo().whisper("Você deve esperar " + faltam + " segundos antes de usar esse item novamente.");
-                        return;
-                    }
-                }
-            }
-        }*/
-
         /// Item Wheel cooldown
         if(client.getHabbo().getHabboInfo().getRank().getId() < 10) {
             if (item.getBaseItem().getInteractionType().getType() == InteractionColorWheel.class) {
@@ -48,10 +33,8 @@ public class TriggerColorWheelEventOverride extends MessageHandler {
                 }
             }
         }
-
         if (item instanceof InteractionColorWheel) {
             SimpleCacheManager.getInstance().put(itemid, Emulator.getIntUnixTimestamp()); // Set last use *cooldown*
-            //client.getHabbo().talk("*Usando a roleta*");
             item.onClick(this.client, room, null);
         }
     }

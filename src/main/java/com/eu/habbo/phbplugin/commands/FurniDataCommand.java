@@ -15,16 +15,16 @@ public class FurniDataCommand extends Command implements EventListener
 
     public FurniDataCommand(final String permission, final String[] keys) {
         super(permission, keys);
-        Emulator.getPluginManager().registerEvents((HabboPlugin) PHBPlugin.INSTANCE, (EventListener)this);
+        Emulator.getPluginManager().registerEvents(PHBPlugin.INSTANCE, this);
     }
 
     public boolean handle(final GameClient gameClient, final String[] strings) throws Exception {
-        if (gameClient.getHabbo().getHabboStats().cache.containsKey((Object)FurniDataCommand.FURNIDATA_KEY)) {
-            gameClient.getHabbo().getHabboStats().cache.remove((Object)FurniDataCommand.FURNIDATA_KEY);
+        if (gameClient.getHabbo().getHabboStats().cache.containsKey(FurniDataCommand.FURNIDATA_KEY)) {
+            gameClient.getHabbo().getHabboStats().cache.remove(FurniDataCommand.FURNIDATA_KEY);
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("furnidata.cmd_furnidata.off"));
         }
         else {
-            gameClient.getHabbo().getHabboStats().cache.put(FurniDataCommand.FURNIDATA_KEY, (Object)true);
+            gameClient.getHabbo().getHabboStats().cache.put(FurniDataCommand.FURNIDATA_KEY, true);
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("furnidata.cmd_furnidata.on"));
         }
         return true;
@@ -32,7 +32,7 @@ public class FurniDataCommand extends Command implements EventListener
 
     @EventHandler
     public static void onUserExitRoomEvent(final UserExitRoomEvent event) {
-        event.habbo.getHabboStats().cache.remove((Object)FurniDataCommand.FURNIDATA_KEY);
+        event.habbo.getHabboStats().cache.remove(FurniDataCommand.FURNIDATA_KEY);
     }
 
     static {

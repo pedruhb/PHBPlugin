@@ -6,6 +6,7 @@ import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.users.HabboManager;
 import com.eu.habbo.messages.outgoing.generic.alerts.MessagesForYouComposer;
+import com.eu.habbo.phbplugin.PHBPlugin;
 
 import java.util.Collections;
 import java.util.concurrent.TimeUnit;
@@ -33,6 +34,8 @@ public class AboutCommand extends Command {
             message += "<b>Estatísticas do hotel</b>\r" +
                     "- Usuários online: " + Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "\r" +
                     "- Quartos ativos: " + Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size() + "\r" +
+                    "- Pico de usuários: " + PHBPlugin.INSTANCE.UsersPeak + "\r" +
+                    "- Pico de quartos ativos: " + PHBPlugin.INSTANCE.RoomsPeak + "\r" +
                     "- Loja:  " + Emulator.getGameEnvironment().getCatalogManager().catalogPages.size() + " páginas com " + CatalogManager.catalogItemAmount + " items. \r" +
                     "- Mobis: " + Emulator.getGameEnvironment().getItemManager().getItems().size() + " definições de items" + "\r" +
                     "\n" +
@@ -46,7 +49,8 @@ public class AboutCommand extends Command {
         message += "\r" +
 
                 "<b>Obrigado por usar Arcturus. Relate problemas no fórum http://arcturus.wf \r\r" +
-                "    - O General";
+                "    - O General \n"+
+                "    - PedroHB#9569 (pedrohenrique12342@gmail.com)";
         gameClient.getHabbo().alert(message);
         return true;
     }
