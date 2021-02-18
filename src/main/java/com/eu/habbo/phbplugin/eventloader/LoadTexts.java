@@ -215,7 +215,6 @@ public class LoadTexts {
 
             Emulator.getTexts().register("commands.keys.cmd_cortexto", "cortexto");
             Emulator.getTexts().register("commands.description.cmd_cortexto", ":cortexto muda a cor da sua fala.");
-
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }
