@@ -3,6 +3,9 @@
 
 # Créditos
 Contém partes de códigos dos plugins abaixo
+
 [Fun Commands](https://git.krews.org/official-plugins/fun-commands)
+
 [Rosie](https://git.krews.org/official-plugins/rosie)
-[websocket-plugin](ttps://git.krews.org/skeletor/websocket-plugin)
+
+[websocket-plugin](https://git.krews.org/skeletor/websocket-plugin)
