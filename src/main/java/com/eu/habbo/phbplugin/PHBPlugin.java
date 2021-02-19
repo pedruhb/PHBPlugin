@@ -221,11 +221,17 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_userfreeze_phb", WiredEffectFreezeUserEffect.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_senduservideoimagesocket_phb", WiredEffectSendUserVideoImage.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_closedices_phb", WiredEffectCloseDices.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_givebadge_phb", WiredEffectGiveUserBadge.class)); // nao testado
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_givefurni_phb", WiredEffectGiveUserFurni.class)); // nao testado
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_givecredits_phb", WiredEffectGiveUserCredits.class)); // nao testado
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_giveduckets_phb", WiredEffectGiveUserDuckets.class)); // nao testado
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_givediamonds_phb", WiredEffectGiveUserDiamonds.class)); // nao testado
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_givepoints_phb", WiredEffectGiveUserPoints.class)); // nao testado
 
         /// Botem
-        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_leg", InteractionBotemPlanet.class));
-        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_head", InteractionBotemHead.class));
-        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_planet", InteractionBotemLegs.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_leg", InteractionBotemPlanet.class)); // nao testado
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_head", InteractionBotemHead.class)); // nao testado
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_planet", InteractionBotemLegs.class)); // nao testado
 
     }
 

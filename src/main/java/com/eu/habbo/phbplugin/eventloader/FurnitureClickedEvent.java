@@ -61,21 +61,12 @@ public class FurnitureClickedEvent implements ICallable
                 message = message + "\r\n<b>items/room</b>\r\n- item id: " + item.getId() + "\r- user id: " + item.getUserId() + "\r- x:  " + item.getX() + "\r- y:  " + item.getY() + "\r- z:  " + item.getZ() + "\r- State:  " + state + "\r";
                 messageHandler.client.getHabbo().alert(message);
 
-               /* JsonObject CreateJson = new JsonObject();
-                CreateJson.addProperty("tipo", "mencao");
-                CreateJson.addProperty("mensagem", "Item: " + item.getBaseItem().getFullName() + "\r\nBaseId: "+item.getBaseItem().getId());
-                CreateJson.addProperty("remetente", ":furnidata");
-                CreateJson.addProperty("quarto", 0);
-                String json = CreateJson.toString();
-*/
-                //PHBPlugin.sendJsonForUser(json,  messageHandler.client.getHabbo().getHabboInfo().getId());
-
                 OutgoingWebMessage enviar = new MencaoComposer("Item: " + item.getBaseItem().getFullName() + "\r\nBaseId: "+item.getBaseItem().getId(),":furnidata",0);
-                WebSocketClient wsClient = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(messageHandler.client.getHabbo().getHabboInfo().getId());
-                if(wsClient != null) {
-                    wsClient.sendMessage(enviar);
+                try {
+                    PHBPlugin.sendWSForUser(enviar,messageHandler.client.getHabbo());
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
                 }
-
             }
         }
 

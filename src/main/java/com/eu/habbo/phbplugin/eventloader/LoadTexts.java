@@ -215,6 +215,23 @@ public class LoadTexts {
 
             Emulator.getTexts().register("commands.keys.cmd_cortexto", "cortexto");
             Emulator.getTexts().register("commands.description.cmd_cortexto", ":cortexto muda a cor da sua fala.");
+
+            Emulator.getTexts().register("phbplugin.wireds.givebadge.error", "Um wired tentou te dar um emblema, porém você já possui.");
+            Emulator.getTexts().register("phbplugin.wireds.givebadge.success", "Um wired te deu um emblema!");
+
+            Emulator.getTexts().register("phbplugin.wireds.givefurni.error", "O item %itemid% não existe!");
+            Emulator.getTexts().register("phbplugin.wireds.givefurni.success", "Um wired te deu um mobi!");
+
+            Emulator.getTexts().register("phbplugin.wireds.givecredits.success", "Um wired te deu %value% créditos!");
+            Emulator.getTexts().register("phbplugin.wireds.giveduckets.success", "Um wired te deu %value% duckets!");
+            Emulator.getTexts().register("phbplugin.wireds.givediamonds.success", "Um wired te deu %value% diamantes!");
+            Emulator.getTexts().register("phbplugin.wireds.givepoints.success", "Um wired te deu %value% pontos!");
+
+            Emulator.getTexts().register("commands.keys.cmd_bemvindo", "bemvindo");
+            Emulator.getTexts().register("commands.description.cmd_bemvindo", ":bemvindo user");
+            Emulator.getTexts().register("commands.text.cmd_bemvindo", "@%username% seja bem-vindo ao hotel!");
+
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

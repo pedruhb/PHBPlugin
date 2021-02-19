@@ -118,7 +118,8 @@ public class EmptyInventoryPHBCommand extends Command {
 
                 /// Apaga items na db
                 try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-                     PreparedStatement pstmt = connection.prepareStatement("DELETE FROM items WHERE user_id = ? AND room_id = '0' AND limited_data = '0:0' AND item_id != 9503 AND item_id != 1425622593 AND item_id != 1425622594 AND item_id != 1425623097 AND item_id != 35211237 AND item_id != 13011269 AND item_id != 1425622804 AND item_id != 1425622604;", Statement.RETURN_GENERATED_KEYS)) {
+                     //PreparedStatement pstmt = connection.prepareStatement("DELETE FROM items WHERE user_id = ? AND room_id = '0' AND limited_data = '0:0' AND item_id != 9503 AND item_id != 1425622593 AND item_id != 1425622594 AND item_id != 1425623097 AND item_id != 35211237 AND item_id != 13011269 AND item_id != 1425622804 AND item_id != 1425622604;", Statement.RETURN_GENERATED_KEYS)) {
+                     PreparedStatement pstmt = connection.prepareStatement("DELETE FROM items WHERE user_id = ? AND room_id = '0' AND limited_data = '0:0';", Statement.RETURN_GENERATED_KEYS)) {
                     pstmt.setInt(1, gameClient.getHabbo().getHabboInfo().getId());
                     pstmt.execute();
                 } catch (SQLException e) {

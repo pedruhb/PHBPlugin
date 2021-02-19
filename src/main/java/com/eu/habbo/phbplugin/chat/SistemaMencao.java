@@ -28,13 +28,13 @@ public class SistemaMencao  {
 
                 event.habbo.whisper(Emulator.getTexts().getValue("phbplugin.text.mencao.responder").replace("%username%", habbo2.getHabboInfo().getUsername()));
 
-                if(!event.habbo.getHabboStats().cache.get("texto_cor").equals("black") && !event.habbo.getHabboStats().cache.get("texto_cor").equals("off")) {
-                    event.chatMessage.setMessage("@" + event.habbo.getHabboStats().cache.get("texto_cor") + "@" + "@" + habbo2.getHabboInfo().getUsername() + " " + mensagem);
+               /* if(!event.habbo.getHabboStats().cache.get("texto_cor").equals("black") && !event.habbo.getHabboStats().cache.get("texto_cor").equals("off")) {
+                    event.chatMessage.setMessage("@" + event.habbo.getHabboStats().cache.get("texto_cor") + "@  @" + habbo2.getHabboInfo().getUsername() + " " + mensagem);
                 }
-                else {
+                else {*/
                     event.chatMessage.setMessage("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem);
-                }
-
+                //}
+                event.habbo.getHabboStats().cache.remove("respondermencao");
             } else {
                 event.habbo.whisper(Emulator.getTexts().getValue("phbplugin.text.mencao.useroff"));
             }

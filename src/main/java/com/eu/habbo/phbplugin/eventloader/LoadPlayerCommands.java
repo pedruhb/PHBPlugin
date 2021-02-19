@@ -51,6 +51,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new HotelImageSocketCommand("cmd_hotelimage", Emulator.getTexts().getValue("commands.keys.cmd_hotelimage").split(";")));
             CommandHandler.addCommand(new ColorADDCommand("cmd_coloradd", Emulator.getTexts().getValue("commands.keys.cmd_coloradd").split(";")));
             CommandHandler.addCommand(new CorTextoCommand("cmd_cortexto", Emulator.getTexts().getValue("commands.keys.cmd_cortexto").split(";")));
+            CommandHandler.addCommand(new BemVindoCommand("cmd_bemvindo", Emulator.getTexts().getValue("commands.keys.cmd_bemvindo").split(";")));
 
 
 
