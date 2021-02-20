@@ -4,7 +4,11 @@ import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.Room;
+import com.eu.habbo.habbohotel.rooms.RoomTile;
+import com.eu.habbo.habbohotel.rooms.RoomUnitStatus;
+import com.eu.habbo.habbohotel.rooms.RoomUserRotation;
 import com.eu.habbo.habbohotel.users.Habbo;
+import com.eu.habbo.messages.outgoing.rooms.users.RoomUserStatusComposer;
 
 public class BaterCommand extends Command
 {
@@ -39,8 +43,10 @@ public class BaterCommand extends Command
             if (habbo != null) {
                 if (habbo != gameClient.getHabbo()) {
                     if (habbo.getRoomUnit().getCurrentLocation().distance(gameClient.getHabbo().getRoomUnit().getCurrentLocation()) <= 1.5) {
+
                             habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_bater.1").replace("%username%", gameClient.getHabbo().getHabboInfo().getUsername()));
                             gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_bater.2").replace("%username%", habbo.getHabboInfo().getUsername()));
+
                     }
                     else {
                         gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_bater.error"));
@@ -48,6 +54,7 @@ public class BaterCommand extends Command
                 }
             }
         }
+
         return true;
     }
 }

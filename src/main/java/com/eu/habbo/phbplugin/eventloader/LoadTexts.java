@@ -171,7 +171,7 @@ public class LoadTexts {
             Emulator.getTexts().register("wired.effect.closedices.text", "Você fechou %count% dices.");
             Emulator.getTexts().register("commands.keys.cmd_coloradd", "coloradd");
             Emulator.getTexts().register("commands.description.cmd_coloradd", ":coloradd comando de assistência para daltônicos.");
-            Emulator.getTexts().register("commands.keys.cmd_cortexto", "cortexto");
+            Emulator.getTexts().register("commands.keys.cmd_cortexto", "cortexto;textocor");
             Emulator.getTexts().register("commands.description.cmd_cortexto", ":cortexto muda a cor da sua fala.");
             Emulator.getTexts().register("phbplugin.wireds.givebadge.error", "Um wired tentou te dar um emblema, porém você já possui.");
             Emulator.getTexts().register("phbplugin.wireds.givebadge.success", "Um wired te deu um emblema!");
@@ -208,6 +208,7 @@ public class LoadTexts {
             Emulator.getTexts().register("phbplugin.rosie.roomforsale.alert", "Este quarto está à venda. Digite :comprarquarto para mais informações.");
             Emulator.getTexts().register("phbplugin.rosie.tradebanned", "Você não pode vender este quarto pois está com as trocas banidas!");
             Emulator.getTexts().register("phbplugin.rosie.owner.tradebanned", "Você não pode comprar este quarto pois o dono do mesmo está com as trocas banidas!");
+            ///
             Emulator.getTexts().register("commands.keys.cmd_viewfakes", "fakes;viewfakes");
             Emulator.getTexts().register("commands.description.cmd_viewfakes", ":fakes");
             Emulator.getTexts().register("commands.text.cmd_viewfakes", "Listagem de contas no mesmo ip de usuários online:");
@@ -222,6 +223,12 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_editaritem.exemplo", "Exemplo: :editaritem 4768 allow_sit 1");
             Emulator.getTexts().register("commands.texts.cmd_editaritem.error", "Houve um erro ao executar o comando, você pode ter definido um valor inválido.");
             Emulator.getTexts().register("commands.texts.cmd_editaritem.sucesso", "O parâmetro %param% do item %id% foi definido para %valor%.");
+
+            Emulator.getTexts().register("commands.keys.cmd_layphb", "lay;deitar");
+            Emulator.getTexts().register("commands.description.cmd_layphb", ":lay");
+
+            Emulator.getTexts().register("phbplugin.feiralivre.tradebanned", "Você não pode usar a feira livre pois está com as trocas bloqueadas.");
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

@@ -57,6 +57,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new ViewFakesCommand("cmd_viewfakes", Emulator.getTexts().getValue("commands.keys.cmd_viewfakes").split(";")));
             CommandHandler.addCommand(new DjCommand("cmd_dj", Emulator.getTexts().getValue("commands.keys.cmd_dj").split(";")));
             CommandHandler.addCommand(new EditItemCommand("cmd_editaritem", Emulator.getTexts().getValue("commands.keys.cmd_editaritem").split(";")));
+            CommandHandler.addCommand(new LayCommand("cmd_layphb", Emulator.getTexts().getValue("commands.keys.cmd_layphb").split(";")));
 
 
             /// Rcon Commands

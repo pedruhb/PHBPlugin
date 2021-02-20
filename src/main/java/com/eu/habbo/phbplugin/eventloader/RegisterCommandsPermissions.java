@@ -61,6 +61,8 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_viewfakes", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_dj", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_editaritem", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_layphb", "'0', '1', '2'", "1", reloadPermissions);
+
 
 
 

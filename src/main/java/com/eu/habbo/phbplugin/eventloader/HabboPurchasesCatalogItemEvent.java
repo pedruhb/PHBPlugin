@@ -154,7 +154,6 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
         }
     }
 
-
     public static void RemoveBadge(String badge, Habbo habbo) throws InterruptedException {
         Emulator.getThreading().run(new Runnable() {
             @Override
@@ -175,8 +174,6 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                 }
             }});
     }
-
-
 
     public static void RemoveFurni(Integer item, Habbo habbo) throws InterruptedException {
         Emulator.getThreading().run(new Runnable() {

@@ -25,16 +25,12 @@ public class HotelVideoSocketCommand extends Command {
 
     @Override
     public boolean handle(GameClient gameClient, String[] strings) throws Exception {
-
-
         if (strings.length < 2) {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.error"));
             return false;
         }
-
         final Room room = gameClient.getHabbo().getHabboInfo().getCurrentRoom();
-        String videolink = strings[1].toLowerCase().replace("http://", "https://");
-        String json = "";
+        String videolink = strings[1].replace("http://", "https://");
         String VideoId = "";
         OutgoingWebMessage enviar = null;
 
@@ -53,82 +49,34 @@ public class HotelVideoSocketCommand extends Command {
                 VideoId = videolink.replace("https://youtu.be/", "");
             }
             enviar = new VideoComposer("youtube", VideoId);
-/*
-            JsonObject CreateJson = new JsonObject();
-            CreateJson.addProperty("tipo", "youtube_video");
-            CreateJson.addProperty("video_id", VideoId);
-            json = CreateJson.toString();
-
- */
         }
         /// Twitch JSON
         else if (videolink.contains("https://www.twitch.tv/")) {
             /// Obtem o ID do vídeo
             VideoId = videolink.replace("https://www.twitch.tv/", "");
-
             enviar = new VideoComposer("twitch", VideoId);
-/*
-            JsonObject CreateJson = new JsonObject();
-            CreateJson.addProperty("tipo", "twitch_stream");
-            CreateJson.addProperty("video_id", VideoId);
-            json = CreateJson.toString();
-
- */
         }
         /// Facebook JSON
         else if (videolink.contains("facebook.com") && videolink.contains("videos/")) {
-
             enviar = new VideoComposer("facebook", videolink);
-
-            /*
-            JsonObject CreateJson = new JsonObject();
-            CreateJson.addProperty("tipo", "facebook_video");
-            CreateJson.addProperty("video_id", videolink);
-            json = CreateJson.toString();
-            */
         }
         /// PornHUB JSON
         else if (videolink.contains("pornhub.com")) {
             VideoId = videolink.replace("https://www.pornhub.com/view_video.php?viewkey=", "").replace("https://pt.pornhub.com/view_video.php?viewkey=", "");
-
             enviar = new VideoComposer("pornhub", VideoId);
-
-            /*
-            JsonObject CreateJson = new JsonObject();
-            CreateJson.addProperty("tipo", "pornhub_video");
-            CreateJson.addProperty("video_id", VideoId);
-            json = CreateJson.toString();
-
-             */
         }
         /// Xvideos JSON
         else if (videolink.contains("xvideos.com")) {
             /// Obtem o ID do vídeo
             VideoId = videolink.replace("https://www.xvideos.com/video", "").replace("http://www.xvideos.com/video", "");
             String VideoXVID = VideoId.split("/")[0];
-
             enviar = new VideoComposer("xvideos", VideoXVID);
-
-            /*
-            JsonObject CreateJson = new JsonObject();
-            CreateJson.addProperty("tipo", "xvideos_video");
-            CreateJson.addProperty("video_id", VideoXVID);
-            json = CreateJson.toString();
-             */
         }
-
-        /*if (json != "") {
-            for (Habbo habbo : gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbos()) {
-                PHBPlugin.sendJsonForUser(json,habbo.getHabboInfo().getId());
-            }
-        }*/
         if(enviar != null){
-            //WebSocketManager.getInstance().getClientManager().broadcastMessage(enviar);
             PHBPlugin.sendWSForAll(enviar);
         } else {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.error"));
         }
-
         return true;
     }
 }

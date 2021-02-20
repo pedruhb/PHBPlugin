@@ -20,6 +20,8 @@ import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRequestMarketpla
 import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRequestUserProfileEvent;
 import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRequestWearingBadgesEvent;
 import com.eu.habbo.phbplugin.override_packets.incoming.OverrideYoutubeRequestPlaylists;
+import com.eu.habbo.phbplugin.override_packets.incoming.marketplace.OverrideBuyItemEvent;
+import com.eu.habbo.phbplugin.override_packets.incoming.marketplace.OverrideSellItemEvent;
 import com.eu.habbo.phbplugin.prefixonome.OverrideRoomUserShoutEvent;
 import com.eu.habbo.phbplugin.prefixonome.OverrideRoomUserTalkEvent;
 import com.eu.habbo.phbplugin.prefixonome.OverrideRoomUserWhisperEvent;
@@ -115,6 +117,14 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             // RequestUserProfileEvent;
             incoming.remove((Object)3265);
             Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(3265), (Class) OverrideRequestUserProfileEvent.class);
+
+            // BuyItemEvent;
+            incoming.remove((Object)1603);
+            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(1603), (Class) OverrideBuyItemEvent.class);
+
+            // SellItemEvent;
+            incoming.remove((Object)3447);
+            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(3447), (Class) OverrideSellItemEvent.class);
 
         }
         catch (Exception e) {
