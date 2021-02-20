@@ -48,7 +48,8 @@
 :slime - Joga slime em um usuário.
 :explodir - Explode um usuário.
 :disablesex - Desativa a capacidade do usuário fazer sexo.
-:sexo - Faz sexo com um usuário
+:sexo - Faz sexo com um usuário.
+:lay - Faz o usuário deitar.
 ```
 
 # Wireds
@@ -92,6 +93,7 @@ Sistema de configurar quantidade de respeitos através do rank, em permissions (
 Sistema de pico de usuários e quarto, onde é salvado na tabela "graficos_phbplugin" sendo possível criar um gráfico em seu HK.
 Sistema de websockets aprimorado, onde verifica se usuário recebeu a mensagem enviada, e se não, faz 10 tentativas em um intervalo de 300ms para garantir que seja entregue.
 Exibição da quantidade de respeitos recebidos no perfil do usuário.
+Bloqueio na utilização da feira livre para quem está com tradeban.
 ```
 
 
