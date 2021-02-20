@@ -56,6 +56,13 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_coloradd", "'0', '1'", "1", reloadPermissions);
         reloadPermissions = registerPermission("cmd_cortexto", "'0', '1'", "1", reloadPermissions);
         reloadPermissions = registerPermission("cmd_bemvindo", "'0', '1'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_sellroom", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_buyroom", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_viewfakes", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_dj", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_editaritem", "'0', '1', '2'", "0", reloadPermissions);
+
+
 
         if (reloadPermissions)
         {
@@ -77,6 +84,18 @@ public class RegisterCommandsPermissions {
         }
         catch (SQLException e)
         {}
+
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection())
+        {
+            try (PreparedStatement statement = connection.prepareStatement("ALTER TABLE  `rooms` ADD  `" + "is_forsale" +"` ENUM(  " + options + " ) NOT NULL DEFAULT  '" + "0" + "'"))
+            {
+                statement.execute();
+                return true;
+            }
+        }
+        catch (SQLException e)
+        {}
+
 
         return defaultReturn;
     }

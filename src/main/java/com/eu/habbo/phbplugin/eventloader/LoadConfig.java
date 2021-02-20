@@ -48,6 +48,8 @@ public class LoadConfig {
             Emulator.getConfig().register("phbplugin.items.botem.earth.snake.effect", "23");
             Emulator.getConfig().register("phbplugin.items.botem.earth.troll.effect", "26");
             Emulator.getConfig().register("phbplugin.wireds.seasonal.id", "103");
+            Emulator.getConfig().register("phbplugin.rosie.bubble.image.url","${image.library.url}notifications/generic.png");
+            Emulator.getConfig().register("phbplugin.rosie.buyroom.currency.type","5");
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

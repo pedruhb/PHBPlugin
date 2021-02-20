@@ -52,7 +52,11 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new ColorADDCommand("cmd_coloradd", Emulator.getTexts().getValue("commands.keys.cmd_coloradd").split(";")));
             CommandHandler.addCommand(new CorTextoCommand("cmd_cortexto", Emulator.getTexts().getValue("commands.keys.cmd_cortexto").split(";")));
             CommandHandler.addCommand(new BemVindoCommand("cmd_bemvindo", Emulator.getTexts().getValue("commands.keys.cmd_bemvindo").split(";")));
-
+            CommandHandler.addCommand(new SellRoomCommand("cmd_sellroom", Emulator.getTexts().getValue("phbplugin.rosie.sellroom.keys").split(";")));
+            CommandHandler.addCommand(new BuyRoomCommand("cmd_buyroom", Emulator.getTexts().getValue("phbplugin.rosie.buyroom.keys").split(";")));
+            CommandHandler.addCommand(new ViewFakesCommand("cmd_viewfakes", Emulator.getTexts().getValue("commands.keys.cmd_viewfakes").split(";")));
+            CommandHandler.addCommand(new DjCommand("cmd_dj", Emulator.getTexts().getValue("commands.keys.cmd_dj").split(";")));
+            CommandHandler.addCommand(new EditItemCommand("cmd_editaritem", Emulator.getTexts().getValue("commands.keys.cmd_editaritem").split(";")));
 
 
             /// Rcon Commands

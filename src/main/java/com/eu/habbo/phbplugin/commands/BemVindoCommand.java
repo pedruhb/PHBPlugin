@@ -20,15 +20,12 @@ public class BemVindoCommand extends Command
 
     @Override
     public boolean handle(GameClient gameClient, String[] strings) throws Exception {
-        final Room room = gameClient.getHabbo().getHabboInfo().getCurrentRoom();
         if (strings.length >= 2) {
             Habbo habbo = gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbo(strings[1]);
             if (habbo != null) {
-                if (habbo != gameClient.getHabbo()) {
                    gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.text.cmd_bemvindo").replace("%username%", habbo.getHabboInfo().getUsername()));
                     OutgoingWebMessage enviar = new MencaoComposer(Emulator.getTexts().getValue("commands.text.cmd_bemvindo").replace("%username%", habbo.getHabboInfo().getUsername()),gameClient.getHabbo().getHabboInfo().getUsername(),gameClient.getHabbo().getHabboInfo().getCurrentRoom().getId());
                     PHBPlugin.sendWSForUser(enviar,habbo);
-                }
             }
         }
         return true;

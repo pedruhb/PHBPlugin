@@ -23,6 +23,7 @@ import com.eu.habbo.phbplugin.override_packets.incoming.OverrideYoutubeRequestPl
 import com.eu.habbo.phbplugin.prefixonome.OverrideRoomUserShoutEvent;
 import com.eu.habbo.phbplugin.prefixonome.OverrideRoomUserTalkEvent;
 import com.eu.habbo.phbplugin.prefixonome.OverrideRoomUserWhisperEvent;
+import com.eu.habbo.phbplugin.room.RoomLoaded;
 import com.eu.habbo.phbplugin.utils.SimpleCacheManager;
 import com.eu.habbo.phbplugin.websockets.WebSocketManager;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
@@ -64,6 +65,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         INSTANCE = this;
         Emulator.getPluginManager().registerEvents(this, this);
         Emulator.getPluginManager().registerEvents(this.INSTANCE, new HabboPurchasesCatalogItemEvent());
+        Emulator.getPluginManager().registerEvents(this.INSTANCE, new RoomLoaded());
 
         if (Emulator.isReady) {
             //AfkCommand.startBackgroundThread();
@@ -182,6 +184,18 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         THashMap<Integer, Class<? extends MessageHandler>> incoming = (THashMap<Integer, Class<? extends MessageHandler>>)f.get(packetManager);
         incoming.remove(Incoming.YoutubeRequestPlaylists);
         Emulator.getGameServer().getPacketManager().registerHandler(Incoming.YoutubeRequestPlaylists, OverrideYoutubeRequestPlaylists.class);
+
+        /// Rosie
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection())
+        {
+            try (PreparedStatement statement = connection.prepareStatement("UPDATE rooms SET is_forsale = '0' WHERE is_forsale = '1';"))
+            {
+                statement.execute();
+            }
+        }
+        catch (SQLException e)
+        {}
+
 
     }
 
