@@ -1,12 +1,11 @@
 # PHBPlugin
  Um plug-in completo para o Arcturus Emulator e em constante atualizações.
 
-
-
 # Comandos de ferramentas
 ```
 :about - Comando about modificado, traduzido e com informações de pico de usuários e quartos.
 :empty - Comando de empty modificado, onde não apaga os raros ltd e gera suas moedas e diamantes antes de remover.
+:sit - Comando sit modificado com cooldown.
 :buyroom - Comando de comprar quarto do Rosie, porém com verificação de tradeban.
 :sellroom - Comando de vender quarto do Rosie, porém com verificação de tradeban.
 :furnidata - Exibe informações do item.
@@ -25,6 +24,7 @@
 :textocor - Muda a cor do texto.
 :fakes - Mostra a lista de possíveis fakes, baseado na quantidade de contas logadas no mesmo endereço de IP.
 :tp - Teletransporta o usuário especificado para a sua frente.
+:tproom - Teletransporta todos os usuários do quarto para a sua frente.
 :roompublic - Transforma o quarto atual em um quarto público.
 :roomvideo - Exibe um vídeo no quarto, através de websockets.
 :hotelvideo - Exibe um vídeo no hotel inteiro, através de websockets.
@@ -84,6 +84,7 @@ InteractionBotemLegs - Pés do botem.
 
 # Funções extras
 ```
+Cooldown de comandos com tempo em segundos configuráveis através da tabela emulator_settings.
 Limite da feira livre configurável.
 Correção do bug da roleta (foi adicionado um cooldown)
 Nova permissão para staffs removerem mobis que não são deles em outros quartos. (acc_removermobis)
