@@ -58,7 +58,9 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new DjCommand("cmd_dj", Emulator.getTexts().getValue("commands.keys.cmd_dj").split(";")));
             CommandHandler.addCommand(new EditItemCommand("cmd_editaritem", Emulator.getTexts().getValue("commands.keys.cmd_editaritem").split(";")));
             CommandHandler.addCommand(new LayCommand("cmd_layphb", Emulator.getTexts().getValue("commands.keys.cmd_layphb").split(";")));
-
+            CommandHandler.addCommand(new TeleportRoomToMeCommand("cmd_tproom", Emulator.getTexts().getValue("commands.keys.cmd_tproom").split(";")));
+            CommandHandler.addCommand(new SitCommand());
+            CommandHandler.addCommand(new MudarDonoDoQuartoCommand("cmd_mudardono", Emulator.getTexts().getValue("commands.keys.cmd_mudardono").split(";")));
 
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");

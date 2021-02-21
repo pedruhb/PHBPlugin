@@ -25,15 +25,10 @@ public class SistemaMencao  {
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
-
                 event.habbo.whisper(Emulator.getTexts().getValue("phbplugin.text.mencao.responder").replace("%username%", habbo2.getHabboInfo().getUsername()));
+                event.setCancelled(true);
+                event.habbo.talk("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem, event.chatMessage.getBubble());
 
-               /* if(!event.habbo.getHabboStats().cache.get("texto_cor").equals("black") && !event.habbo.getHabboStats().cache.get("texto_cor").equals("off")) {
-                    event.chatMessage.setMessage("@" + event.habbo.getHabboStats().cache.get("texto_cor") + "@  @" + habbo2.getHabboInfo().getUsername() + " " + mensagem);
-                }
-                else {*/
-                    event.chatMessage.setMessage("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem);
-                //}
                 event.habbo.getHabboStats().cache.remove("respondermencao");
             } else {
                 event.habbo.whisper(Emulator.getTexts().getValue("phbplugin.text.mencao.useroff"));

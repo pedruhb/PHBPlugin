@@ -9,9 +9,9 @@ import com.eu.habbo.messages.PacketManager;
 import com.eu.habbo.messages.incoming.Incoming;
 import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertComposer;
 import com.eu.habbo.habbohotel.users.Habbo;
-import com.eu.habbo.phbplugin.eventloader.FurnitureClickedEvent;
-import com.eu.habbo.phbplugin.eventloader.HabboPurchasesCatalogItemEvent;
-import com.eu.habbo.phbplugin.eventloader.OverrideRoomPickupItemEvent;
+import com.eu.habbo.phbplugin.override_packets.FurnitureClickedEvent;
+import com.eu.habbo.phbplugin.override_packets.HabboPurchasesCatalogItemEvent;
+import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRoomPickupItemEvent;
 import com.eu.habbo.phbplugin.interactiontypes.*;
 import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemHead;
 import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemLegs;
@@ -22,9 +22,9 @@ import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRequestWearingBa
 import com.eu.habbo.phbplugin.override_packets.incoming.OverrideYoutubeRequestPlaylists;
 import com.eu.habbo.phbplugin.override_packets.incoming.marketplace.OverrideBuyItemEvent;
 import com.eu.habbo.phbplugin.override_packets.incoming.marketplace.OverrideSellItemEvent;
-import com.eu.habbo.phbplugin.prefixonome.OverrideRoomUserShoutEvent;
-import com.eu.habbo.phbplugin.prefixonome.OverrideRoomUserTalkEvent;
-import com.eu.habbo.phbplugin.prefixonome.OverrideRoomUserWhisperEvent;
+import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserShoutEvent;
+import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserTalkEvent;
+import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserWhisperEvent;
 import com.eu.habbo.phbplugin.room.RoomLoaded;
 import com.eu.habbo.phbplugin.utils.SimpleCacheManager;
 import com.eu.habbo.phbplugin.websockets.WebSocketManager;
@@ -467,9 +467,13 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             message += s + " ";
         }
 
+        Integer roomid = 0;
+        if(event.habbo.getHabboInfo().getCurrentRoom() != null)
+            roomid = event.habbo.getHabboInfo().getCurrentRoom().getId();
+
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("INSERT INTO phbcommandlogs (user_id, room_id, timestamp, command, params, succes) VALUES (?,?,?,?,?,?);")) {
             statement.setInt(1, event.habbo.getHabboInfo().getId());
-            statement.setInt(2, event.habbo.getHabboInfo().getCurrentRoom().getId());
+            statement.setInt(2, roomid);
             statement.setInt(3, Emulator.getIntUnixTimestamp());
             statement.setString(4, "");
             statement.setString(5, message);

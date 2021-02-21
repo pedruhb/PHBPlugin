@@ -24,9 +24,8 @@ public class SetRoomAsPublicRoomCommand extends Command {
         if (params.length == 2) {
             try {
                 roomId = Integer.valueOf(params[1]);
-
-                if (roomId <= 0) {
-                    roomId = gameClient.getHabbo().getRoomUnit().getId();
+                if (roomId < 1) {
+                    roomId = gameClient.getHabbo().getHabboInfo().getCurrentRoom().getId();
                 }
             } catch (Exception e) {
                 gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.error.cmd_roompublic.no_roomid"), RoomChatMessageBubbles.ALERT);

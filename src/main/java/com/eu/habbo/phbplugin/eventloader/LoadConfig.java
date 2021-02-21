@@ -32,6 +32,8 @@ public class LoadConfig {
             Emulator.getConfig().register("commands.cooldown.time.slime", "100");
             Emulator.getConfig().register("commands.cooldown.time.puxar", "5");
             Emulator.getConfig().register("commands.cooldown.time.empurrar", "5");
+            Emulator.getConfig().register("commands.cooldown.time.lay", "5");
+            Emulator.getConfig().register("commands.cooldown.time.sit", "5");
             Emulator.getConfig().register("commands.coloradd.imagelink", "https://i.imgur.com/8XdXPZ8.png");
             Emulator.getConfig().register("phbplugin.mencao.staff.minrank", "10");
             Emulator.getConfig().register("phbplugin.mencao.everyone.minrank", "10");
@@ -50,6 +52,7 @@ public class LoadConfig {
             Emulator.getConfig().register("phbplugin.wireds.seasonal.id", "103");
             Emulator.getConfig().register("phbplugin.rosie.bubble.image.url","${image.library.url}notifications/generic.png");
             Emulator.getConfig().register("phbplugin.rosie.buyroom.currency.type","5");
+            Emulator.getConfig().register("phbplugin.command.not.found.error.enabled", "1");
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

@@ -1,14 +1,12 @@
-package com.eu.habbo.phbplugin.prefixonome;
+package com.eu.habbo.phbplugin.override_packets.prefixonome;
 
 import com.eu.habbo.habbohotel.permissions.Permission;
 import com.eu.habbo.threading.runnables.YouAreAPirate;
 import gnu.trove.set.hash.THashSet;
 import gnu.trove.iterator.TIntObjectIterator;
-import java.util.Iterator;
+
 import java.awt.Rectangle;
 import com.eu.habbo.messages.ServerMessage;
-import gnu.trove.iterator.hash.TObjectHashIterator;
-import com.eu.habbo.habbohotel.users.HabboStats;
 import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.items.interactions.InteractionTalkingFurniture;
 import java.util.NoSuchElementException;
@@ -25,7 +23,6 @@ import gnu.trove.map.hash.TIntIntHashMap;
 import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.habbohotel.items.interactions.InteractionMuteArea;
 import com.eu.habbo.messages.outgoing.rooms.users.RoomUserTypingComposer;
-import com.eu.habbo.plugin.Event;
 import com.eu.habbo.plugin.events.users.UserIdleEvent;
 import com.eu.habbo.habbohotel.commands.CommandHandler;
 import com.eu.habbo.Emulator;
@@ -33,7 +30,6 @@ import com.eu.habbo.habbohotel.rooms.RoomChatType;
 import com.eu.habbo.habbohotel.rooms.RoomChatMessage;
 import com.eu.habbo.habbohotel.users.Habbo;
 import java.lang.reflect.Field;
-import java.util.regex.Pattern;
 
 import com.eu.habbo.habbohotel.rooms.Room;
 
@@ -132,7 +128,22 @@ public class VipUtils
                 WiredHandler.handle(WiredTriggerType.SAY_COMMAND, habbo.getRoomUnit(), habbo.getHabboInfo().getCurrentRoom(), new Object[]{roomChatMessage.getMessage()});
                 roomChatMessage.isCommand = true;
                 return;
+            } else {
+               if(roomChatMessage.getUnfilteredMessage().startsWith(":") && Integer.valueOf(Emulator.getConfig().getValue("phbplugin.command.not.found.error.enabled")) == 1){
+
+                   if(roomChatMessage.getUnfilteredMessage().startsWith(":D") || roomChatMessage.getUnfilteredMessage().startsWith(":)") ||
+                           roomChatMessage.getUnfilteredMessage().startsWith(":c") || roomChatMessage.getUnfilteredMessage().startsWith(":]") || roomChatMessage.getUnfilteredMessage().startsWith(":[") ||
+                                   roomChatMessage.getUnfilteredMessage().startsWith(":o") || roomChatMessage.getUnfilteredMessage().startsWith(":v") || roomChatMessage.getUnfilteredMessage().startsWith(":p")){
+
+                   } else {
+                       habbo.whisper(Emulator.getTexts().getValue("phbplugin.texts.command.not.found"));
+                       return;
+                   }
+
+               }
+
             }
+
 
             if (!ignoreWired) {
                 if (WiredHandler.handle(WiredTriggerType.SAY_SOMETHING, habbo.getRoomUnit(), habbo.getHabboInfo().getCurrentRoom(), new Object[]{roomChatMessage.getMessage()})) {
@@ -181,7 +192,7 @@ public class VipUtils
             }
 
             RoomChatMessage staffChatMessage = new RoomChatMessage(roomChatMessage);
-            staffChatMessage.setMessage("To " + staffChatMessage.getTargetHabbo().getHabboInfo().getUsername() + ": " + staffChatMessage.getMessage());
+            staffChatMessage.setMessage(Emulator.getTexts().getValue("phbplugin.texts.staff.view.whispers") + staffChatMessage.getTargetHabbo().getHabboInfo().getUsername() + ": " + staffChatMessage.getMessage());
 
             final ServerMessage message = new RoomUserWhisperComposer(roomChatMessage).compose();
             final ServerMessage staffMessage = new RoomUserWhisperComposer(staffChatMessage).compose();

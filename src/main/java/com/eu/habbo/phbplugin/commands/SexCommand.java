@@ -115,16 +115,41 @@ public class SexCommand extends Command
                             new Thread().sleep(1000);
                             habbo.talk("*Corta as unhas e faz o dj em mim amor*", RoomChatMessageBubbles.HEARTS);
                         }
-                        // M & F / F & M
-                        else {
+                        // M & F (F COMEÇA)
+                        else if(habbo.getHabboInfo().getGender().toString().toLowerCase().contains("m") && gameClient.getHabbo().getHabboInfo().getGender().toString().toLowerCase().contains("f")) {
 
                             Habbo macho = habbo;
                             Habbo femea = gameClient.getHabbo();
 
-                           if(gameClient.getHabbo().getHabboInfo().getGender().toString().toLowerCase().contains("m")) {
-                               macho = gameClient.getHabbo();
-                               femea = habbo;
-                           }
+                            if(gameClient.getHabbo().getHabboInfo().getGender().toString().toLowerCase().contains("m")) {
+                                macho = gameClient.getHabbo();
+                                femea = habbo;
+                            }
+
+                            femea.talk("*Seduzindo o "+macho.getHabboInfo().getUsername()+", VEM E EMPURRA TUDO NA MINHA XOXOTA*", RoomChatMessageBubbles.HEARTS);
+                            new Thread().sleep(1000);
+                            macho.talk("*Botando na xavasca da "+femea.getHabboInfo().getUsername()+"*", RoomChatMessageBubbles.HEARTS);
+                            new Thread().sleep(1000);
+                            femea.talk("*AAAAAAIN QUE DELÍÍÍCIA, FODE ESSA BUCETAAA!*", RoomChatMessageBubbles.HEARTS);
+                            new Thread().sleep(1000);
+                            macho.talk("*Empurrando com força na "+femea.getHabboInfo().getUsername()+", vou esfolar o seu cabaço*", RoomChatMessageBubbles.HEARTS);
+                            new Thread().sleep(1000);
+                            femea.talk("*Ain pai paraaa, vai devagar, seu gostoso!*", RoomChatMessageBubbles.HEARTS);
+                            new Thread().sleep(1000);
+                            macho.talk("*Empurra rapidamente o cano do fuzil*", RoomChatMessageBubbles.HEARTS);
+                            new Thread().sleep(1000);
+                            macho.talk("*Retirando a jeba da prexeca da "+femea.getHabboInfo().getUsername()+", ahhh quase gozei dentro*", RoomChatMessageBubbles.HEARTS);
+                            new Thread().sleep(1000);
+                            femea.talk("*Que gostoso seu pirocudo, fode mais, vai*", RoomChatMessageBubbles.HEARTS);
+                        } else {
+                            // M & F (M COMEÇA)
+                            Habbo macho = habbo;
+                            Habbo femea = gameClient.getHabbo();
+
+                            if(gameClient.getHabbo().getHabboInfo().getGender().toString().toLowerCase().contains("m")) {
+                                macho = gameClient.getHabbo();
+                                femea = habbo;
+                            }
 
                             macho.talk("*Botando na xavasca da "+femea.getHabboInfo().getUsername()+"*", RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);

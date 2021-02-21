@@ -1,13 +1,9 @@
-package com.eu.habbo.phbplugin.prefixonome;
+package com.eu.habbo.phbplugin.override_packets.prefixonome;
 
-import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.messages.ServerMessage;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.messages.outgoing.MessageComposer;
 
-import java.awt.*;
-import java.sql.*;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;

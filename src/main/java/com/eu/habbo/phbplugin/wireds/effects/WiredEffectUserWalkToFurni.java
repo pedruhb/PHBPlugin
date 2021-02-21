@@ -85,8 +85,6 @@ public class WiredEffectUserWalkToFurni extends InteractionWiredEffect {
 
             Habbo habbo = roomUnit.getRoom().getHabbo(roomUnit);
 
-            System.out.println(habbo.getHabboInfo().getUsername());
-
             if (habbo == null)
                 return;
 
@@ -94,7 +92,6 @@ public class WiredEffectUserWalkToFurni extends InteractionWiredEffect {
             if(goal == null)
                 return;
 
-            System.out.println(habbo.getHabboInfo().getUsername());
             if (goal.isWalkable() || habbo.getHabboInfo().getCurrentRoom().canSitOrLayAt(goal.x, goal.y)) {
                roomUnit.setGoalLocation(goal);
             }

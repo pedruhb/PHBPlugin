@@ -226,8 +226,24 @@ public class LoadTexts {
 
             Emulator.getTexts().register("commands.keys.cmd_layphb", "lay;deitar");
             Emulator.getTexts().register("commands.description.cmd_layphb", ":lay");
+            Emulator.getTexts().register("commands.texts.cmd_layphb.error", "Não foi possível usar o lay, verifique o piso ao redor e se você está em diagonal.");
 
             Emulator.getTexts().register("phbplugin.feiralivre.tradebanned", "Você não pode usar a feira livre pois está com as trocas bloqueadas.");
+
+            Emulator.getTexts().register("commands.keys.cmd_tproom", "warproom;tproom");
+            Emulator.getTexts().register("commands.description.cmd_tproom", ":tproom");
+            Emulator.getTexts().register("commands.texts.cmd_tproom.success", "* Teletransportei todos os usuários do quarto para a minha frente *");
+
+            Emulator.getTexts().register("commands.keys.cmd_mudardono", "mudardono");
+            Emulator.getTexts().register("commands.description.cmd_mudardono", ":mudardono");
+            Emulator.getTexts().register("commands.texts.cmd_mudardono.error.user", "O usuário não foi encontrado.");
+            Emulator.getTexts().register("commands.texts.cmd_mudardono.error.params", "Você deve por o nome do novo dono logo após do comando.");
+
+            Emulator.getTexts().register("phbplugin.texts.staff.view.whispers", "Sussurou para ");
+
+            Emulator.getTexts().register("phbplugin.texts.command.not.found", "O comando digitado não existe.");
+
+
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.prefixonome;
+package com.eu.habbo.phbplugin.override_packets.prefixonome;
 
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.modtool.ScripterManager;

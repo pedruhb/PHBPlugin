@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.eventloader;
+package com.eu.habbo.phbplugin.override_packets.incoming;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.items.interactions.InteractionPostIt;

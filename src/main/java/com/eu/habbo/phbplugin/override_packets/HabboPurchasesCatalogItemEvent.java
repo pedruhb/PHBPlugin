@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.eventloader;
+package com.eu.habbo.phbplugin.override_packets;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.catalog.CatalogItem;
@@ -12,16 +12,12 @@ import com.eu.habbo.messages.outgoing.users.UserBadgesComposer;
 import com.eu.habbo.phbplugin.interactiontypes.*;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
-import com.eu.habbo.plugin.events.users.catalog.UserCatalogFurnitureBoughtEvent;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
-import com.eu.habbo.threading.runnables.QueryDeleteHabboItems;
-import gnu.trove.map.hash.TIntObjectHashMap;
 import gnu.trove.set.hash.THashSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.sql.*;
-import java.util.Arrays;
 import java.util.List;
 
 public class HabboPurchasesCatalogItemEvent implements EventListener {
