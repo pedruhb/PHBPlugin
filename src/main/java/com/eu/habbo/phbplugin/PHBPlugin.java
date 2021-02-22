@@ -70,7 +70,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getPluginManager().registerEvents(this.INSTANCE, new RoomLoaded());
 
         if (Emulator.isReady) {
-            //AfkCommand.startBackgroundThread();
             checkDatabase();
 
             /// Furnidata command
@@ -153,7 +152,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     @EventHandler
     public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws Exception {
         checkDatabase();
-        //AfkCommand.startBackgroundThread();
         loadAll();
         IncomingReplaces();
         LOGGER.info("[PHB Plugin] - O plugin foi iniciado!");
@@ -174,11 +172,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         }
 
         /// Websocket
-        //add missing db entries
-        Emulator.getConfig().register("ws.host", "127.0.0.1");
-        Emulator.getConfig().register("ws.port", "8443");
-        Emulator.getConfig().register("ws.cert.pass", "MUDEISSO");
-
         WebSocketManager.Init();
         WebSocketManager.getInstance().initializePipeline();
         WebSocketManager.getInstance().connect();
@@ -205,7 +198,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         }
         catch (SQLException e)
         {}
-
 
     }
 

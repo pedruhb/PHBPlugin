@@ -61,6 +61,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new TeleportRoomToMeCommand("cmd_tproom", Emulator.getTexts().getValue("commands.keys.cmd_tproom").split(";")));
             CommandHandler.addCommand(new SitCommand());
             CommandHandler.addCommand(new MudarDonoDoQuartoCommand("cmd_mudardono", Emulator.getTexts().getValue("commands.keys.cmd_mudardono").split(";")));
+            CommandHandler.addCommand(new EmojiCommand("cmd_emoji", Emulator.getTexts().getValue("commands.keys.cmd_emoji").split(";")));
 
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");

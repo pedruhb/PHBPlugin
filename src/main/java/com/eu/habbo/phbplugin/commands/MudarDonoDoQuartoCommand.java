@@ -54,6 +54,8 @@ public class MudarDonoDoQuartoCommand extends Command {
             }
         }
 
+        gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_mudardono.aguarde"));
+
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("INSERT INTO phbcommandlogs (user_id, room_id, timestamp, command, params, succes) VALUES (?,?,?,?,?,?);")) {
             statement.setInt(1, gameClient.getHabbo().getHabboInfo().getId());
             statement.setInt(2, room.getId());

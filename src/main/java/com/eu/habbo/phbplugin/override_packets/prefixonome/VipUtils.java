@@ -76,7 +76,7 @@ public class VipUtils
             }
         }
         habbo.getHabboStats().lastChat = millis;
-        if (roomChatMessage != null && Emulator.getConfig().getBoolean("easter_eggs.enabled") && roomChatMessage.getMessage().equalsIgnoreCase("i am a pirate")) {
+        if (roomChatMessage != null && Emulator.getConfig().getBoolean("easter_eggs.enabled") && roomChatMessage.getMessage().contains("i am a pirate")) {
             habbo.getHabboStats().chatCounter.addAndGet(1);
             Emulator.getThreading().run(new YouAreAPirate(habbo, this.room));
             return;
@@ -107,7 +107,7 @@ public class VipUtils
         if (!this.room.getWordFilterWords().isEmpty() && !habbo.hasPermission("acc_chat_no_filter")) {
             if (!habbo.hasPermission(Permission.ACC_CHAT_NO_FILTER)) {
                 for (final String string : this.room.getWordFilterWords()) {
-                    roomChatMessage.setMessage(roomChatMessage.getMessage().replace(string, "bobba"));
+                    roomChatMessage.setMessage(roomChatMessage.getMessage().replace(string, Emulator.getTexts().getValue("phbplugin.texts.filtro.palavra")));
                 }
             }
         }
@@ -128,20 +128,20 @@ public class VipUtils
                 WiredHandler.handle(WiredTriggerType.SAY_COMMAND, habbo.getRoomUnit(), habbo.getHabboInfo().getCurrentRoom(), new Object[]{roomChatMessage.getMessage()});
                 roomChatMessage.isCommand = true;
                 return;
-            } else {
-               if(roomChatMessage.getUnfilteredMessage().startsWith(":") && Integer.valueOf(Emulator.getConfig().getValue("phbplugin.command.not.found.error.enabled")) == 1){
-
+            } else if(Integer.valueOf(Emulator.getConfig().getValue("phbplugin.command.not.found.error.enabled")) == 1) {
+               if(roomChatMessage.getUnfilteredMessage().startsWith(":")){
                    if(roomChatMessage.getUnfilteredMessage().startsWith(":D") || roomChatMessage.getUnfilteredMessage().startsWith(":)") ||
                            roomChatMessage.getUnfilteredMessage().startsWith(":c") || roomChatMessage.getUnfilteredMessage().startsWith(":]") || roomChatMessage.getUnfilteredMessage().startsWith(":[") ||
                                    roomChatMessage.getUnfilteredMessage().startsWith(":o") || roomChatMessage.getUnfilteredMessage().startsWith(":v") || roomChatMessage.getUnfilteredMessage().startsWith(":p")){
-
                    } else {
-                       habbo.whisper(Emulator.getTexts().getValue("phbplugin.texts.command.not.found"));
-                       return;
+                       if(!roomChatMessage.getMessage().contains("emoji")) {
+                           habbo.whisper(Emulator.getTexts().getValue("phbplugin.texts.command.not.found"));
+                           return;
+                       } else {
+                           return;
+                       }
                    }
-
                }
-
             }
 
 
@@ -192,7 +192,7 @@ public class VipUtils
             }
 
             RoomChatMessage staffChatMessage = new RoomChatMessage(roomChatMessage);
-            staffChatMessage.setMessage(Emulator.getTexts().getValue("phbplugin.texts.staff.view.whispers") + staffChatMessage.getTargetHabbo().getHabboInfo().getUsername() + ": " + staffChatMessage.getMessage());
+            staffChatMessage.setMessage(Emulator.getTexts().getValue("phbplugin.texts.staff.view.whispers") + " " + staffChatMessage.getTargetHabbo().getHabboInfo().getUsername() + ": " + staffChatMessage.getMessage());
 
             final ServerMessage message = new RoomUserWhisperComposer(roomChatMessage).compose();
             final ServerMessage staffMessage = new RoomUserWhisperComposer(staffChatMessage).compose();

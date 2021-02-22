@@ -64,6 +64,7 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_layphb", "'0', '1', '2'", "1", reloadPermissions);
         reloadPermissions = registerPermission("cmd_tproom", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_mudardono", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_emoji", "'0', '1', '2'", "1", reloadPermissions);
 
 
 

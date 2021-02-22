@@ -1,5 +1,6 @@
 package com.eu.habbo.phbplugin.override_packets.prefixonome;
 
+import com.eu.habbo.Emulator;
 import com.eu.habbo.messages.ServerMessage;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.messages.outgoing.MessageComposer;
@@ -9,7 +10,6 @@ import java.util.List;
 import java.util.Random;
 
 public class OverrideRoomUserNameChangedComposer extends MessageComposer {
-    List<String> rainbowColors = Arrays.asList("1, 2, 3");
     private final Habbo habbo;
     private boolean includeChanges;
     private final String name;
@@ -59,9 +59,27 @@ public class OverrideRoomUserNameChangedComposer extends MessageComposer {
         } else {
             Username = "<font color='"+CorNome+"'>"+Username+"</font>";
         }
+
+
         this.habbo = habbo;
         this.includeChanges = includeChanges;
-        this.name = PrefixoFinal+Username;
+
+        if(habbo.getHabboStats().cache.containsKey("emoji_command")) {
+
+            if(habbo.getHabboStats().cache.get("emoji_command").equals("emoji")) {
+                this.name = "<img src='"+ Emulator.getConfig().getValue("phbplugin.command.emoji.url").replace("%id%", habbo.getHabboStats().cache.get("emoji_value").toString())+"' height='"+Emulator.getConfig().getInt("phbplugin.command.emoji.tamanho")+"' width='"+Emulator.getConfig().getInt("phbplugin.command.emoji.tamanho")+"'><br><br>         ";
+            }
+            else {
+                this.name = "<img src='"+ Emulator.getConfig().getValue("phbplugin.command.emoji.user.url").replace("%look%", habbo.getHabboStats().cache.get("emoji_value").toString()) +"'>                            <br><br><br><br><br>                      ";
+            }
+
+            habbo.getHabboStats().cache.remove("emoji_command");
+            habbo.getHabboStats().cache.remove("emoji_value");
+
+        } else {
+            this.name = PrefixoFinal+Username;
+        }
+
     }
 
     @Override

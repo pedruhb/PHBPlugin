@@ -54,7 +54,7 @@ public class WebSocketClientManager {
     public void broadcastEventAlert(OutgoingWebMessage message) {
         for (WebSocketClient client : this.clients.values()) {
             if (client.getHabbo().getHabboStats().cache.get("event_alert").toString().equals("false")) {
-                client.getHabbo().whisper("Um novo evento está rolando, use o comando :eventosoff para receber os alertas.");
+                client.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_eventalert.disabledtext"));
             } else {
                 client.sendMessage(message);
             }
