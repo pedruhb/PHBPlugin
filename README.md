@@ -1,12 +1,11 @@
 # PHBPlugin
  Um plug-in completo para o Arcturus Emulator e em constante atualizações.
 
-
-
 # Comandos de ferramentas
 ```
 :about - Comando about modificado, traduzido e com informações de pico de usuários e quartos.
 :empty - Comando de empty modificado, onde não apaga os raros ltd e gera suas moedas e diamantes antes de remover.
+:sit - Comando sit modificado com cooldown.
 :buyroom - Comando de comprar quarto do Rosie, porém com verificação de tradeban.
 :sellroom - Comando de vender quarto do Rosie, porém com verificação de tradeban.
 :furnidata - Exibe informações do item.
@@ -25,6 +24,7 @@
 :textocor - Muda a cor do texto.
 :fakes - Mostra a lista de possíveis fakes, baseado na quantidade de contas logadas no mesmo endereço de IP.
 :tp - Teletransporta o usuário especificado para a sua frente.
+:tproom - Teletransporta todos os usuários do quarto para a sua frente.
 :roompublic - Transforma o quarto atual em um quarto público.
 :roomvideo - Exibe um vídeo no quarto, através de websockets.
 :hotelvideo - Exibe um vídeo no hotel inteiro, através de websockets.
@@ -36,6 +36,7 @@
 :coloradd - Através do websockets, abre uma imagem que auxilia pessoas com daltonismo.
 :cataltd - Atualiza o catálogo e envia um alerta alertando de um novo raro disponível.
 :bemvindo - Menciona um usuário desejando boas-vindas ao hotel.
+:mudardono - Muda o dono de um quarto.
 ```
 
 # Comandos divertidos
@@ -48,7 +49,8 @@
 :slime - Joga slime em um usuário.
 :explodir - Explode um usuário.
 :disablesex - Desativa a capacidade do usuário fazer sexo.
-:sexo - Faz sexo com um usuário
+:sexo - Faz sexo com um usuário.
+:lay - Faz o usuário deitar.
 ```
 
 # Wireds
@@ -83,6 +85,7 @@ InteractionBotemLegs - Pés do botem.
 
 # Funções extras
 ```
+Cooldown de comandos com tempo em segundos configuráveis através da tabela emulator_settings.
 Limite da feira livre configurável.
 Correção do bug da roleta (foi adicionado um cooldown)
 Nova permissão para staffs removerem mobis que não são deles em outros quartos. (acc_removermobis)
@@ -92,6 +95,8 @@ Sistema de configurar quantidade de respeitos através do rank, em permissions (
 Sistema de pico de usuários e quarto, onde é salvado na tabela "graficos_phbplugin" sendo possível criar um gráfico em seu HK.
 Sistema de websockets aprimorado, onde verifica se usuário recebeu a mensagem enviada, e se não, faz 10 tentativas em um intervalo de 300ms para garantir que seja entregue.
 Exibição da quantidade de respeitos recebidos no perfil do usuário.
+Bloqueio na utilização da feira livre para quem está com tradeban.
+Sistema anti-flop de comandos, caso o comando digitado não exista, ele retorna um sussurro e não mostra o comando que você digitou. (configurável através do emulator_settings)
 ```
 
 
