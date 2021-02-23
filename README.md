@@ -111,4 +111,5 @@ Contém partes de códigos dos plugins abaixo
 [Rosie](https://git.krews.org/official-plugins/rosie)
 
 [websocket-plugin](https://git.krews.org/skeletor/websocket-plugin)
+
 [Veto](https://git.krews.org/official-plugins/veto)
