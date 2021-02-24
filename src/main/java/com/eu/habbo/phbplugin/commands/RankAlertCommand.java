@@ -29,9 +29,10 @@ public class RankAlertCommand extends Command
             mensagem = message.toString();
             Integer rank = Integer.valueOf(params[1]);
 
+
             for (Habbo habbo : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().values()) {
                if(habbo.getHabboInfo().getRank().getId() == rank) {
-                   habbo.alert(mensagem);
+                   habbo.alert(Emulator.getTexts().getValue("commands.generic.cmd_staffalert.title") + "\r\n" + mensagem+ "\r\n"+ "De: "+gameClient.getHabbo().getHabboInfo().getUsername());
                    count++;
                }
             }
