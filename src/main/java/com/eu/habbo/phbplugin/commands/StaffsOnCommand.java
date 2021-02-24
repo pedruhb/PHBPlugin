@@ -26,7 +26,7 @@ public class StaffsOnCommand extends Command {
 
         for (Habbo habbo : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().values()) {
             Integer rankuser = habbo.getHabboInfo().getRank().getId();
-            if (rankuser > Emulator.getConfig().getInt("phbplugin.commands.staffons.minrank")) {
+            if (rankuser >= Emulator.getConfig().getInt("phbplugin.commands.staffons.minrank")) {
                 message.append(habbo.getHabboInfo().getUsername()+" - "+habbo.getHabboInfo().getRank().getName()+" ("+habbo.getHabboInfo().getRank().getId()+")").append("\r");
 
             }
