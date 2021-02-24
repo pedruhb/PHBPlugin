@@ -87,6 +87,7 @@ public class SistemaMencao  {
             }
         }
 
+        if(Emulator.getConfig().getInt("phbplugin.nomecor.enabled") == 1)
         if (!mensagem.startsWith(":")) {
             if(!event.habbo.getHabboStats().cache.get("texto_cor").equals("black") && !event.habbo.getHabboStats().cache.get("texto_cor").equals("off"))
                 event.chatMessage.setMessage("@" + event.habbo.getHabboStats().cache.get("texto_cor") + "@" + mensagem);

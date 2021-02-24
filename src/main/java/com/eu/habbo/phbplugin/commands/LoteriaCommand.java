@@ -8,6 +8,7 @@ import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertKeys;
 import gnu.trove.map.hash.THashMap;
 
 import java.sql.*;
+import java.util.List;
 
 public class LoteriaCommand extends Command
 {
@@ -81,18 +82,20 @@ public class LoteriaCommand extends Command
             }
         }
         else if(opcao.contains(Emulator.getConfig().getValue("commands.option.cmd_loteria.lista"))) {
-            String mensagem_alert = Emulator.getTexts().getValue("commands.text.cmd_loteria.list");
+
+            StringBuilder message = new StringBuilder(Emulator.getTexts().getValue("commands.text.cmd_loteria.list"));
+
             try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
                  PreparedStatement statement = connection.prepareStatement("SELECT user_id FROM users_loteria ORDER BY id DESC")) {
                 try (ResultSet set = statement.executeQuery()) {
                     while (set.next()) {
-                        mensagem_alert += Emulator.getGameEnvironment().getHabboManager().getHabboInfo(set.getInt("user_id")).getUsername() + "<br>";
+                        message.append(Emulator.getGameEnvironment().getHabboManager().getHabboInfo(set.getInt("user_id")).getUsername()).append("\r");
                     }
                 }
             } catch (SQLException e) {
                 Emulator.getLogging().logSQLException(e);
             }
-            gameClient.getHabbo().alert(mensagem_alert);
+            gameClient.getHabbo().alert(new String[]{message.toString()});
         } else {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_loteria.error"));
             return true;

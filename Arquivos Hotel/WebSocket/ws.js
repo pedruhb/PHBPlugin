@@ -3,12 +3,16 @@
 /// Configs
 var wsUri = "wss://wss.habbografx.me:2087";
 //var wsUri = "ws://127.0.0.1:90"; /// local
-var debug = true;
+var debug = false;
 
 // Users vars
 var logado = false;
 var userclicked = false;
 var myusername = "";
+var userclicked_username = "";
+var userclicked_pronome = "";
+var isOpenButtons = true;
+var youtubevideoid = "";
 
 /// Websocket manager
 var jsonString;
@@ -67,31 +71,38 @@ function onMessage(evt)
 		Mensagem = replaceAll(Mensagem, ':raio:', '<i class="fas fa-bolt"></i>');
 		newAlert("https://images.habbografx.me/1593310722.png",decode_utf8(obj.data.subtitulo),decode_utf8(Mensagem),decode_utf8(obj.data.titulo),obj.data.usuario,"Jogar",obj.data.roomid);
 	} else if(obj.header == "video_phb"){
-
 		if(obj.data.tipo == "youtube"){
-			YoutubeVideoExecutar(obj.data.id);
+			youtubevideoid = obj.data.id;
+			YoutubeVideoExecutar();
 		} else if(obj.data.tipo == "twitch"){
 			TwitchVideoExecutar(obj.data.id);
 		} 
-
 	} else if(obj.header == "helloworld"){
-
 		logado = true;
 		setTimeout(function(){openBienvenue();},1000);
 		setTimeout(function(){document.getElementById("loadingspacephb").style.display = "none";},2000);
-
 		myusername = obj.data.username;
-
+		if(obj.data.username == "PHB")
+			debug = true;
 	}  else if(obj.header == "userclick"){
-		
-		if(obj.data.me == "true")
+		if(obj.data.me == true){
+			closeUserMenu();
 			return;
-
-		console.log("insere menu "+obj.data.username);
+		}
 		userclicked = true;
-
+		userclicked_username = obj.data.username;
+		if(obj.data.gender == "F")
+			userclicked_pronome = "a";
+		else 
+			userclicked_pronome = "o";
+		showUserMenu(obj.data.username);
+	}  else if(obj.header == "image_phb"){
+		AbrirImagem(obj.data.link);
+	} else if(obj.header == "entryroom"){
+		closeUserMenu();
+	} else if(obj.header == "exit_room"){
+		closeUserMenu();
 	}
-
 }
 function onError(evt)
 {
@@ -104,17 +115,67 @@ function doSend(message)
 }
 window.addEventListener("load", init, false);
 
-function clickclient() {
+/// Funções úteis 
 
-	if(userclicked == false)
-		return;
-
-	console.log("clicou fora")
-	userclicked = false;
-
+/// Botões user
+function SendWSUserBeijar(){
+var response = { header: "user_beijar", data: {"username": userclicked_username} };
+responseString = JSON.stringify(response);
+doSend(responseString);
+}
+function SendWSUserAbracar(){
+var response = { header: "user_abracar", data: {"username": userclicked_username} };
+responseString = JSON.stringify(response);
+doSend(responseString);
+}
+function SendWSUserSlime(){
+var response = { header: "user_slime", data: {"username": userclicked_username} };
+responseString = JSON.stringify(response);
+doSend(responseString);
+}
+function SendWSUserSex(){
+var response = { header: "user_sexo", data: {"username": userclicked_username} };
+responseString = JSON.stringify(response);
+doSend(responseString);
+}
+function SendWSUserEmpurrar(){
+var response = { header: "user_empurrar", data: {"username": userclicked_username} };
+responseString = JSON.stringify(response);
+doSend(responseString);
+}
+function SendWSUserPuxar(){
+var response = { header: "user_puxar", data: {"username": userclicked_username} };
+responseString = JSON.stringify(response);
+doSend(responseString);
+}
+function SendWSUserExplodir(){
+var response = { header: "user_explodir", data: {"username": userclicked_username} };
+responseString = JSON.stringify(response);
+doSend(responseString);
 }
 
-/// Funções úteis 
+function showUserMenu(username)
+{
+	if(debug)console.log("[SHOW USER MENU] " + username);
+		document.getElementById('usermenu').style.display = '';
+		document.getElementById("beijar_text").innerHTML = "Beijar "+username;
+		document.getElementById("abracar_text").innerHTML = "Abraçar "+username;
+		document.getElementById("slime_text").innerHTML = "Jogar slime n"+userclicked_pronome+" "+username;
+		document.getElementById("sexo_text").innerHTML = "Sexo com "+userclicked_pronome+" "+username;
+		document.getElementById("puxar_text").innerHTML = "Puxar "+username;
+		document.getElementById("empurrar_text").innerHTML = "Empurrar "+username;
+		document.getElementById("explodir_text").innerHTML = "Explodir "+username;
+		isOpenButtons = true;
+        document.querySelector('.buttons').style.width = "50px";
+        document.getElementById('close-button').style.transform = "scaleX(-1)";
+}
+
+function closeUserMenu()
+{
+	if(debug)console.log("[CLOSE USER MENU]");
+	document.getElementById('usermenu').style.display = 'none';
+}
+
 addEventListener('keyup', function(event) {
 
 	if(logado == false)
@@ -164,8 +225,9 @@ function closeBienvenue(){
 function logoutphb(){
 	window.location.href = "bye";
 }
-function YoutubeVideoExecutar(data){
-	document.getElementById("youtube-player").innerHTML = '<div class="illumina-box center ui-draggable ui-draggable-handle" style="z-index: 999; left: 631px; top: 304px;" id="youtubeplayer"><div class="illumina-box-title">&nbsp;</div><div id="removePlayer" onclick="removerplayer()" class="illumina-button-close"></div><iframe id="youtube-player" frameborder="0" allowfullscreen="1" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" title="YouTube video player" width="480" height="270" src="https://www.youtube.com/embed/'+data+'?autoplay=1&amp;fs=0&amp;modestbranding=1&amp;rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fhabbografx.com&amp;widgetid=1"></iframe> </div>';
+function YoutubeVideoExecutar(){
+	//document.getElementById("youtube-player").innerHTML = '<div class="illumina-box center ui-draggable ui-draggable-handle" style="z-index: 999; left: 631px; top: 304px;" id="youtubeplayer"><div class="illumina-box-title">&nbsp;</div><div id="removePlayer" onclick="removerplayer()" class="illumina-button-close"></div><div id="videophb"></div></div>';
+	document.getElementById("youtube-player").innerHTML = '<div class="illumina-box center ui-draggable ui-draggable-handle" style="z-index: 999; left: 631px; top: 304px;" id="youtubeplayer"><div class="illumina-box-title">&nbsp;</div><div id="removePlayer" onclick="removerplayer()" class="illumina-button-close"></div><iframe id="ytplayer" type="text/html" width="640" height="360"src="https://www.youtube.com/embed/'+youtubevideoid+'?autoplay=1&origin=https://habbografx.me"</div>';
 	$( "#youtubeplayer" ).draggable({ containment: "window" });
 }
 function removerplayer(){
@@ -226,7 +288,7 @@ function notify(roomId, username, text) {
         	'<div id="notify-'+notifyC+'" class="notifelement">'+
         	'<div id="ntf1">'+
         	'<div id="ntf2"></div>'+
-        	'<div id="ntf3"> <u>'+username+'</u></div>'+
+        	'<div id="ntf3"> <u style="text-decoration: none;">'+username+'</u></div>'+
         	'</div>'+
         	'<div id="ntf4">'+escapeHtml(text)+'</div>'+
         	'<div onclick="hideNotif(\''+notifyC+'\');" style="height: 18px;width: 5px;background: #ec2f26;" id="ntf5">'+
@@ -255,7 +317,7 @@ function notify(roomId, username, text) {
         	'<div id="notify-'+notifyC+'" class="notifelement">'+
         	'<div id="ntf1">'+
         	'<div id="ntf2"></div>'+
-        	'<div id="ntf3"> <u>'+username+'</u></div>'+
+        	'<div id="ntf3"> <u style="text-decoration: none;">'+username+'</u></div>'+
         	'</div>'+
         	'<div id="ntf4">'+escapeHtml(text)+'</div>'+
         	'<div onclick="hideNotif(\''+notifyC+'\');" style="height: 18px;width: 5px;background: #ec2f26;" id="ntf5">'+
@@ -272,7 +334,7 @@ function notify(roomId, username, text) {
     	$("#notifcontainer").prepend('        <div id="notify-' + notifyC + '" class="notifelement">\n' +
     		'            <div id="ntf1">\n' +
     		'                <div id="ntf2"></div>\n' +
-    		'                <div id="ntf3"><u>' + username + '</u></div>\n' +
+    		'                <div id="ntf3"><u style="text-decoration: none;">' + username + '</u></div>\n' +
     		'            </div>\n' +
     		'            <div id="ntf4">\n' +
     		'                ' + escapeHtml(text) + '\n' +

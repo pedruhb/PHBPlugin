@@ -64,6 +64,10 @@ public class LoadConfig {
             Emulator.getConfig().register("phbplugin.command.emoji.tamanho", "24");
             Emulator.getConfig().register("phbplugin.command.emoji.lista", "habbopages/chat/emoji.txt");
 
+            Emulator.getConfig().register("phbplugin.commands.staffons.minrank", "10");
+
+            Emulator.getConfig().register("phbplugin.nomecor.enabled", "1");
+
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

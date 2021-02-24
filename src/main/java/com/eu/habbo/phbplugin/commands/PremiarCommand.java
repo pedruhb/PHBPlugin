@@ -59,10 +59,11 @@ public class PremiarCommand extends Command {
             Integer gotw = 0;
             String prefixoemblema = Emulator.getConfig().getValue("commands.cmd_premiar.badge.prefix");
             Integer rank = habbo.getHabboInfo().getRank().getId();
-            Integer game_level = 0;
+            //Integer game_level = 0;
 
             /// Pega o nível do usuário
-            try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+            Integer game_level = Integer.valueOf(habbo.getHabboStats().cache.get("game_level").toString());
+            /*try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
                  PreparedStatement statement = connection.prepareStatement("SELECT game_level FROM users WHERE id = ?")) {
                 statement.setInt(1, userid);
                 try (ResultSet set = statement.executeQuery()) {
@@ -72,7 +73,7 @@ public class PremiarCommand extends Command {
                 }
             } catch (SQLException e) {
                 Emulator.getLogging().logSQLException(e);
-            }
+            }*/
 
             /// Pega a quantidade de moedas que o usuário irá receber
             try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
@@ -111,6 +112,9 @@ public class PremiarCommand extends Command {
             habbo.givePoints(0,duckets); // Duckets
 
             /// Adiciona um ponto na conta do usuário
+            habbo.getHabboStats().cache.put("game_level", game_level+1);
+            habbo.getHabboStats().cache.put("game_total_level", Integer.valueOf(habbo.getHabboStats().cache.get("game_total_level").toString())+1);
+
             try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
                  PreparedStatement pstmt = connection.prepareStatement("UPDATE users SET game_level = game_level+1,game_total_level = game_total_level+1 WHERE id = ? LIMIT 1", Statement.RETURN_GENERATED_KEYS)) {
                 pstmt.setInt(1, userid);

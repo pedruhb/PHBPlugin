@@ -4,6 +4,7 @@ import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 
 import java.sql.*;
+import java.util.List;
 
 public class ViewFakesCommand extends Command
 {
@@ -15,19 +16,22 @@ public class ViewFakesCommand extends Command
     @Override
     public boolean handle(GameClient gameClient, String[] strings) throws Exception
     {
-    String mensagem_alert = Emulator.getTexts().getValue("commands.text.cmd_viewfakes")+"\n\n";
+
+        StringBuilder message = new StringBuilder(Emulator.getTexts().getValue("commands.text.cmd_viewfakes"));
+
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
              PreparedStatement statement = connection.prepareStatement("SELECT DISTINCT ip_current AS ip, (SELECT COUNT(id) FROM users WHERE ip_current = ip AND online = '1') AS contas_fakes, (SELECT GROUP_concat(username) FROM users WHERE ip_current = ip AND online = '1') AS contas FROM users WHERE online = '1';")) {
             try (ResultSet set = statement.executeQuery()) {
                 while (set.next()) {
                     if(set.getInt("contas_fakes") > 1)
-                        mensagem_alert += set.getString("ip")+" -- "+set.getString("contas").replace(",", ", ")+"\n";
+                        message.append(set.getString("ip")+" - "+set.getString("contas").replace(",", ", ")+".").append("\r");
                 }
             }
         } catch (SQLException e) {
             Emulator.getLogging().logSQLException(e);
         }
-        gameClient.getHabbo().alert(mensagem_alert);
+
+        gameClient.getHabbo().alert(new String[]{message.toString()});
 
         return true;
     }

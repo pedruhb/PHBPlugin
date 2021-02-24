@@ -65,7 +65,13 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_tproom", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_mudardono", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_emoji", "'0', '1', '2'", "1", reloadPermissions);
-
+        reloadPermissions = registerPermission("cmd_rolldice", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_closedice", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("acc_closedice_room", "'0', '1', '2'", "2", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_pay", "'0', '1', '2'", "2", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_staffson", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_userson", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_rankalert", "'0', '1', '2'", "0", reloadPermissions);
 
 
 

@@ -24,7 +24,6 @@ public class EmojiCommand extends Command
 
     @Override
     public boolean handle(GameClient gameClient, String[] strings) throws Exception {
-        final Room room = gameClient.getHabbo().getHabboInfo().getCurrentRoom();
 
         if (!gameClient.getHabbo().getHabboStats().allowTalk())
             return true;
@@ -38,7 +37,13 @@ public class EmojiCommand extends Command
                     return true;
                 }
 
+                if(Emulator.getGameEnvironment().getHabboManager().getHabbo(strings[2]) == null){
+                    gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_emoji.user.naoencontrado"));
+                    return true;
+                }
+
                 String look = Emulator.getGameEnvironment().getHabboManager().getHabbo(strings[2]).getHabboInfo().getLook();
+
                 gameClient.getHabbo().getHabboStats().cache.put("emoji_command", "user");
                 gameClient.getHabbo().getHabboStats().cache.put("emoji_value", look);
 
@@ -49,10 +54,16 @@ public class EmojiCommand extends Command
                 gameClient.getHabbo().talk(" ");
                 gameClient.sendResponse(clearPrefixMessage);
 
+                return true;
+
             }  if(strings[1].equals("lista")) {
                 gameClient.sendResponse(new NuxAlertComposer(Emulator.getConfig().getValue("phbplugin.command.emoji.lista")));
+                return true;
             }
             else {
+
+                if(strings[1].equals("user"))
+                    return true;
 
                 Integer emojiId = Integer.parseInt(strings[1]);
 

@@ -242,6 +242,45 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_emoji", ":emoji");
             Emulator.getTexts().register("commands.texts.cmd_emoji.invalido", "Emoji inválido, deve ser um número entre 1-189. Para ver a lista de Emojis digite ':emoji lista'");
             Emulator.getTexts().register("commands.texts.cmd_emoji.exemplo", "Ou use :emoji user username para aparecer a carinha do usuário.");
+            Emulator.getTexts().register("commands.texts.cmd_emoji.user.naoencontrado", "Usuário informado não encontrado.");
+            Emulator.getTexts().register("commands.keys.cmd_cholamais", "cholamais");
+            Emulator.getTexts().register("commands.description.cmd_cholamais", ":cholamais");
+            // Veto
+            Emulator.getTexts().register("commands.description.cmd_rolldice", ":rolldice [quantidade]");
+            Emulator.getTexts().register("phbplugin.veto.cmd_rolldice.keys", "rolldice;rollthebones;rolldices;rolld");
+            Emulator.getTexts().register("phbplugin.veto.cmd_rolldice.rolled", "* Rodando %count% dices *");
+            Emulator.getTexts().register("commands.description.cmd_closedice", ":closedice [all]");
+            Emulator.getTexts().register("phbplugin.veto.cmd_closedice.keys", "closedice;cd;sluitdices");
+            Emulator.getTexts().register("phbplugin.veto.cmd_closedice.keywordall", "all");
+            Emulator.getTexts().register("phbplugin.veto.cmd_closedice.closed", "*Fechei %count% dices*");
+            Emulator.getTexts().register("phbplugin.veto.cmd_pay.keys", "pay;transfer");
+            Emulator.getTexts().register("phbplugin.veto.cmd_pay.incorrect.usage", "Argumentos para o pay inválidos.");
+            Emulator.getTexts().register("commands.description.cmd_pay", ":pay <username> <amount> <currency>");
+            Emulator.getTexts().register("generic.habbo.notfound", "Usuário não encontrado.");
+            Emulator.getTexts().register("phbplugin.veto.cmd_pay.self", "Você não pode pagar você mesmo!");
+            Emulator.getTexts().register("phbplugin.veto.cmd_pay.invalid_amount", "Valor inválido!");
+            Emulator.getTexts().register("phbplugin.veto.cmd_pay.not_enough", "Você não pode pagar %username%. Você não tem %amount% %type%!");
+            Emulator.getTexts().register("phbplugin.veto.cmd_pay.invalid_type", "O tipo de crédito %type% não existe!");
+            Emulator.getTexts().register("phbplugin.veto.cmd_pay.received", "%username% te transferiu %amount% %type%!");
+            Emulator.getTexts().register("phbplugin.veto.cmd_pay.transferred", "Você pagou %amount% %type% para %username%!");
+            Emulator.getTexts().register("phbplugin.veto.tradebanned", "Você não pode usar este comando pois está com as trocas banidas.");
+            //
+            Emulator.getTexts().register("commands.keys.cmd_staffson", "staffson");
+            Emulator.getTexts().register("commands.description.cmd_staffson", ":staffson");
+            Emulator.getTexts().register("commands.text.cmd_staffson", "Listagem de staffs online:");
+            Emulator.getTexts().register("commands.keys.cmd_userson", "userson");
+            Emulator.getTexts().register("commands.description.cmd_userson", ":userson");
+            Emulator.getTexts().register("commands.texts.cmd_userson.onroom", "está no quarto");
+            Emulator.getTexts().register("commands.texts.cmd_userson.onhotelview", "está no lobby.");
+            Emulator.getTexts().register("commands.text.cmd_userson", "Listagem de usuários online:");
+            Emulator.getTexts().register("commands.keys.cmd_rankalert", "rankalert;ra");
+            Emulator.getTexts().register("commands.description.cmd_rankalert", ":rankalert");
+            Emulator.getTexts().register("commands.texts.cmd_rankalert.success", "Você alertou %count% usuários.");
+            Emulator.getTexts().register("commands.texts.cmd_rankalert.error", "Parâmetros inválidos.");
+
+            Emulator.getTexts().register("phbplugin.command.cmd_userinfo.game_level", "Pontos de evento");
+            Emulator.getTexts().register("phbplugin.command.cmd_userinfo.game_total_level", "Pontos total de evento");
+            Emulator.getTexts().register("phbplugin.command.cmd_userinfo.prefixo", "Prefixo");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

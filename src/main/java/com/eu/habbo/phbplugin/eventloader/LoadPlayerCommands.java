@@ -62,6 +62,14 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new SitCommand());
             CommandHandler.addCommand(new MudarDonoDoQuartoCommand("cmd_mudardono", Emulator.getTexts().getValue("commands.keys.cmd_mudardono").split(";")));
             CommandHandler.addCommand(new EmojiCommand("cmd_emoji", Emulator.getTexts().getValue("commands.keys.cmd_emoji").split(";")));
+            CommandHandler.addCommand(new CholaMaisCommand());
+            CommandHandler.addCommand(new RollDiceCommand("cmd_rolldice", Emulator.getTexts().getValue("veto.cmd_rolldice.keys").split(";")));
+            CommandHandler.addCommand(new CloseDiceCommand("cmd_closedice", Emulator.getTexts().getValue("veto.cmd_closedice.keys").split(";")));
+            CommandHandler.addCommand(new PayCommand("cmd_pay", Emulator.getTexts().getValue("veto.cmd_pay.keys").split(";")));
+            CommandHandler.addCommand(new StaffsOnCommand("cmd_staffson", Emulator.getTexts().getValue("commands.keys.cmd_staffson").split(";")));
+            CommandHandler.addCommand(new UsersOnCommand("cmd_userson", Emulator.getTexts().getValue("commands.keys.cmd_userson").split(";")));
+            CommandHandler.addCommand(new RankAlertCommand("cmd_rankalert", Emulator.getTexts().getValue("commands.keys.cmd_rankalert").split(";")));
+            CommandHandler.addCommand(new UserInfoCommand());
 
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");

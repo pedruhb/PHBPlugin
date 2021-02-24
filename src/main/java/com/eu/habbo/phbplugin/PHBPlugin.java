@@ -378,6 +378,8 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
                     event.habbo.getHabboStats().cache.put("event_alert", set.getString("event_alert"));
                     event.habbo.getHabboStats().cache.put("sex_enabled", set.getString("sex_enabled"));
                     event.habbo.getHabboStats().cache.put("texto_cor", set.getString("texto_cor"));
+                    event.habbo.getHabboStats().cache.put("game_level", set.getString("game_level"));
+                    event.habbo.getHabboStats().cache.put("game_total_level", set.getString("game_total_level"));
                 }
             }
         } catch (SQLException e) {
@@ -385,14 +387,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         }
 
         /// Respeitos
-
-        /*
-        ALTER TABLE `permissions`
-	    ADD COLUMN `respects` INT(11) NOT NULL DEFAULT '3' AFTER `level`,
-	    ADD COLUMN `respectspet` INT(11) NOT NULL DEFAULT '3' AFTER `respects`;
-         */
-
-
         if(SimpleCacheManager.getInstance().get("respect-"+event.habbo.getHabboInfo().getId()) == null) {
             SimpleCacheManager.getInstance().put("respect-" + event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getRank().getVariables().get("respects"));
             SimpleCacheManager.getInstance().put("respectPet-" + event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getRank().getVariables().get("respectspet"));
@@ -435,24 +429,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     @EventHandler
     public static void onStaffCommands(UserCommandEvent event) {
-
-        /*
-        CREATE TABLE `phbcommandlogs` (
-	`user_id` INT(11) NOT NULL,
-	`room_id` INT(11) NOT NULL,
-	`timestamp` INT(11) NOT NULL,
-	`command` VARCHAR(256) NOT NULL DEFAULT '' COLLATE 'latin1_swedish_ci',
-	`params` VARCHAR(256) NOT NULL DEFAULT '' COLLATE 'latin1_swedish_ci',
-	`succes` ENUM('no','yes') NOT NULL DEFAULT 'yes' COLLATE 'latin1_swedish_ci',
-	INDEX `user_id` (`user_id`) USING BTREE,
-	INDEX `user_data` (`user_id`, `timestamp`) USING BTREE,
-	INDEX `command` (`command`) USING BTREE
-    )
-    COLLATE='latin1_swedish_ci'
-    ENGINE=MyISAM
-    ROW_FORMAT=DYNAMIC
-       ;
-         */
 
         String message = "";
         for (String s : event.args) {
