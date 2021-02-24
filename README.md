@@ -37,6 +37,9 @@
 :cataltd - Atualiza o catálogo e envia um alerta alertando de um novo raro disponível.
 :bemvindo - Menciona um usuário desejando boas-vindas ao hotel.
 :mudardono - Muda o dono de um quarto.
+:pay - Paga um usuário.
+:closedices - Fecha as dices ao seu redor.
+:rolldice - Roda as dices ao seu redor.
 ```
 
 # Comandos divertidos
@@ -108,3 +111,5 @@ Contém partes de códigos dos plugins abaixo
 [Rosie](https://git.krews.org/official-plugins/rosie)
 
 [websocket-plugin](https://git.krews.org/skeletor/websocket-plugin)
+
+[Veto](https://git.krews.org/official-plugins/veto)
