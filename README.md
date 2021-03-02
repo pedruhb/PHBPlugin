@@ -5,6 +5,7 @@
 ```
 :about - Comando about modificado, traduzido e com informações de pico de usuários e quartos.
 :empty - Comando de empty modificado, onde não apaga os raros ltd e gera suas moedas e diamantes antes de remover.
+:userinfo - Comando de user info modificado, com informações dos pontos do premiar.
 :sit - Comando sit modificado com cooldown.
 :buyroom - Comando de comprar quarto do Rosie, porém com verificação de tradeban.
 :sellroom - Comando de vender quarto do Rosie, porém com verificação de tradeban.
@@ -40,6 +41,9 @@
 :pay - Paga um usuário.
 :closedices - Fecha as dices ao seu redor.
 :rolldice - Roda as dices ao seu redor.
+:ra - Manda alerta para um determinado rank.
+:staffson - Mostra uma lista com staffs online.
+:userson - Mostra uma lista com os usuários online.
 ```
 
 # Comandos divertidos
