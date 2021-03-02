@@ -44,6 +44,8 @@
 :ra - Manda alerta para um determinado rank.
 :staffson - Mostra uma lista com staffs online.
 :userson - Mostra uma lista com os usuários online.
+:inv - Vê o inventário do usuário mencionado.
+:flaguser - Ativa ou desativa a troca de nome do usuário mencionado.
 ```
 
 # Comandos divertidos
