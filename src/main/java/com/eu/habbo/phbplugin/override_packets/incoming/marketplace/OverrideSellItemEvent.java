@@ -32,6 +32,11 @@ public class OverrideSellItemEvent extends MessageHandler {
             return;
         }
 
+        if(this.client.getHabbo().getHabboStats().cache.containsKey("ViewInventoryCommand")){
+            this.client.getHabbo().alert(Emulator.getTexts().getValue("commands.texts.cmd_inv.onsellitem"));
+            return;
+        }
+
         if (item != null) {
             if (!item.getBaseItem().allowMarketplace()) {
                 String message = Emulator.getTexts().getValue("scripter.warning.marketplace.forbidden").replace("%username%", this.client.getHabbo().getHabboInfo().getUsername()).replace("%itemname%", item.getBaseItem().getName()).replace("%credits%", credits + "");

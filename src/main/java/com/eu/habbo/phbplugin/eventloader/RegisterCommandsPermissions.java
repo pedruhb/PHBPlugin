@@ -72,8 +72,8 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_staffson", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_userson", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_rankalert", "'0', '1', '2'", "0", reloadPermissions);
-
-
+        reloadPermissions = registerPermission("cmd_inv", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_flaguser", "'0', '1', '2'", "0", reloadPermissions);
 
         if (reloadPermissions)
         {

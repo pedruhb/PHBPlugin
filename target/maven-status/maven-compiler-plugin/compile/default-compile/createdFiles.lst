@@ -124,6 +124,7 @@ com\eu\habbo\phbplugin\commands\SellRoomCommand.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserDuckets.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\EventAlert.class
 com\eu\habbo\phbplugin\commands\BuyRoomCommand.class
+com\eu\habbo\phbplugin\commands\ViewInventoryCommand.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserPoints.class
 com\eu\habbo\phbplugin\websockets\incoming\common\BeijarCommand.class
 com\eu\habbo\phbplugin\PHBPlugin.class
@@ -153,6 +154,7 @@ com\eu\habbo\phbplugin\websockets\incoming\common\SSOTicketEvent.class
 com\eu\habbo\phbplugin\eventloader\LoadPlayerCommands.class
 com\eu\habbo\phbplugin\override_packets\FurnitureClickedEvent.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\ImageComposer.class
+com\eu\habbo\phbplugin\commands\FlagUserCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\EmpurrarCommand$JSONEmpurrarCommand.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectUserWalkToFurni.class
 com\eu\habbo\phbplugin\commands\RankAlertCommand.class

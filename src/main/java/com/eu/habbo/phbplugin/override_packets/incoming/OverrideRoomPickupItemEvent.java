@@ -27,6 +27,12 @@ public class OverrideRoomPickupItemEvent extends MessageHandler {
         if (item instanceof InteractionPostIt)
             return;
 
+
+        if(this.client.getHabbo().getHabboStats().cache.containsKey("ViewInventoryCommand")){
+            this.client.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_inv.onpickitem"));
+            return;
+        }
+
         if (item.getUserId() == this.client.getHabbo().getHabboInfo().getId()) {
             room.pickUpItem(item, this.client.getHabbo());
         } else {

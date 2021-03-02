@@ -9,8 +9,14 @@ public class OverrideBuyItemEvent extends MessageHandler {
     public void handle() throws Exception {
         int offerId = this.packet.readInt();
 
+
         if(!this.client.getHabbo().getHabboStats().allowTrade()){
             this.client.getHabbo().alert(Emulator.getTexts().getValue("phbplugin.feiralivre.tradebanned"));
+            return;
+        }
+
+        if(this.client.getHabbo().getHabboStats().cache.containsKey("ViewInventoryCommand")){
+            this.client.getHabbo().alert(Emulator.getTexts().getValue("commands.texts.cmd_inv.onbuyitem"));
             return;
         }
 

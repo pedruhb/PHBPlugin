@@ -277,10 +277,27 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_rankalert", ":rankalert");
             Emulator.getTexts().register("commands.texts.cmd_rankalert.success", "Você alertou %count% usuários.");
             Emulator.getTexts().register("commands.texts.cmd_rankalert.error", "Parâmetros inválidos.");
-
             Emulator.getTexts().register("phbplugin.command.cmd_userinfo.game_level", "Pontos de evento");
             Emulator.getTexts().register("phbplugin.command.cmd_userinfo.game_total_level", "Pontos total de evento");
             Emulator.getTexts().register("phbplugin.command.cmd_userinfo.prefixo", "Prefixo");
+            Emulator.getTexts().register("commands.keys.cmd_inv", "inv");
+            Emulator.getTexts().register("commands.description.cmd_inv", ":inv");
+            Emulator.getTexts().register("commands.texts.cmd_inv.onbuyitem", "Você não pode comprar um item pois está com o comando inv ativado.");
+            Emulator.getTexts().register("commands.texts.cmd_inv.onsellitem", "Você não pode vender um item pois está com o comando inv ativado.");
+            Emulator.getTexts().register("commands.texts.cmd_inv.onplaceitem", "Desative a visualização de inventário do usuário para fazer isso.");
+            Emulator.getTexts().register("commands.texts.cmd_inv.onpickitem", "Saia do modo de visualização de inventário para poder escolher algum mobi.");
+            Emulator.getTexts().register("commands.texts.cmd_inv.ok", "Agora você pode visualizar os itens do usuário.");
+            Emulator.getTexts().register("commands.texts.cmd_inv.disabled", "Agora você pode usar seu inventário novamente.");
+            Emulator.getTexts().register("commands.texts.cmd_inv.isyou", "Você não pode usar este comando em sí mesmo.");
+            Emulator.getTexts().register("commands.texts.cmd_inv.invaliduser", "Usuário inválido.");
+            Emulator.getTexts().register("commands.texts.cmd_inv.invalidparams", "Parâmetros inválidos.");
+            Emulator.getTexts().register("commands.keys.cmd_flaguser", "flaguser");
+            Emulator.getTexts().register("commands.description.cmd_flaguser", ":flaguser");
+            Emulator.getTexts().register("commands.texts.cmd_flaguser.ok.target", "Agora você pode trocar o seu nome.");
+            Emulator.getTexts().register("commands.texts.cmd_flaguser.ok.client", "Agora o usuário poderá trocar de nome.");
+            Emulator.getTexts().register("commands.texts.cmd_flaguser.error.isyou", "Você não pode usar esse comando em sí mesmo.");
+            Emulator.getTexts().register("commands.texts.cmd_flaguser.error.user", "Usuário não encontrado.");
+            Emulator.getTexts().register("commands.texts.cmd_flaguser.error.params", "Parâmetros inválidos.");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

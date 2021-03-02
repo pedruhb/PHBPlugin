@@ -3,23 +3,21 @@ package com.eu.habbo.phbplugin;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.items.ItemInteraction;
 import com.eu.habbo.habbohotel.permissions.PermissionSetting;
+import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.messages.ICallable;
 import com.eu.habbo.messages.PacketManager;
 import com.eu.habbo.messages.incoming.Incoming;
+import com.eu.habbo.messages.incoming.MessageHandler;
 import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertComposer;
-import com.eu.habbo.habbohotel.users.Habbo;
-import com.eu.habbo.phbplugin.override_packets.FurnitureClickedEvent;
-import com.eu.habbo.phbplugin.override_packets.HabboPurchasesCatalogItemEvent;
-import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRoomPickupItemEvent;
+import com.eu.habbo.messages.outgoing.users.UserDataComposer;
 import com.eu.habbo.phbplugin.interactiontypes.*;
 import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemHead;
 import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemLegs;
 import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemPlanet;
-import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRequestMarketplaceConfigEvent;
-import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRequestUserProfileEvent;
-import com.eu.habbo.phbplugin.override_packets.incoming.OverrideRequestWearingBadgesEvent;
-import com.eu.habbo.phbplugin.override_packets.incoming.OverrideYoutubeRequestPlaylists;
+import com.eu.habbo.phbplugin.override_packets.FurnitureClickedEvent;
+import com.eu.habbo.phbplugin.override_packets.HabboPurchasesCatalogItemEvent;
+import com.eu.habbo.phbplugin.override_packets.incoming.*;
 import com.eu.habbo.phbplugin.override_packets.incoming.marketplace.OverrideBuyItemEvent;
 import com.eu.habbo.phbplugin.override_packets.incoming.marketplace.OverrideSellItemEvent;
 import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserShoutEvent;
@@ -30,28 +28,32 @@ import com.eu.habbo.phbplugin.utils.SimpleCacheManager;
 import com.eu.habbo.phbplugin.websockets.WebSocketManager;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
-import com.eu.habbo.phbplugin.websockets.outgoing.common.*;
+import com.eu.habbo.phbplugin.websockets.outgoing.common.EntryRoomComposer;
+import com.eu.habbo.phbplugin.websockets.outgoing.common.ExitRoomComposer;
+import com.eu.habbo.phbplugin.websockets.outgoing.common.SessionDataComposer;
+import com.eu.habbo.phbplugin.websockets.outgoing.common.UpdateCreditsComposer;
 import com.eu.habbo.phbplugin.wireds.effects.*;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
+import com.eu.habbo.plugin.events.furniture.FurniturePlacedEvent;
 import com.eu.habbo.plugin.events.users.*;
-import com.eu.habbo.messages.incoming.MessageHandler;
+import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
+import gnu.trove.map.hash.THashMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.lang.reflect.Field;
 import java.sql.*;
 import java.util.Map;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
-import gnu.trove.map.hash.THashMap;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import static com.eu.habbo.phbplugin.eventloader.loadAll.loadAll;
-import static com.eu.habbo.phbplugin.eventloader.RegisterCommandsPermissions.checkDatabase;
 import static com.eu.habbo.phbplugin.chat.SistemaMencao.Mencao;
+import static com.eu.habbo.phbplugin.eventloader.RegisterCommandsPermissions.checkDatabase;
+import static com.eu.habbo.phbplugin.eventloader.loadAll.loadAll;
 
 public class PHBPlugin extends HabboPlugin implements EventListener {
     public static PHBPlugin INSTANCE = null;
@@ -134,6 +136,14 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     @EventHandler
     public void onUserTalk(com.eu.habbo.plugin.events.users.UserTalkEvent event) {
         Mencao(event);
+    }
+
+    @EventHandler
+    public void FurniturePlacedEvent(FurniturePlacedEvent event) {
+        if(event.habbo.getHabboStats().cache.containsKey("ViewInventoryCommand")){
+            event.habbo.whisper(Emulator.getTexts().getValue("commands.texts.cmd_inv.onplaceitem"));
+            event.setCancelled(true);
+        }
     }
 
     @Override
@@ -331,6 +341,10 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     @EventHandler
     public void onUserDisconnectEvent(UserDisconnectEvent e) {
 
+        if(e.habbo.getHabboStats().cache.containsKey("ViewInventoryCommand")) {
+            e.habbo.getHabboStats().setAllowTrade(Boolean.getBoolean(e.habbo.getHabboStats().cache.get("ViewInventoryCommandTradeStatus").toString()));
+        }
+
         SimpleCacheManager.getInstance().put("respect-" + e.habbo.getHabboInfo().getId(), e.habbo.getHabboStats().respectPointsToGive);
         SimpleCacheManager.getInstance().put("respectPet-" + e.habbo.getHabboInfo().getId(), e.habbo.getHabboStats().petRespectPointsToGive);
 
@@ -396,7 +410,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             event.habbo.getHabboStats().respectPointsToGive = Integer.valueOf(SimpleCacheManager.getInstance().get("respect-"+event.habbo.getHabboInfo().getId()).toString());
             event.habbo.getHabboStats().petRespectPointsToGive = Integer.valueOf(SimpleCacheManager.getInstance().get("respectPet-"+event.habbo.getHabboInfo().getId()).toString());
         }
-
+        event.habbo.getClient().sendResponse(new UserDataComposer(event.habbo));
 
     }
 

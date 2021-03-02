@@ -4,8 +4,11 @@ import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.achievements.AchievementManager;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.items.CrackableReward;
+import com.eu.habbo.habbohotel.items.FurnitureType;
 import com.eu.habbo.habbohotel.items.Item;
 import com.eu.habbo.habbohotel.rooms.Room;
+import com.eu.habbo.habbohotel.rooms.RoomLayout;
+import com.eu.habbo.habbohotel.rooms.RoomTile;
 import com.eu.habbo.habbohotel.rooms.RoomUnit;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.users.HabboGender;
@@ -13,13 +16,17 @@ import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.messages.ServerMessage;
 import com.eu.habbo.messages.outgoing.inventory.AddHabboItemComposer;
 import com.eu.habbo.messages.outgoing.inventory.InventoryRefreshComposer;
+import com.eu.habbo.messages.outgoing.rooms.UpdateStackHeightComposer;
 import com.eu.habbo.messages.outgoing.rooms.items.AddFloorItemComposer;
 import com.eu.habbo.messages.outgoing.rooms.items.RemoveFloorItemComposer;
+import com.eu.habbo.messages.outgoing.rooms.items.RemoveWallItemComposer;
 import com.eu.habbo.messages.outgoing.users.UserClubComposer;
 import com.eu.habbo.messages.outgoing.users.UserPermissionsComposer;
 import com.eu.habbo.threading.runnables.CrackableExplode;
 import com.eu.habbo.util.pathfinding.Rotation;
+import gnu.trove.set.hash.THashSet;
 
+import java.awt.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -135,10 +142,38 @@ public class InteractionArcas extends HabboItem {
 
                     /// Apaga a arca
                     HabboItem item = habbo.getHabboInfo().getCurrentRoom().getHabboItem(this.getId());
-                    room.removeHabboItem(item);
-                    room.sendComposer(new RemoveFloorItemComposer(item, true).compose());
                     item.setRoomId(0);
                     Emulator.getGameEnvironment().getItemManager().deleteItem(item);
+                    /// Remove do quarto
+                    room.removeHabboItem(item);
+                    item.onPickUp(room);
+                    item.setRoomId(0);
+                    item.needsUpdate(true);
+                    if (item.getBaseItem().getType() == FurnitureType.FLOOR) {
+                        room.sendComposer(new RemoveFloorItemComposer(item).compose());
+                        THashSet<RoomTile> updatedTiles = new THashSet<>();
+                        Rectangle rectangle = RoomLayout.getRectangle(item.getX(), item.getY(), item.getBaseItem().getWidth(), item.getBaseItem().getLength(), item.getRotation());
+                        for (short x = (short) rectangle.x; x < rectangle.x + rectangle.getWidth(); x++) {
+                            for (short y = (short) rectangle.y; y < rectangle.y + rectangle.getHeight(); y++) {
+                                double stackHeight = room.getStackHeight(x, y, false);
+                                RoomTile tile = room.getLayout().getTile(x, y);
+
+                                if (tile != null) {
+                                    tile.setStackHeight(stackHeight);
+                                    updatedTiles.add(tile);
+                                }
+                            }
+                        }
+                        room.sendComposer(new UpdateStackHeightComposer(room, updatedTiles).compose());
+                        room.updateTiles(updatedTiles);
+                        for (RoomTile tile : updatedTiles) {
+                            room.updateHabbosAt(tile.x, tile.y);
+                            room.updateBotsAt(tile.x, tile.y);
+                        }
+                    } else if (item.getBaseItem().getType() == FurnitureType.WALL) {
+                        room.sendComposer(new RemoveWallItemComposer(item).compose());
+                    }
+                    //
                 }
                 return;
 
@@ -152,10 +187,39 @@ public class InteractionArcas extends HabboItem {
 
                     /// Apaga a arca
                     HabboItem item = habbo.getHabboInfo().getCurrentRoom().getHabboItem(this.getId());
-                    room.removeHabboItem(item);
-                    room.sendComposer(new RemoveFloorItemComposer(item, true).compose());
                     item.setRoomId(0);
                     Emulator.getGameEnvironment().getItemManager().deleteItem(item);
+                    /// Remove do quarto
+                    room.removeHabboItem(item);
+                    item.onPickUp(room);
+                    item.setRoomId(0);
+                    item.needsUpdate(true);
+                    if (item.getBaseItem().getType() == FurnitureType.FLOOR) {
+                        room.sendComposer(new RemoveFloorItemComposer(item).compose());
+                        THashSet<RoomTile> updatedTiles = new THashSet<>();
+                        Rectangle rectangle = RoomLayout.getRectangle(item.getX(), item.getY(), item.getBaseItem().getWidth(), item.getBaseItem().getLength(), item.getRotation());
+                        for (short x = (short) rectangle.x; x < rectangle.x + rectangle.getWidth(); x++) {
+                            for (short y = (short) rectangle.y; y < rectangle.y + rectangle.getHeight(); y++) {
+                                double stackHeight = room.getStackHeight(x, y, false);
+                                RoomTile tile = room.getLayout().getTile(x, y);
+
+                                if (tile != null) {
+                                    tile.setStackHeight(stackHeight);
+                                    updatedTiles.add(tile);
+                                }
+                            }
+                        }
+                        room.sendComposer(new UpdateStackHeightComposer(room, updatedTiles).compose());
+                        room.updateTiles(updatedTiles);
+                        for (RoomTile tile : updatedTiles) {
+                            room.updateHabbosAt(tile.x, tile.y);
+                            room.updateBotsAt(tile.x, tile.y);
+                        }
+                    } else if (item.getBaseItem().getType() == FurnitureType.WALL) {
+                        room.sendComposer(new RemoveWallItemComposer(item).compose());
+                    }
+                    //
+
                 }
                 return;
             } else if (premio_tipo.equals("diamantes")) {
@@ -166,13 +230,41 @@ public class InteractionArcas extends HabboItem {
                     habbo.givePoints(5, premio_valor); // Duckets
                     habbo.whisper(Emulator.getTexts().getValue("interactions.arca.text.give_diamantes").replace("%valor%", String.valueOf(premio_valor)));
 
-
                     /// Apaga a arca
                     HabboItem item = habbo.getHabboInfo().getCurrentRoom().getHabboItem(this.getId());
-                    room.removeHabboItem(item);
-                    room.sendComposer(new RemoveFloorItemComposer(item, true).compose());
                     item.setRoomId(0);
                     Emulator.getGameEnvironment().getItemManager().deleteItem(item);
+                    /// Remove do quarto
+                    room.removeHabboItem(item);
+                    item.onPickUp(room);
+                    item.setRoomId(0);
+                    item.needsUpdate(true);
+                    if (item.getBaseItem().getType() == FurnitureType.FLOOR) {
+                        room.sendComposer(new RemoveFloorItemComposer(item).compose());
+                        THashSet<RoomTile> updatedTiles = new THashSet<>();
+                        Rectangle rectangle = RoomLayout.getRectangle(item.getX(), item.getY(), item.getBaseItem().getWidth(), item.getBaseItem().getLength(), item.getRotation());
+                        for (short x = (short) rectangle.x; x < rectangle.x + rectangle.getWidth(); x++) {
+                            for (short y = (short) rectangle.y; y < rectangle.y + rectangle.getHeight(); y++) {
+                                double stackHeight = room.getStackHeight(x, y, false);
+                                RoomTile tile = room.getLayout().getTile(x, y);
+
+                                if (tile != null) {
+                                    tile.setStackHeight(stackHeight);
+                                    updatedTiles.add(tile);
+                                }
+                            }
+                        }
+                        room.sendComposer(new UpdateStackHeightComposer(room, updatedTiles).compose());
+                        room.updateTiles(updatedTiles);
+                        for (RoomTile tile : updatedTiles) {
+                            room.updateHabbosAt(tile.x, tile.y);
+                            room.updateBotsAt(tile.x, tile.y);
+                        }
+                    } else if (item.getBaseItem().getType() == FurnitureType.WALL) {
+                        room.sendComposer(new RemoveWallItemComposer(item).compose());
+                    }
+                    //
+
                 }
                 return;
             } else if (premio_tipo.equals("gotw")) {
@@ -185,10 +277,38 @@ public class InteractionArcas extends HabboItem {
 
                     /// Apaga a arca
                     HabboItem item = habbo.getHabboInfo().getCurrentRoom().getHabboItem(this.getId());
-                    room.removeHabboItem(item);
-                    room.sendComposer(new RemoveFloorItemComposer(item, true).compose());
                     item.setRoomId(0);
                     Emulator.getGameEnvironment().getItemManager().deleteItem(item);
+                    /// Remove do quarto
+                    room.removeHabboItem(item);
+                    item.onPickUp(room);
+                    item.setRoomId(0);
+                    item.needsUpdate(true);
+                    if (item.getBaseItem().getType() == FurnitureType.FLOOR) {
+                        room.sendComposer(new RemoveFloorItemComposer(item).compose());
+                        THashSet<RoomTile> updatedTiles = new THashSet<>();
+                        Rectangle rectangle = RoomLayout.getRectangle(item.getX(), item.getY(), item.getBaseItem().getWidth(), item.getBaseItem().getLength(), item.getRotation());
+                        for (short x = (short) rectangle.x; x < rectangle.x + rectangle.getWidth(); x++) {
+                            for (short y = (short) rectangle.y; y < rectangle.y + rectangle.getHeight(); y++) {
+                                double stackHeight = room.getStackHeight(x, y, false);
+                                RoomTile tile = room.getLayout().getTile(x, y);
+
+                                if (tile != null) {
+                                    tile.setStackHeight(stackHeight);
+                                    updatedTiles.add(tile);
+                                }
+                            }
+                        }
+                        room.sendComposer(new UpdateStackHeightComposer(room, updatedTiles).compose());
+                        room.updateTiles(updatedTiles);
+                        for (RoomTile tile : updatedTiles) {
+                            room.updateHabbosAt(tile.x, tile.y);
+                            room.updateBotsAt(tile.x, tile.y);
+                        }
+                    } else if (item.getBaseItem().getType() == FurnitureType.WALL) {
+                        room.sendComposer(new RemoveWallItemComposer(item).compose());
+                    }
+                    //
                 }
                 return;
             } else if (premio_tipo.equals("item")) {
@@ -200,12 +320,38 @@ public class InteractionArcas extends HabboItem {
 
                     /// Apaga a arca
                     HabboItem item = habbo.getHabboInfo().getCurrentRoom().getHabboItem(this.getId());
-                    room.removeHabboItem(item);
-                    room.sendComposer(new RemoveFloorItemComposer(item, true).compose());
                     item.setRoomId(0);
                     Emulator.getGameEnvironment().getItemManager().deleteItem(item);
+                    /// Remove do quarto
+                    room.removeHabboItem(item);
+                    item.onPickUp(room);
+                    item.setRoomId(0);
+                    item.needsUpdate(true);
+                    if (item.getBaseItem().getType() == FurnitureType.FLOOR) {
+                        room.sendComposer(new RemoveFloorItemComposer(item).compose());
+                        THashSet<RoomTile> updatedTiles = new THashSet<>();
+                        Rectangle rectangle = RoomLayout.getRectangle(item.getX(), item.getY(), item.getBaseItem().getWidth(), item.getBaseItem().getLength(), item.getRotation());
+                        for (short x = (short) rectangle.x; x < rectangle.x + rectangle.getWidth(); x++) {
+                            for (short y = (short) rectangle.y; y < rectangle.y + rectangle.getHeight(); y++) {
+                                double stackHeight = room.getStackHeight(x, y, false);
+                                RoomTile tile = room.getLayout().getTile(x, y);
 
-                    room.updateTile(room.getLayout().getTile(item.getX(), item.getY()));
+                                if (tile != null) {
+                                    tile.setStackHeight(stackHeight);
+                                    updatedTiles.add(tile);
+                                }
+                            }
+                        }
+                        room.sendComposer(new UpdateStackHeightComposer(room, updatedTiles).compose());
+                        room.updateTiles(updatedTiles);
+                        for (RoomTile tile : updatedTiles) {
+                            room.updateHabbosAt(tile.x, tile.y);
+                            room.updateBotsAt(tile.x, tile.y);
+                        }
+                    } else if (item.getBaseItem().getType() == FurnitureType.WALL) {
+                        room.sendComposer(new RemoveWallItemComposer(item).compose());
+                    }
+                    //
 
                     /// Dá o item ao usuário
                     Item rewardItem = Emulator.getGameEnvironment().getItemManager().getItem(premio_valor);
