@@ -17,7 +17,7 @@ public class BuilderCommand extends Command {
     public boolean handle(GameClient gameClient, String[] strings) throws Exception {
 
         final Room room = gameClient.getHabbo().getHabboInfo().getCurrentRoom();
-        
+
         if(!room.isOwner(gameClient.getHabbo())) {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_builder.room"));
             return false;

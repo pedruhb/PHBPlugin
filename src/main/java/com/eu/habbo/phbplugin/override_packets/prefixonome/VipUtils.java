@@ -130,9 +130,9 @@ public class VipUtils
                 return;
             } else if(Integer.valueOf(Emulator.getConfig().getValue("phbplugin.command.not.found.error.enabled")) == 1) {
                if(roomChatMessage.getUnfilteredMessage().startsWith(":")){
-                   if(roomChatMessage.getUnfilteredMessage().startsWith(":D") || roomChatMessage.getUnfilteredMessage().startsWith(":)") ||
-                           roomChatMessage.getUnfilteredMessage().startsWith(":c") || roomChatMessage.getUnfilteredMessage().startsWith(":]") || roomChatMessage.getUnfilteredMessage().startsWith(":[") ||
-                                   roomChatMessage.getUnfilteredMessage().startsWith(":o") || roomChatMessage.getUnfilteredMessage().startsWith(":v") || roomChatMessage.getUnfilteredMessage().startsWith(":p")){
+                   if(roomChatMessage.getUnfilteredMessage().contains(":D") || roomChatMessage.getUnfilteredMessage().contains(":)") ||
+                           roomChatMessage.getUnfilteredMessage().contains(":c") || roomChatMessage.getUnfilteredMessage().contains(":]") || roomChatMessage.getUnfilteredMessage().contains(":[") ||
+                                   roomChatMessage.getUnfilteredMessage().contains(":o") || roomChatMessage.getUnfilteredMessage().contains(":v") || roomChatMessage.getUnfilteredMessage().contains(":p") || roomChatMessage.getUnfilteredMessage().contains(": ")){
                    } else {
                        if(!roomChatMessage.getMessage().contains("emoji")) {
                            habbo.whisper(Emulator.getTexts().getValue("phbplugin.texts.command.not.found"));

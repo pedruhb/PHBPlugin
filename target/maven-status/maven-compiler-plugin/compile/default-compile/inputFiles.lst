@@ -36,6 +36,7 @@ C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugi
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\incoming\IncomingWebMessage.java
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\incoming\marketplace\OverrideSellItemEvent.java
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\PingComposer.java
+C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\FlagUserCommand.java
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\incoming\common\ResponderMencao.java
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\GiveCreditsCommand.java
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\RankAlertCommand.java
@@ -128,6 +129,7 @@ C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugi
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\BeijarCommand.java
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\MudarDonoDoQuartoCommand.java
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\incoming\marketplace\OverrideBuyItemEvent.java
+C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\BuilderCommand.java
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\NukeCommand.java
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\interactiontypes\InteractionArcas.java
 C:\Users\pedro\Documents\PHBPlugin\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\OpenRoomCommand.java
