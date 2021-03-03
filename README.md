@@ -46,6 +46,7 @@
 :userson - Mostra uma lista com os usuários online.
 :inv - Vê o inventário do usuário mencionado.
 :flaguser - Ativa ou desativa a troca de nome do usuário mencionado.
+:builder - Comando tele que é ativado somente se o usuário for dono do quarto.
 ```
 
 # Comandos divertidos
