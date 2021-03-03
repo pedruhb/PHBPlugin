@@ -298,6 +298,9 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_flaguser.error.isyou", "Você não pode usar esse comando em sí mesmo.");
             Emulator.getTexts().register("commands.texts.cmd_flaguser.error.user", "Usuário não encontrado.");
             Emulator.getTexts().register("commands.texts.cmd_flaguser.error.params", "Parâmetros inválidos.");
+            Emulator.getTexts().register("commands.keys.cmd_builder", "builder");
+            Emulator.getTexts().register("commands.description.cmd_builder", ":builder");
+            Emulator.getTexts().register("commands.text.cmd_builder.room", "Apenas o dono do quarto pode utilizar esse comando.");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

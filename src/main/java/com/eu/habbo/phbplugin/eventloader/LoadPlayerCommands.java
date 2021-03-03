@@ -72,6 +72,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new UserInfoCommand());
             CommandHandler.addCommand(new ViewInventoryCommand("cmd_inv", Emulator.getTexts().getValue("commands.keys.cmd_inv").split(";")));
             CommandHandler.addCommand(new FlagUserCommand("cmd_inv", Emulator.getTexts().getValue("commands.keys.cmd_flaguser").split(";")));
+            CommandHandler.addCommand(new BuilderCommand("cmd_builder", Emulator.getTexts().getValue("commands.keys.cmd_builder").split(";")));
 
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");
