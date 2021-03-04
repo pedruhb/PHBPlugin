@@ -5,6 +5,7 @@ import com.eu.habbo.networking.Server;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClientManager;
 import com.eu.habbo.phbplugin.websockets.incoming.IncomingWebMessage;
 import com.eu.habbo.phbplugin.websockets.incoming.common.*;
+import com.eu.habbo.phbplugin.websockets.outgoing.common.EditarItemComposer;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.EventAlert;
 import com.eu.habbo.phbplugin.websockets.security.SSLCertificateLoader;
 import gnu.trove.map.hash.THashMap;
@@ -74,6 +75,7 @@ public class WebSocketManager extends Server {
         this.registerMessage("user_explodir", ExplodirCommand.class);
         this.registerMessage("user_empurrar", EmpurrarCommand.class);
         this.registerMessage("user_puxar", PuxarCommand.class);
+        this.registerMessage("editar_item", EditarItemEvent.class);
         }
 
     public void registerMessage(String key, Class<? extends IncomingWebMessage> message) {

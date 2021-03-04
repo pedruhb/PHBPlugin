@@ -9,6 +9,7 @@ import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.messages.outgoing.rooms.RoomRelativeMapComposer;
 import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
+import com.eu.habbo.phbplugin.websockets.outgoing.common.EditarItemComposer;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.MencaoComposer;
 
 import java.sql.Connection;
@@ -37,9 +38,6 @@ public class EditItemCommand extends Command
                 String sql = "";
                 String parametro = strings[2];
                 String valor = strings[3].replace("'", "").replace("\\", "");
-
-                System.out.println(parametro);
-                System.out.println(valor);
 
                 if(parametro.equals("width")){
                     sql = "UPDATE items_base SET width = '"+Integer.valueOf(valor)+"' WHERE id = '"+itemid+"';";
@@ -131,6 +129,20 @@ public class EditItemCommand extends Command
                 return true;
             }
         } else {
+
+            if(strings.length == 2){
+                Integer itemid = Integer.valueOf(strings[1]);
+                Item baseItem = Emulator.getGameEnvironment().getItemManager().getItem(itemid);
+                    if (baseItem == null) {
+                    gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_editaritem.mobinaoexiste").replace("%id%", itemid.toString()));
+                    return true;
+                 } else {
+                    PHBPlugin.sendWSForUser(new EditarItemComposer(baseItem.getId()), gameClient.getHabbo());
+                    return true;
+                    }
+                }
+
+
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_editaritem.error"));
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_editaritem.exemplo"));
         }

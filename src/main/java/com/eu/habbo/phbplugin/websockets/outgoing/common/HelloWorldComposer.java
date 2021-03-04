@@ -5,10 +5,12 @@ import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.google.gson.JsonPrimitive;
 
 public class HelloWorldComposer extends OutgoingWebMessage {
-
     public HelloWorldComposer(Habbo user) {
         super("helloworld");
-        this.data.add("phb", new JsonPrimitive("lindo"));
+        this.data.add("Powered By", new JsonPrimitive("PHB"));
+        this.data.add("WhatsApp", new JsonPrimitive("+5521998149241"));
+        this.data.add("Discord", new JsonPrimitive("PedroHB#9569"));
+        this.data.add("Email", new JsonPrimitive("pedrohenrique12342@gmail.com"));
         this.data.add("username", new JsonPrimitive(user.getHabboInfo().getUsername()));
     }
 }

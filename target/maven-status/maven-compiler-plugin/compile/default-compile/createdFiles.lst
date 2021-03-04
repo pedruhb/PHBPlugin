@@ -77,6 +77,7 @@ com\eu\habbo\phbplugin\eventloader\loadAll.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideRequestWearingBadgesEvent.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserBadge$JsonData.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectSendUserToRoom$1.class
+com\eu\habbo\phbplugin\websockets\incoming\common\EditarItemEvent.class
 com\eu\habbo\phbplugin\websockets\security\SSLCertificateLoader.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectCloseDices$JsonData.class
 com\eu\habbo\phbplugin\websockets\incoming\common\ResponderUser$JSONResponderUser.class
@@ -104,6 +105,7 @@ com\eu\habbo\phbplugin\wireds\effects\WiredEffectUserWalkToFurni$1.class
 com\eu\habbo\phbplugin\commands\AmarrarCommand.class
 com\eu\habbo\phbplugin\eventloader\LoadTexts.class
 com\eu\habbo\phbplugin\websockets\incoming\common\SexCommand.class
+com\eu\habbo\phbplugin\websockets\outgoing\common\EditarItemComposer.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideRequestMarketplaceConfigEvent.class
 com\eu\habbo\phbplugin\websockets\incoming\common\MoveAvatarEvent$JSONMoveAvatarEvent.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserEffect$JsonData.class
@@ -115,6 +117,7 @@ com\eu\habbo\phbplugin\websockets\incoming\IncomingWebMessage$JSONIncomingEvent.
 com\eu\habbo\phbplugin\commands\CataLTDCommand.class
 com\eu\habbo\phbplugin\commands\EditItemCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\ExplodirCommand.class
+com\eu\habbo\phbplugin\websockets\incoming\common\EditarItemEvent$JSONObtido.class
 com\eu\habbo\phbplugin\websockets\incoming\IncomingWebMessage.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserDuckets$1.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectCloseDices$1.class

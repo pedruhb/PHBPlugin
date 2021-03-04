@@ -4,7 +4,6 @@ import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.google.gson.JsonPrimitive;
 
 public class MencaoComposer extends OutgoingWebMessage {
-
     public MencaoComposer(String mensagem, String remetente, Integer quarto) {
         super("mencao");
         this.data.add("mensagem", new JsonPrimitive(mensagem));

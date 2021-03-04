@@ -223,6 +223,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_editaritem.exemplo", "Exemplo: :editaritem 4768 allow_sit 1");
             Emulator.getTexts().register("commands.texts.cmd_editaritem.error", "Houve um erro ao executar o comando, você pode ter definido um valor inválido.");
             Emulator.getTexts().register("commands.texts.cmd_editaritem.sucesso", "O parâmetro %param% do item %id% foi definido para %valor%.");
+            Emulator.getTexts().register("commands.texts.cmd_editaritem.sucesso.ws", "Você acabou de editar o item %id%.");
             Emulator.getTexts().register("commands.keys.cmd_layphb", "lay;deitar");
             Emulator.getTexts().register("commands.description.cmd_layphb", ":lay");
             Emulator.getTexts().register("commands.texts.cmd_layphb.error", "Não foi possível usar o lay, verifique o piso ao redor e se você está em diagonal.");
