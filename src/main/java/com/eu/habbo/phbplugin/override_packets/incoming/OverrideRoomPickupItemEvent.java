@@ -44,17 +44,18 @@ public class OverrideRoomPickupItemEvent extends MessageHandler {
             if (room.hasRights(this.client.getHabbo())) {
                 if (this.client.getHabbo().hasPermission(Permission.ACC_ANYROOMOWNER) ) {
                     if (this.client.getHabbo().getHabboInfo().getRank().getPermissions().get("acc_removermobis").setting == PermissionSetting.ALLOWED) {
-                        item.setUserId(this.client.getHabbo().getHabboInfo().getId());
 
-                        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("INSERT INTO `phbplugin_paylogs` (`user_envia`, `user_recebe`, `valor`, `currency`, `time`) VALUES (?, ?, ?, ?, ?);")) {
-                            statement.setInt(1, gameClient.getHabbo().getHabboInfo().getId());
-                            statement.setInt(2, habbo.getHabboInfo().getId());
-                            statement.setInt(3, amount);
-                            statement.setInt(4, type);
+                        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("INSERT INTO `phbplugin_pegarmobis_logs` (`user_id`, `item_id`, `dono_item_id`, `quarto_id`, `time`) VALUES (?, ?, ?, ?, ?);")) {
+                            statement.setInt(1, this.client.getHabbo().getHabboInfo().getId());
+                            statement.setInt(2, item.getId());
+                            statement.setInt(3, item.getUserId());
+                            statement.setInt(4, room.getId());
                             statement.setInt(5, Emulator.getIntUnixTimestamp());
                             statement.executeUpdate();
                         } catch (SQLException e) {
                         }
+
+                        item.setUserId(this.client.getHabbo().getHabboInfo().getId());
 
                     } else {
                         this.client.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.acc_removermobis.error"));

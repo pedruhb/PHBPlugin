@@ -410,7 +410,9 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             event.habbo.getHabboStats().respectPointsToGive = Integer.valueOf(SimpleCacheManager.getInstance().get("respect-"+event.habbo.getHabboInfo().getId()).toString());
             event.habbo.getHabboStats().petRespectPointsToGive = Integer.valueOf(SimpleCacheManager.getInstance().get("respectPet-"+event.habbo.getHabboInfo().getId()).toString());
         }
-        event.habbo.getClient().sendResponse(new UserDataComposer(event.habbo));
+
+        if(event.habbo.getClient() != null)
+         event.habbo.getClient().sendResponse(new UserDataComposer(event.habbo));
 
     }
 
@@ -423,7 +425,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
                 if (!event.catalogItem.isLimited())
                     return;
 
-                if (event.habbo.getHabboInfo().getRank().getPermissions().get("acc_hotel.alert.ltd.buy").setting == PermissionSetting.DISALLOWED)
+                if (event.habbo.getHabboInfo().getRank().getPermissions().get("acc_hotel_alertltdbuy").setting == PermissionSetting.DISALLOWED)
                     return;
 
                 HabboItem firstItem = (HabboItem) event.itemsList.toArray()[0];

@@ -49,7 +49,7 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_bater", "'0', '1'", "1", reloadPermissions);
         reloadPermissions = registerPermission("cmd_ondeta", "'0', '1'", "1", reloadPermissions);
         reloadPermissions = registerPermission("cmd_disablesex", "'0', '1'", "1", reloadPermissions);
-        reloadPermissions = registerPermission("acc_hotel.alert.ltd.buy", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("acc_hotel_alertltdbuy", "'0', '1'", "1", reloadPermissions);
         reloadPermissions = registerPermission("acc_removermobis", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_hotelimage", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_roomimage", "'0', '1'", "1", reloadPermissions);
