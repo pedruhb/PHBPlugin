@@ -11,6 +11,7 @@ import com.eu.habbo.phbplugin.commands.OndeTaCommand;
 import com.eu.habbo.phbplugin.websockets.WebSocketManager;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
+import com.eu.habbo.phbplugin.websockets.outgoing.common.EditarItemComposer;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.MencaoComposer;
 import com.google.gson.JsonObject;
 
@@ -94,6 +95,21 @@ public class FurnitureClickedEvent implements ICallable
             }
         }
 
+        /// Editar Item
+        if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey("editaritem")) {
+            messageHandler.isCancelled = true;
+            final Room room = messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom();
+            if (room != null) {
+                final int itemId = messageHandler.packet.readInt();
+                final HabboItem item = room.getHabboItem(itemId);
+                try {
+                    PHBPlugin.sendWSForUser(new EditarItemComposer(item.getBaseItem().getId()), messageHandler.client.getHabbo());
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                messageHandler.client.getHabbo().getHabboStats().cache.remove("editaritem");
+            }
+        }
     }
 }
 

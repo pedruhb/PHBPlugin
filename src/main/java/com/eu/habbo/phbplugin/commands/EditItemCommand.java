@@ -142,9 +142,11 @@ public class EditItemCommand extends Command
                     }
                 }
 
+            gameClient.getHabbo().whisper("Clique duas vezes em um mobi para abrir o menu de edição.");
+            gameClient.getHabbo().getHabboStats().cache.put("editaritem", true);
+            gameClient.getHabbo().whisper("Você também pode usar :editaritem id para abrir o menu de edição.");
+            gameClient.getHabbo().whisper("Caso deseja editar sem o menu, use :editaritem id parametro valor, exemplo: :editaritem 1 allow_sit 1");
 
-            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_editaritem.error"));
-            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_editaritem.exemplo"));
         }
         return true;
     }
