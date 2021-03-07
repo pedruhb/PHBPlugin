@@ -3,12 +3,8 @@ package com.eu.habbo.phbplugin.commands;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
-import com.eu.habbo.habbohotel.rooms.RoomState;
-import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertComposer;
 import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertKeys;
-import com.eu.habbo.phbplugin.PHBPlugin;
-import com.eu.habbo.phbplugin.websockets.outgoing.common.EventAlert;
 import gnu.trove.map.hash.THashMap;
 
 public class DjCommand extends Command

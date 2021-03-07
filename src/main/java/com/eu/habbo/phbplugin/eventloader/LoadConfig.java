@@ -57,17 +57,14 @@ public class LoadConfig {
             Emulator.getConfig().register("ws.host", "127.0.0.1");
             Emulator.getConfig().register("ws.port", "8443");
             Emulator.getConfig().register("ws.cert.pass", "MUDEISSO");
-
             Emulator.getConfig().register("phbplugin.command.emoji.user.url", "http://habbo.city/habbo-imaging/avatarimage?figure=%look%&headonly=1");
             Emulator.getConfig().register("phbplugin.command.emoji.url", "http://localhost/swf/c_images/phbplugin_emojis/%id%.png");
             Emulator.getConfig().register("phbplugin.command.emoji.limite", "189");
             Emulator.getConfig().register("phbplugin.command.emoji.tamanho", "24");
             Emulator.getConfig().register("phbplugin.command.emoji.lista", "habbopages/chat/emoji.txt");
-
             Emulator.getConfig().register("phbplugin.commands.staffons.minrank", "10");
-
             Emulator.getConfig().register("phbplugin.nomecor.enabled", "1");
-
+            Emulator.getConfig().register("phbplugin.blockcmd.enabled", "1");
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

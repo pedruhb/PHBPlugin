@@ -30,11 +30,6 @@ public class FurniDataCommand extends Command implements EventListener
         return true;
     }
 
-    @EventHandler
-    public static void onUserExitRoomEvent(final UserExitRoomEvent event) {
-        event.habbo.getHabboStats().cache.remove(FurniDataCommand.FURNIDATA_KEY);
-    }
-
     static {
         FurniDataCommand.FURNIDATA_KEY = "furnidata.ison";
     }

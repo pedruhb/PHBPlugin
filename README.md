@@ -1,11 +1,20 @@
 # PHBPlugin
  Um plug-in completo para o Arcturus Emulator e em constante atualizações.
 
+# Comandos originais modificados
+```
+:about - Comando about modificado, traduzido e com informações de pico de usuários e quartos.
+:empty - Comando de empty modificado, onde não apaga os raros ltd e gera suas moedas e diamantes antes de remover.
+:userinfo - Comando de user info modificado, com informações dos pontos do premiar.
+:invisible - Comando invisible modificado, onde você continuará invisível caso mude de quarto, só desativando através do comando.
+:sit - Comando sit modificado com cooldown.
+```
 # Comandos de ferramentas
 ```
 :about - Comando about modificado, traduzido e com informações de pico de usuários e quartos.
 :empty - Comando de empty modificado, onde não apaga os raros ltd e gera suas moedas e diamantes antes de remover.
 :userinfo - Comando de user info modificado, com informações dos pontos do premiar.
+:invisible - Comando invisible modificado, onde você continuará invisível caso mude de quarto, só desativando através do comando.
 :sit - Comando sit modificado com cooldown.
 :buyroom - Comando de comprar quarto do Rosie, porém com verificação de tradeban.
 :sellroom - Comando de vender quarto do Rosie, porém com verificação de tradeban.
@@ -47,6 +56,7 @@
 :inv - Vê o inventário do usuário mencionado.
 :flaguser - Ativa ou desativa a troca de nome do usuário mencionado.
 :builder - Comando tele que é ativado somente se o usuário for dono do quarto.
+:blockcmd - Bloqueia um comando na sala. (há uma permissão para override)
 ```
 
 # Comandos divertidos

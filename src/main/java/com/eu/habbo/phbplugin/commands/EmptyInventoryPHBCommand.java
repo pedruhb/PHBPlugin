@@ -131,7 +131,8 @@ public class EmptyInventoryPHBCommand extends Command {
                 habbo.getClient().sendResponse(new InventoryItemsComposer(0, 1, gameClient.getHabbo().getInventory().getItemsComponent().getItems()));
 
                 /// Carrega os items
-                try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("SELECT * FROM items WHERE room_id = '0' AND user_id = ?;")) {
+                try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                     PreparedStatement statement = connection.prepareStatement("SELECT * FROM items WHERE room_id = '0' AND user_id = ?;")) {
                     statement.setInt(1, habbo.getHabboInfo().getId());
                     try (ResultSet set = statement.executeQuery()) {
                         while (set.next()) {

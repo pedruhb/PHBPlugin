@@ -3,13 +3,19 @@ package com.eu.habbo.phbplugin;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.items.ItemInteraction;
 import com.eu.habbo.habbohotel.permissions.PermissionSetting;
+import com.eu.habbo.habbohotel.rooms.RoomUnit;
 import com.eu.habbo.habbohotel.users.Habbo;
+import com.eu.habbo.habbohotel.users.HabboBadge;
 import com.eu.habbo.habbohotel.users.HabboItem;
+import com.eu.habbo.habbohotel.users.inventory.BadgesComponent;
 import com.eu.habbo.messages.ICallable;
 import com.eu.habbo.messages.PacketManager;
 import com.eu.habbo.messages.incoming.Incoming;
 import com.eu.habbo.messages.incoming.MessageHandler;
 import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertComposer;
+import com.eu.habbo.messages.outgoing.inventory.InventoryBadgesComposer;
+import com.eu.habbo.messages.outgoing.rooms.users.RoomUserRemoveComposer;
+import com.eu.habbo.messages.outgoing.users.UserBadgesComposer;
 import com.eu.habbo.messages.outgoing.users.UserDataComposer;
 import com.eu.habbo.phbplugin.interactiontypes.*;
 import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemHead;
@@ -219,6 +225,28 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     @EventHandler
     public void UserEnterRoomEvent(UserEnterRoomEvent event) throws InterruptedException {
         PHBPlugin.sendWSForUser(new EntryRoomComposer(event.room.getId()), event.habbo);
+
+        if(event.habbo.getHabboStats().cache.containsKey("invisible")){
+            UserInvisible(event.habbo);
+        }
+
+    }
+
+    public static void UserInvisible(Habbo habbo) throws InterruptedException {
+        Emulator.getThreading().run(new Runnable() {
+            @Override
+            public void run() {
+                if(habbo.getHabboInfo().getCurrentRoom() != null){
+                    RoomUnit roomUnit = habbo.getRoomUnit();
+                    roomUnit.setInvisible(true);
+                    habbo.getRoomUnit().getRoom().sendComposer(new RoomUserRemoveComposer(roomUnit).compose());
+                    habbo.whisper(Emulator.getTexts().getValue("commands.texts.cmd_invisiblephb.enabled"));
+                    Emulator.getThreading().run(this).cancel(true);
+                    return;
+                } else {
+                    Emulator.getThreading().run(this,  500);
+                }
+            }});
     }
 
     @EventHandler

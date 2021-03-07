@@ -1,6 +1,7 @@
 package com.eu.habbo.phbplugin.override_packets.prefixonome;
 
 import com.eu.habbo.habbohotel.permissions.Permission;
+import com.eu.habbo.habbohotel.permissions.PermissionSetting;
 import com.eu.habbo.threading.runnables.YouAreAPirate;
 import gnu.trove.set.hash.THashSet;
 import gnu.trove.iterator.TIntObjectIterator;
@@ -9,6 +10,11 @@ import java.awt.Rectangle;
 import com.eu.habbo.messages.ServerMessage;
 import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.items.interactions.InteractionTalkingFurniture;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.NoSuchElementException;
 import com.eu.habbo.habbohotel.bots.Bot;
 import com.eu.habbo.messages.outgoing.rooms.users.RoomUserShoutComposer;
@@ -124,13 +130,43 @@ public class VipUtils
         }
 
         if (chatType != RoomChatType.WHISPER) {
+
+            /// Sistema de desativar comandos no quarto
+            if(Emulator.getConfig().getInt("phbplugin.blockcmd.enabled") == 1) {
+                if (habbo.getHabboInfo().getRank().getPermissions().get("acc_override_blockcmd").setting == PermissionSetting.DISALLOWED) {
+                    if (roomChatMessage.getUnfilteredMessage().startsWith(":")) {
+                        String[] parts = roomChatMessage.getUnfilteredMessage().split(" ");
+                        if (parts.length >= 1) {
+                            String comando = parts[0].toLowerCase();
+                            comando = comando.replaceFirst(":", "");
+                            try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                                 PreparedStatement statement = connection.prepareStatement("SELECT COUNT(id) as total FROM phbplugin_roomblockcmd WHERE room_id = ? AND comando = ?;")) {
+                                statement.setInt(1, room.getId());
+                                statement.setString(2, comando);
+                                try (ResultSet set = statement.executeQuery()) {
+                                    if (set.next()) {
+                                        Integer total = set.getInt("total");
+                                        if (total >= 1) {
+                                            habbo.whisper("Esse comando foi bloqueado nessa sala.");
+                                            return;
+                                        }
+                                    }
+                                }
+                            } catch (SQLException e) {
+                                Emulator.getLogging().logSQLException(e);
+                            }
+                        }
+                    }
+                }
+            }
+
             if (CommandHandler.handleCommand(habbo.getClient(), roomChatMessage.getUnfilteredMessage())) {
                 WiredHandler.handle(WiredTriggerType.SAY_COMMAND, habbo.getRoomUnit(), habbo.getHabboInfo().getCurrentRoom(), new Object[]{roomChatMessage.getMessage()});
                 roomChatMessage.isCommand = true;
                 return;
             } else if(Integer.valueOf(Emulator.getConfig().getValue("phbplugin.command.not.found.error.enabled")) == 1) {
                if(roomChatMessage.getUnfilteredMessage().startsWith(":")){
-                   if(roomChatMessage.getUnfilteredMessage().contains(":D") || roomChatMessage.getUnfilteredMessage().contains(":)") ||
+                   if(roomChatMessage.getUnfilteredMessage().contains(":D") || roomChatMessage.getUnfilteredMessage().contains(":)") || roomChatMessage.getUnfilteredMessage().contains(":") ||
                            roomChatMessage.getUnfilteredMessage().contains(":c") || roomChatMessage.getUnfilteredMessage().contains(":]") || roomChatMessage.getUnfilteredMessage().contains(":[") ||
                                    roomChatMessage.getUnfilteredMessage().contains(":o") || roomChatMessage.getUnfilteredMessage().contains(":v") || roomChatMessage.getUnfilteredMessage().contains(":p") || roomChatMessage.getUnfilteredMessage().contains(": ")){
                    } else {

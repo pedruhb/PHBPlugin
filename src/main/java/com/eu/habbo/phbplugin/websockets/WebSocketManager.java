@@ -5,8 +5,6 @@ import com.eu.habbo.networking.Server;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClientManager;
 import com.eu.habbo.phbplugin.websockets.incoming.IncomingWebMessage;
 import com.eu.habbo.phbplugin.websockets.incoming.common.*;
-import com.eu.habbo.phbplugin.websockets.outgoing.common.EditarItemComposer;
-import com.eu.habbo.phbplugin.websockets.outgoing.common.EventAlert;
 import com.eu.habbo.phbplugin.websockets.security.SSLCertificateLoader;
 import gnu.trove.map.hash.THashMap;
 import io.netty.channel.ChannelInitializer;

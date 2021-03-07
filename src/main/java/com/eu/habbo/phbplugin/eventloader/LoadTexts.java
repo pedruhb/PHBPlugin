@@ -302,6 +302,16 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.keys.cmd_builder", "builder");
             Emulator.getTexts().register("commands.description.cmd_builder", ":builder");
             Emulator.getTexts().register("commands.text.cmd_builder.room", "Apenas o dono do quarto pode utilizar esse comando.");
+            Emulator.getTexts().register("commands.keys.cmd_invisiblephb", "invisible;invisivel");
+            Emulator.getTexts().register("commands.description.cmd_invisiblephb", ":invisivel - Fica invisível");
+            Emulator.getTexts().register("commands.texts.cmd_invisiblephb.enabled", "Agora você está invisível, use o comando novamente para desativar.");
+            Emulator.getTexts().register("commands.texts.cmd_invisiblephb.disabled", "Agora você está visível..");
+            Emulator.getTexts().register("commands.keys.cmd_blockcmd", "blockcmd");
+            Emulator.getTexts().register("commands.description.cmd_blockcmd", ":blockcmd");
+            Emulator.getTexts().register("commands.text.cmd_blockcmd.error", "Você deve usar :blockcmd lista ou :blockcmd <bloquear/desbloquear> <comando>");
+            Emulator.getTexts().register("commands.text.cmd_blockcmd.bloqueado", "O comando %comando% foi bloqueado.");
+            Emulator.getTexts().register("commands.text.cmd_blockcmd.desbloqueado", "O comando %comando% foi desbloqueado.");
+            Emulator.getTexts().register("commands.text.cmd_blockcmd.lista", "Lista de comandos bloqueados nessa sala:");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }
