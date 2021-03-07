@@ -105,6 +105,8 @@ InteractionBotemLegs - Pés do botem.
 
 # Funções extras
 ```
+Sistema de prefixo, cor de nome, cor de prefixo e cor de texto personalizados.
+Sistema de loteria através do catálogo ou por comando.
 Cooldown de comandos com tempo em segundos configuráveis através da tabela emulator_settings.
 Limite da feira livre configurável.
 Correção do bug da roleta (foi adicionado um cooldown)
