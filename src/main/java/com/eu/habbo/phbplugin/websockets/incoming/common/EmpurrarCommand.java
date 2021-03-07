@@ -1,6 +1,7 @@
 package com.eu.habbo.phbplugin.websockets.incoming.common;
 
 import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.permissions.PermissionSetting;
 import com.eu.habbo.habbohotel.rooms.RoomChatMessage;
 import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.rooms.RoomTile;
@@ -10,6 +11,11 @@ import com.eu.habbo.habbohotel.users.HabboGender;
 import com.eu.habbo.messages.outgoing.rooms.users.RoomUserTalkComposer;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.incoming.IncomingWebMessage;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class EmpurrarCommand extends IncomingWebMessage<EmpurrarCommand.JSONEmpurrarCommand> {
 
@@ -22,6 +28,28 @@ public class EmpurrarCommand extends IncomingWebMessage<EmpurrarCommand.JSONEmpu
 
         Habbo habbo = gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbo(message.username);
 
+        /// Sistema de desativar comandos no quarto
+        if (Emulator.getConfig().getInt("phbplugin.blockcmd.enabled") == 1) {
+            if (gameClient.getHabbo().getHabboInfo().getRank().getPermissions().get("acc_override_blockcmd").setting == PermissionSetting.DISALLOWED) {
+                try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                     PreparedStatement statement = connection.prepareStatement("SELECT COUNT(id) as total FROM phbplugin_roomblockcmd WHERE room_id = ? AND comando = ?;")) {
+                    statement.setInt(1, gameClient.getHabbo().getHabboInfo().getCurrentRoom().getId());
+                    statement.setString(2, "empurrar");
+                    try (ResultSet set = statement.executeQuery()) {
+                        if (set.next()) {
+                            Integer total = set.getInt("total");
+                            if (total >= 1) {
+                                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_blockcmd.command.error"));
+                                return;
+                            }
+                        }
+                    }
+                } catch (SQLException e) {
+                    Emulator.getLogging().logSQLException(e);
+                }
+            }
+        }
+
         if (habbo == null) {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.error.cmd_push.not_found").replace("%user%", habbo.getHabboInfo().getUsername()), RoomChatMessageBubbles.ALERT);
             return;
@@ -29,6 +57,7 @@ public class EmpurrarCommand extends IncomingWebMessage<EmpurrarCommand.JSONEmpu
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.error.cmd_push.push_self"), RoomChatMessageBubbles.ALERT);
             return;
         } else {
+
 
             /// Cooldown
             Integer timestamp = Emulator.getIntUnixTimestamp();

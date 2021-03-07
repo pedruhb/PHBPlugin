@@ -147,7 +147,7 @@ public class VipUtils
                                     if (set.next()) {
                                         Integer total = set.getInt("total");
                                         if (total >= 1) {
-                                            habbo.whisper("Esse comando foi bloqueado nessa sala.");
+                                            habbo.whisper(Emulator.getTexts().getValue("commands.text.cmd_blockcmd.command.error"));
                                             return;
                                         }
                                     }

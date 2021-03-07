@@ -78,6 +78,8 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_invisiblephb", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("acc_override_blockcmd", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_blockcmd", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("acc_override_sex", "'0', '1'", "0", reloadPermissions);
+
 
 
         if (reloadPermissions)

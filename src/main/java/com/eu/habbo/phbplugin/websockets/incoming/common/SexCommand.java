@@ -1,11 +1,17 @@
 package com.eu.habbo.phbplugin.websockets.incoming.common;
 
 import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.permissions.PermissionSetting;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.incoming.IncomingWebMessage;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class SexCommand extends IncomingWebMessage<SexCommand.JSONSexCommand> {
 
@@ -20,6 +26,29 @@ public class SexCommand extends IncomingWebMessage<SexCommand.JSONSexCommand> {
 
             Habbo habbo = gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbo(message.username);
             if (habbo != null) {
+
+                /// Sistema de desativar comandos no quarto
+                if (Emulator.getConfig().getInt("phbplugin.blockcmd.enabled") == 1) {
+                    if (gameClient.getHabbo().getHabboInfo().getRank().getPermissions().get("acc_override_blockcmd").setting == PermissionSetting.DISALLOWED) {
+                        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                             PreparedStatement statement = connection.prepareStatement("SELECT COUNT(id) as total FROM phbplugin_roomblockcmd WHERE room_id = ? AND comando = ?;")) {
+                            statement.setInt(1, gameClient.getHabbo().getHabboInfo().getCurrentRoom().getId());
+                            statement.setString(2, "sexo");
+                            try (ResultSet set = statement.executeQuery()) {
+                                if (set.next()) {
+                                    Integer total = set.getInt("total");
+                                    if (total >= 1) {
+                                        gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_blockcmd.command.error"));
+                                        return;
+                                    }
+                                }
+                            }
+                        } catch (SQLException e) {
+                            Emulator.getLogging().logSQLException(e);
+                        }
+                    }
+                }
+
                 if (habbo != gameClient.getHabbo()) {
                     if (habbo.getRoomUnit().getCurrentLocation().distance(gameClient.getHabbo().getRoomUnit().getCurrentLocation()) <= 1.5) {
 
@@ -30,16 +59,21 @@ public class SexCommand extends IncomingWebMessage<SexCommand.JSONSexCommand> {
                         Integer timestamp = Emulator.getIntUnixTimestamp();
                         Integer last_sex = 0;
 
-                        /// Verifica se o próprio sexo tá ativo
-                        if(gameClient.getHabbo().getHabboStats().cache.get("sex_enabled").equals("false")){
-                            gameClient.getHabbo().whisper("Você não pode usar esse comando se estiver com o sexo desativado! use o comando :disablesex");
-                            return;
-                        }
+                        if (gameClient.getHabbo().getHabboInfo().getRank().getPermissions().get("acc_override_sex").setting == PermissionSetting.DISALLOWED) {
 
-                        /// Verifica se o sexo do user está ativo
-                        if(habbo.getHabboStats().cache.get("sex_enabled").equals("false")){
-                            gameClient.getHabbo().whisper("O usuário está com o sexo desativado.");
-                            return;
+                            /// Verifica se o próprio sexo tá ativo
+                            if (gameClient.getHabbo().getHabboStats().cache.get("sex_enabled").equals("false")) {
+                                gameClient.getHabbo().whisper("Você não pode usar esse comando se estiver com o sexo desativado! use o comando :disablesex");
+                                return;
+                            }
+
+
+                            /// Verifica se o sexo do user está ativo
+                            if (habbo.getHabboStats().cache.get("sex_enabled").equals("false")) {
+                                gameClient.getHabbo().whisper("O usuário está com o sexo desativado.");
+                                return;
+                            }
+
                         }
 
                         // Verifica se usuário pode executar comando

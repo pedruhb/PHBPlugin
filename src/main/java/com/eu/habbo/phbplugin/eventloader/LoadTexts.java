@@ -312,6 +312,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_blockcmd.bloqueado", "O comando %comando% foi bloqueado.");
             Emulator.getTexts().register("commands.text.cmd_blockcmd.desbloqueado", "O comando %comando% foi desbloqueado.");
             Emulator.getTexts().register("commands.text.cmd_blockcmd.lista", "Lista de comandos bloqueados nessa sala:");
+            Emulator.getTexts().register("commands.text.cmd_blockcmd.command.error", "Esse comando foi bloqueado nessa sala.");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }
