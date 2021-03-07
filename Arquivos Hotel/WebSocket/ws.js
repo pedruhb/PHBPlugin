@@ -2,7 +2,7 @@
 
 /// Configs
 var wsUri = "wss://wss.habbografx.me:2087";
-//var wsUri = "ws://127.0.0.1:90"; /// local
+//var wsUri = "ws://127.0.0.1:2087"; /// local
 var debug = false;
 
 // Users vars
@@ -102,6 +102,8 @@ function onMessage(evt)
 		closeUserMenu();
 	} else if(obj.header == "exit_room"){
 		closeUserMenu();
+	} else if(obj.header == "editar_item"){
+		abrirEditarItem(obj.data);
 	}
 }
 function onError(evt)
@@ -168,6 +170,81 @@ function showUserMenu(username)
 		isOpenButtons = true;
         document.querySelector('.buttons').style.width = "50px";
         document.getElementById('close-button').style.transform = "scaleX(-1)";
+}
+
+function checkselected(value){
+	if(value == 1)
+		return "selected";
+}
+
+function SalvarItem() {
+	event.preventDefault();
+	var form = document.forms.editaritem;
+	var elem = form.elements;
+	var response = { header: "editar_item", data: 
+	{
+		"id": elem.id.value,
+		"sprite_id": elem.sprite_id.value,
+		"public_name": elem.public_name.value,
+		"item_name": elem.item_name.value,
+		"type": elem.type.value,
+		"width": elem.item_width.value,
+		"length": elem.item_length.value,
+		"stack_height": elem.stack_height.value,
+		"allow_stack": elem.allow_stack.value,
+		"allow_sit": elem.allow_sit.value,
+		"allow_lay": elem.allow_lay.value,
+		"allow_walk": elem.allow_walk.value,
+		"allow_gift": elem.allow_gift.value,
+		"allow_trade": elem.allow_trade.value,
+		"allow_recycle": elem.allow_recycle.value,
+		"allow_marketplace_sell": elem.allow_marketplace_sell.value,
+		"allow_inventory_stack": elem.allow_inventory_stack.value,
+		"interaction_type": elem.interaction_type.value,
+		"interaction_modes_count": elem.interaction_modes_count.value,
+		"vending_ids": elem.vending_ids.value,
+		"multiheight": elem.multiheight.value,
+		"customparams": elem.customparams.value,
+		"effect_id_male": elem.effect_id_male.value,
+		"effect_id_female": elem.effect_id_female.value,
+		"clothing_on_walk": elem.clothing_on_walk.value
+	}};
+	responseString = JSON.stringify(response);
+	doSend(responseString);
+	removeEditar();
+  }
+function abrirEditarItem(baseitem){
+	if(debug)console.log("[SHOW EDIT ITEM MENU] " + baseitem.id);
+	document.getElementById("editar-item").innerHTML = "<div class=\"illumina-box ui-draggable ui-draggable-handle\" style=\"z-index: 999; left: 631px; top: 304px;\" id=\"editaritem\"><div class=\"illumina-box-title\">&nbsp;</div><div id=\"removeEditar\" onclick=\"removeEditar()\" class=\"illumina-button-close\"></div>"+
+	'<form name="editaritem" id="editaritem" onsubmit="return SalvarItem()" method="post">'+
+	"Id do item: <input type='number' name='id' value='"+baseitem.id+"' disabled><br>" +
+	"Sprite ID: <input type='number' name='sprite_id' value='"+baseitem.sprite_id+"'><br>" +
+	"Nome Público: <input name='public_name' value='"+baseitem.public_name+"'><br>" +
+	"Nome Item: <input name='item_name' value='"+baseitem.item_name+"'><br>" +
+	"Tipo: <input name='type' value='"+baseitem.type+"'><br>" +
+	"Largura: <input type='number' name='item_width' value='"+baseitem.width+"'><br>" +
+	"Comprimento: <input type='number' name='item_length' value='"+baseitem.length+"'><br>" +
+	"Altura da pilha: <input name='stack_height' value='"+baseitem.stack_height+"'><br>" +
+	"Pode empilhar: <select name='allow_stack'><option value='0'>Não</option><option value='1' "+checkselected(baseitem.allow_stack)+">Sim</option></select><br>" +
+	"Pode Sentar: <select name='allow_sit'><option value='0'>Não</option><option value='1' "+checkselected(baseitem.allow_sit)+">Sim</option></select><br>" +
+	"Pode Deitar: <select name='allow_lay'><option value='0'>Não</option><option value='1' "+checkselected(baseitem.allow_lay)+">Sim</option></select><br>" +
+	"Pode Andar:  <select name='allow_walk'><option value='0'>Não</option><option value='1' "+checkselected(baseitem.allow_walk)+">Sim</option></select><br>" +
+	"Pode Presentear: <select name='allow_gift'><option value='0'>Não</option><option value='1' "+checkselected(baseitem.allow_gift)+">Sim</option></select><br>" +
+	"Pode Trocar: <select name='allow_trade'><option value='0'>Não</option><option value='1' "+checkselected(baseitem.allow_trade)+">Sim</option></select><br>" +
+	"Pode Reciclar: <select name='allow_recycle'><option value='0'>Não</option><option value='1' "+checkselected(baseitem.allow_recycle)+">Sim</option></select><br>" +
+	"Pode Vender na feira: <select name='allow_marketplace_sell'><option value='0'>Não</option><option value='1' "+checkselected(baseitem.allow_marketplace_sell)+">Sim</option></select><br>" +
+	"Pode Juntar no Inv: <select name='allow_inventory_stack'><option value='0'>Não</option><option value='1' "+checkselected(baseitem.allow_inventory_stack)+">Sim</option></select><br>" +
+	"Interação: <input name='interaction_type' value='"+baseitem.interaction_type+"'><br>" +
+	"Qnt de interações: <input name='interaction_modes_count' value='"+baseitem.interaction_modes_count+"'><br>" +
+	"Handitem IDS: <input name='vending_ids' value='"+baseitem.vending_ids+"'><br>" +
+	"Multi Height: <input name='multiheight' value='"+baseitem.multiheight+"'><br>" +
+	"Parâmetros customs: <input name='customparams' value='"+baseitem.customparams+"'><br>" +
+	"Efeito Homem: <input  type='number' name='effect_id_male' value='"+baseitem.effect_id_male+"'><br>" +
+	"Efeito Mulher: <input  type='number' name='effect_id_female' value='"+baseitem.effect_id_female+"'><br>" +
+	"clothing_on_walk: <input type='number' name='clothing_on_walk' value='"+baseitem.clothing_on_walk+"'>" +
+	"<br><button >Salvar alterações</button><br></form>"+
+	"</div>";
+	$( "#editaritem" ).draggable({ containment: "window" });
 }
 
 function closeUserMenu()
@@ -359,57 +436,6 @@ function notify(roomId, username, text) {
     notifyC++;
     numberOfNotif++;
 }
-
-/*
-function notify(roomId,username,text){
-	var Mensagem = escapeHtml(text);
-	if(numberOfNotif == 0 || numberOfNotif == null || numberOfNotif < 1){
-		$("#notifcontainer").prepend('<div  onclick="closeAllNotif()"  id="ntf6">\n'+
-			'            Fechar tudo\n'+
-			'        </div>');
-	}
-
-
-	$("#notifcontainer").show();if(roomId!==null || roomId !== 0){$("#notifcontainer").prepend(
-		'        <div id="notify-'+notifyC+'" class="notifelement">\n'+
-		'            <div id="ntf1">\n'+
-		'                <div id="ntf2"></div>\n'+
-		'                <div id="ntf3">De <u>'+username+'</u></div>\n'+
-		'            </div>\n'+
-		'            <div id="ntf4">\n'+
-		'                '+Mensagem+'\n'+
-		'            </div>\n'+
-		'\n'+
-		'            <div title="Responder" style="right: 57px;" onclick="responder(\''+username+'\', '+notifyC+');" id="ntf5">\n'+
-		'                <i class="fa fa-reply" aria-hidden="true" title="Responder"></i>'+
-		'            </div>\n'+
-		'            <div title="Fechar" style="background: #ee5e5e;" onclick="hideNotif('+notifyC+');" id="ntf5">\n'+
-		'                <i class="fa fa-times-circle" aria-hidden="true" title="Fechar"></i>'+
-		'            </div>\n'+
-		'            <div title="Seguir"  style="right: 104px;" onclick="ir('+roomId+');hideNotif('+notifyC+')" id="ntf5">\n'+
-		'                <i class="fa fa-arrow-circle-right" aria-hidden="true" title="Seguir"></i>'+
-		'            </div>\n'+
-		'        </div>');}else{$("#notifcontainer").prepend(
-		'        <div id="notify-'+notifyC+'" class="notifelement">\n'+
-		'            <div id="ntf1">\n'+
-		'                <div id="ntf2"></div>\n'+
-		'                <div id="ntf3">De <u>'+username+'</u></div>\n'+
-		'            </div>\n'+
-		'            <div id="ntf4">\n'+
-		'                '+Mensagem+'\n'+
-		'            </div>\n'+
-		'\n'+
-		'            <div title="Responder" style="right: 57px;" onclick="responder(\''+username+'\', '+notifyC+');" id="ntf5">\n'+
-		'                <i class="fa fa-reply" aria-hidden="true" title="Responder"></i>'+
-		'            </div>\n'+
-		'            <div title="Fechar" style="background: #ee5e5e;" onclick="hideNotif('+notifyC+');" id="ntf5">\n'+
-		'                <i class="fa fa-times-circle" aria-hidden="true"  title="Fechar"></i>'+
-		'            </div>\n'+
-		'        </div>');}
-
-		var x=$("#notify-"+notifyC);x.animate({left:"20px"},300);var height=x.height()+60;if(notifyC>0){$(".notifelement").each(function(){if($(this).attr('id')!=="notify-"+notifyC){$(this).animate({top:"+="+height+"px"},250);}});}
-		notifyC++;numberOfNotif++;}
-		*/
 		function hideNotif(id) {
 			var x = $("#notify-" + id);
 			var height = x.height() + 60;
@@ -521,6 +547,9 @@ function notify(roomId,username,text){
 		}
 		function removespotify(){
 			document.getElementById("spotify-player").innerHTML = "";
+		}
+		function removeEditar(){
+			document.getElementById("editar-item").innerHTML = "";
 		}
 		function removefacebook(){
 			document.getElementById("facebook-player").innerHTML = "";
