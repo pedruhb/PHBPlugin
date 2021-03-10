@@ -313,6 +313,12 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_blockcmd.desbloqueado", "O comando %comando% foi desbloqueado.");
             Emulator.getTexts().register("commands.text.cmd_blockcmd.lista", "Lista de comandos bloqueados nessa sala:");
             Emulator.getTexts().register("commands.text.cmd_blockcmd.command.error", "Esse comando foi bloqueado nessa sala.");
+            Emulator.getTexts().register("phbplugin.feiralivre.somenteltd", "Você só pode publicar mobis ltd na feira livre.");
+
+            Emulator.getTexts().register("commands.keys.cmd_update_catalog_phb", "update_catalog");
+            Emulator.getTexts().register("commands.description.cmd_update_catalog_phb", ":update_catalog");
+            Emulator.getTexts().register("commands.text.cmd_update_catalog_phb.ok", "O catálogo foi atualizado :)");
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

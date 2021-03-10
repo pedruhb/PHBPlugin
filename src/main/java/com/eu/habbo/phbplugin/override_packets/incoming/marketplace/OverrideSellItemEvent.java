@@ -27,6 +27,13 @@ public class OverrideSellItemEvent extends MessageHandler {
 
         HabboItem item = this.client.getHabbo().getInventory().getItemsComponent().getHabboItem(itemId);
 
+        if(Emulator.getConfig().getInt("phbplugin.feiralivre.somenteltd.enabled") == 1){
+            if(!item.isLimited()){
+                this.client.getHabbo().alert(Emulator.getTexts().getValue("phbplugin.feiralivre.somenteltd"));
+                return;
+            }
+        }
+
         if(!this.client.getHabbo().getHabboStats().allowTrade()){
             this.client.getHabbo().alert(Emulator.getTexts().getValue("phbplugin.feiralivre.tradebanned"));
             return;

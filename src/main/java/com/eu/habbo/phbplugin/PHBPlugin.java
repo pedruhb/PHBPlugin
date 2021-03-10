@@ -97,42 +97,28 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             f.setAccessible(true);
             incoming = (THashMap<Integer, Class<? extends MessageHandler>>)f.get(packetManager);
 
-            /// Prefixo e cor de nome
-            incoming.remove((Object)1314);
-            incoming.remove((Object)2085);
-            incoming.remove((Object)1543);
-            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(1314), (Class) OverrideRoomUserTalkEvent.class);
-            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(2085), (Class) OverrideRoomUserShoutEvent.class);
-            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(1543), (Class) OverrideRoomUserWhisperEvent.class);
-
-            /// OverrideRoomPickupItemEvent
-            incoming.remove((Object)3456);
-            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(3456), (Class) OverrideRoomPickupItemEvent.class);
-
-            // TriggerColorWheelEventOverride
-            incoming.remove((Object)2144);
-            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(2144), (Class) TriggerColorWheelEventOverride.class);
-
-            // OverrideRequestWearingBadgesEvent
-            incoming.remove((Object)2091);
-            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(2091), (Class) OverrideRequestWearingBadgesEvent.class);
-
-            /// OverrideRequestMarketplaceConfigEvent
-            incoming.remove((Object)2597);
-            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(2597), (Class) OverrideRequestMarketplaceConfigEvent.class);
-
-            // RequestUserProfileEvent;
-            incoming.remove((Object)3265);
-            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(3265), (Class) OverrideRequestUserProfileEvent.class);
-
-            // BuyItemEvent;
-            incoming.remove((Object)1603);
-            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(1603), (Class) OverrideBuyItemEvent.class);
-
-            // SellItemEvent;
-            incoming.remove((Object)3447);
-            Emulator.getGameServer().getPacketManager().registerHandler(Integer.valueOf(3447), (Class) OverrideSellItemEvent.class);
-
+            incoming.remove(Incoming.RoomUserTalkEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RoomUserTalkEvent, (Class) OverrideRoomUserTalkEvent.class);
+            incoming.remove(Incoming.RoomUserShoutEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RoomUserShoutEvent, (Class) OverrideRoomUserShoutEvent.class);
+            incoming.remove(Incoming.RoomUserWhisperEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RoomUserWhisperEvent, (Class) OverrideRoomUserWhisperEvent.class);
+            incoming.remove(Incoming.RoomPickupItemEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RoomPickupItemEvent, (Class) OverrideRoomPickupItemEvent.class);
+            incoming.remove(Incoming.TriggerColorWheelEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.TriggerColorWheelEvent, (Class) TriggerColorWheelEventOverride.class);
+            incoming.remove(Incoming.RequestWearingBadgesEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RequestWearingBadgesEvent, (Class) OverrideRequestWearingBadgesEvent.class);
+            incoming.remove(Incoming.GetMarketplaceConfigEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.GetMarketplaceConfigEvent, (Class) OverrideRequestMarketplaceConfigEvent.class);
+            incoming.remove(Incoming.RequestUserProfileEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RequestUserProfileEvent, (Class) OverrideRequestUserProfileEvent.class);
+            incoming.remove(Incoming.BuyItemEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.BuyItemEvent, (Class) OverrideBuyItemEvent.class);
+            incoming.remove(Incoming.SellItemEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.SellItemEvent, (Class) OverrideSellItemEvent.class);
+            incoming.remove(Incoming.TradeStartEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.TradeStartEvent, (Class) OverrideTradeStartEvent.class);
         }
         catch (Exception e) {
             e.printStackTrace();

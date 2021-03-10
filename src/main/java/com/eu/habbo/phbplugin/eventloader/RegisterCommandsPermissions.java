@@ -79,14 +79,12 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("acc_override_blockcmd", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_blockcmd", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("acc_override_sex", "'0', '1'", "0", reloadPermissions);
-
-
+        reloadPermissions = registerPermission("cmd_update_catalog_phb", "'0', '1'", "0", reloadPermissions);
 
         if (reloadPermissions)
         {
             Emulator.getGameEnvironment().getPermissionsManager().reload();
         }
-
     }
 
     private static boolean registerPermission(String name, String options, String defaultValue, boolean defaultReturn)

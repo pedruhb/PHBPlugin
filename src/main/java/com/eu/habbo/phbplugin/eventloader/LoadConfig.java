@@ -65,6 +65,7 @@ public class LoadConfig {
             Emulator.getConfig().register("phbplugin.commands.staffons.minrank", "10");
             Emulator.getConfig().register("phbplugin.nomecor.enabled", "1");
             Emulator.getConfig().register("phbplugin.blockcmd.enabled", "1");
+            Emulator.getConfig().register("phbplugin.feiralivre.somenteltd.enabled", "1");
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

@@ -34,8 +34,6 @@ public class ViewInventoryCommand extends Command
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_inv.disabled"));
 
             gameClient.getHabbo().getHabboStats().cache.remove("ViewInventoryCommand");
-            gameClient.getHabbo().getHabboStats().setAllowTrade(Boolean.getBoolean(gameClient.getHabbo().getHabboStats().cache.get("ViewInventoryCommandTradeStatus").toString()));
-            gameClient.getHabbo().getHabboStats().cache.remove("ViewInventoryCommandTradeStatus");
 
             /// Carrega os items
             gameClient.getHabbo().getInventory().getItemsComponent().getItems().clear();
@@ -72,7 +70,6 @@ public class ViewInventoryCommand extends Command
             Habbo habbo = gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbo(strings[1]);
             if (habbo != null) {
                 if (habbo != gameClient.getHabbo()) {
-                        gameClient.getHabbo().getHabboStats().cache.put("ViewInventoryCommandTradeStatus",  gameClient.getHabbo().getHabboStats().allowTrade());
                         gameClient.getHabbo().getHabboStats().setAllowTrade(false);
                         gameClient.getHabbo().getHabboStats().cache.put("ViewInventoryCommand", habbo.getHabboInfo().getId());
                         gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_inv.ok"));
