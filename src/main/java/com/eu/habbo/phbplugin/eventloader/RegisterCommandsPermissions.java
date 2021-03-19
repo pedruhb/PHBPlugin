@@ -1,14 +1,13 @@
 package com.eu.habbo.phbplugin.eventloader;
 
 import com.eu.habbo.Emulator;
+import com.eu.habbo.phbplugin.PHBPlugin;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-
-import com.eu.habbo.phbplugin.PHBPlugin;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 
 public class RegisterCommandsPermissions {
@@ -80,6 +79,7 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_blockcmd", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("acc_override_sex", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_update_catalog_phb", "'0', '1'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_nitro", "'0', '1'", "0", reloadPermissions);
 
         if (reloadPermissions)
         {

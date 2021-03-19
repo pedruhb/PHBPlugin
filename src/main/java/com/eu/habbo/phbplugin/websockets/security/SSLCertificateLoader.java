@@ -12,7 +12,7 @@ public class SSLCertificateLoader {
     public static SslContext getContext(String password) {
         SslContext context;
         try {
-            context = SslContextBuilder.forServer(new File( filePath + File.separator + "cert.pem" ), new File( filePath + File.separator + "privkey.pem" ), password).build();
+            context = SslContextBuilder.forServer(new File( filePath + File.separator + "cert.pem" ), new File( filePath + File.separator + "privkey.pem" )).build();
         } catch ( Exception e ) {
             context = null;
         }

@@ -2,8 +2,6 @@ package com.eu.habbo.phbplugin.websockets.incoming.common;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.permissions.PermissionSetting;
-import com.eu.habbo.habbohotel.rooms.Room;
-import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.rooms.RoomUnitEffect;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;

@@ -1,11 +1,7 @@
 package com.eu.habbo.phbplugin.eventloader;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.commands.CommandHandler;
 import com.eu.habbo.phbplugin.PHBPlugin;
-import com.eu.habbo.phbplugin.commands.CorNomeCommand;
-import com.eu.habbo.phbplugin.commands.PrefixoCommand;
-import com.eu.habbo.phbplugin.commands.PrefixoCorCommand;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -314,11 +310,20 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_blockcmd.lista", "Lista de comandos bloqueados nessa sala:");
             Emulator.getTexts().register("commands.text.cmd_blockcmd.command.error", "Esse comando foi bloqueado nessa sala.");
             Emulator.getTexts().register("phbplugin.feiralivre.somenteltd", "Você só pode publicar mobis ltd na feira livre.");
-
             Emulator.getTexts().register("commands.keys.cmd_update_catalog_phb", "update_catalog");
             Emulator.getTexts().register("commands.description.cmd_update_catalog_phb", ":update_catalog");
             Emulator.getTexts().register("commands.text.cmd_update_catalog_phb.ok", "O catálogo foi atualizado :)");
-
+            Emulator.getTexts().register("commands.keys.cmd_nitro", "nitro;nitromaster");
+            Emulator.getTexts().register("commands.description.cmd_nitro", ":nitro - Desativa/Ativa nitro em eventos.");
+            Emulator.getTexts().register("commands.text.cmd_nitro.enabled", "Agora você será enviado para quartos de eventos automaticamente.");
+            Emulator.getTexts().register("commands.text.cmd_nitro.disabled", "Agora você não será enviado para quartos de eventos automaticamente.");
+            Emulator.getTexts().register("phbplugin.profile.eventos", "Eventos:");
+            Emulator.getTexts().register("phbplugin.wired.givefurnione.error", "Você já ganhou esse prêmio.");
+            Emulator.getTexts().register("commands.text.cmd_editaritem.disabled", "Editar item desativado.");
+            Emulator.getTexts().register("commands.text.cmd_editaritem.enabled", "Clique duas vezes em um mobi para abrir o menu de edição.");
+            Emulator.getTexts().register("commands.text.cmd_editaritem.exemplo1", "Você também pode usar :editaritem id para abrir o menu de edição.");
+            Emulator.getTexts().register("commands.text.cmd_editaritem.exemplo2", "Caso deseja editar sem o menu, use :editaritem id parametro valor, exemplo: :editaritem 1 allow_sit 1");
+            Emulator.getTexts().register("phbplugin.wordfilter.alert.text", "O usuário %username% utilizou uma palavra proibida pelo filtro: %palavra%.");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

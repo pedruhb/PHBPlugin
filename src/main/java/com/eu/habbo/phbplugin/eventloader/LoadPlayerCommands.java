@@ -1,10 +1,10 @@
 package com.eu.habbo.phbplugin.eventloader;
 
 import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.commands.CommandHandler;
 import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.phbplugin.commands.*;
-import com.eu.habbo.habbohotel.commands.CommandHandler;
-import com.eu.habbo.phbplugin.rconcommands.*;
+import com.eu.habbo.phbplugin.rconcommands.ResponderMencaoCommand;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -76,6 +76,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new InvisibleCommand("cmd_invisiblephb", Emulator.getTexts().getValue("commands.keys.cmd_invisiblephb").split(";")));
             CommandHandler.addCommand(new BlockCMDCommand("cmd_blockcmd", Emulator.getTexts().getValue("commands.keys.cmd_blockcmd").split(";")));
             CommandHandler.addCommand(new UpdateCatalogCommand("cmd_update_catalog_phb", Emulator.getTexts().getValue("commands.keys.cmd_update_catalog_phb").split(";")));
+            CommandHandler.addCommand(new NitroCommand("cmd_nitro", Emulator.getTexts().getValue("commands.keys.cmd_nitro").split(";")));
 
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");

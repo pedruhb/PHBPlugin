@@ -4,13 +4,12 @@ import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.items.Item;
 import com.eu.habbo.habbohotel.items.interactions.InteractionDefault;
-import com.eu.habbo.habbohotel.items.interactions.totems.*;
-import com.eu.habbo.habbohotel.items.interactions.totems.InteractionTotemHead;
-import com.eu.habbo.habbohotel.items.interactions.totems.InteractionTotemLegs;
+import com.eu.habbo.habbohotel.items.interactions.totems.TotemColor;
+import com.eu.habbo.habbohotel.items.interactions.totems.TotemPlanetType;
+import com.eu.habbo.habbohotel.items.interactions.totems.TotemType;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.habbohotel.users.inventory.EffectsComponent;
-import com.eu.habbo.messages.outgoing.inventory.UserEffectsListComposer;
 import gnu.trove.set.hash.THashSet;
 
 import java.sql.ResultSet;

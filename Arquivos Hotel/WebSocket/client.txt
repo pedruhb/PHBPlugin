@@ -1,3 +1,14 @@
+	<link rel="stylesheet" type="text/css" href="\templates\habbografx\app\assets\css\box.css?time=<?= time();?>">
+	<!-- WebSocket -->
+	<script language="javascript" type="text/javascript">
+		var ssoticket = "<?= $_SESSION['sso-galaxy']; ?>";
+	</script>
+	<script src="/templates/habbografx/client/js/ws.js?time=<?= time();?>"></script>
+
+
+
+
+
 <div id="youtube-player" style="z-index:9999999"></div>
 <div id="twitch-player" style="z-index:9999999"></div>
 <div id="img-container" style="z-index:9999999"></div>

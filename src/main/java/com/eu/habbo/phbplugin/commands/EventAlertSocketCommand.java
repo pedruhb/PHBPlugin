@@ -1,11 +1,13 @@
 package com.eu.habbo.phbplugin.commands;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.rooms.RoomState;
-import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
+import com.eu.habbo.habbohotel.permissions.PermissionSetting;
+import com.eu.habbo.habbohotel.rooms.Room;
+import com.eu.habbo.habbohotel.rooms.RoomState;
 import com.eu.habbo.habbohotel.users.Habbo;
+import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.EventAlertComposer;
 
 public class EventAlertSocketCommand extends Command
@@ -35,6 +37,24 @@ public class EventAlertSocketCommand extends Command
             gameClient.getHabbo().getHabboInfo().getCurrentRoom().setState(RoomState.OPEN);
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_abrirquarto.ok"));
         }
+
+        /// Nitro Command
+        for (Habbo habbo : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().values()) {
+        if (habbo.getHabboInfo().getRank().getPermissions().get("cmd_nitro").setting == PermissionSetting.ALLOWED) {
+            String nitroEnabled = gameClient.getHabbo().getHabboStats().cache.get("nitro_enabled").toString();
+            if(nitroEnabled.equals("true") || nitroEnabled.contains("true")) {
+                Room room = Emulator.getGameEnvironment().getRoomManager().loadRoom(roomid);
+                if(habbo.getHabboInfo().getCurrentRoom() != null) {
+                    if (habbo.getHabboInfo().getCurrentRoom().getId() == room.getId()) {
+                        //habbo.whisper("Você já está neste quarto.");
+                    } else {
+                        habbo.goToRoom(room.getId());
+                    }
+                }
+            }
+         }
+        }
+
 
         /// Envia o alerta
         PHBPlugin.sendWSForAllEvent(new EventAlertComposer(Emulator.getTexts().getValue("commands.text.cmd_eventalert.titulo"),

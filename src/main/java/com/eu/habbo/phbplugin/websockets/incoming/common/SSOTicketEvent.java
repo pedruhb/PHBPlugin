@@ -1,7 +1,5 @@
 package com.eu.habbo.phbplugin.websockets.incoming.common;
 
-import com.eu.habbo.Emulator;
-import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.phbplugin.websockets.WebSocketManager;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.incoming.IncomingWebMessage;

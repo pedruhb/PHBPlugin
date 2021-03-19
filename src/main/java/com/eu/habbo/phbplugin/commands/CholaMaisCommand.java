@@ -6,10 +6,6 @@ import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.VideoComposer;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
-
 public class CholaMaisCommand extends Command {
     public CholaMaisCommand() {
         super(null, Emulator.getTexts().getValue("commands.keys.cmd_cholamais").split(";"));

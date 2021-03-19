@@ -1,22 +1,12 @@
 package com.eu.habbo.phbplugin.commands;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.Room;
-import com.eu.habbo.habbohotel.users.Habbo;
-import com.eu.habbo.phbplugin.websockets.WebSocketManager;
-import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
+import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
-import com.eu.habbo.phbplugin.websockets.outgoing.common.HelloWorldComposer;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.VideoComposer;
-import com.google.gson.JsonObject;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Statement;
 
 public class HotelVideoSocketCommand extends Command {
     public HotelVideoSocketCommand(String permission, String[] keys) {

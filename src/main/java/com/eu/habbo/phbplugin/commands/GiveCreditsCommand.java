@@ -7,8 +7,6 @@ import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.messages.outgoing.users.UserCreditsComposer;
 
-import java.util.Map;
-
 public class GiveCreditsCommand extends Command {
     public GiveCreditsCommand(String permission, String[] keys) {
         super(permission, keys);

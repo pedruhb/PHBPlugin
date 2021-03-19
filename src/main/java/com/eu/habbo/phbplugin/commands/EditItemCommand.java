@@ -5,12 +5,9 @@ import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.items.Item;
 import com.eu.habbo.habbohotel.rooms.Room;
-import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.messages.outgoing.rooms.RoomRelativeMapComposer;
 import com.eu.habbo.phbplugin.PHBPlugin;
-import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.EditarItemComposer;
-import com.eu.habbo.phbplugin.websockets.outgoing.common.MencaoComposer;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -129,7 +126,6 @@ public class EditItemCommand extends Command
                 return true;
             }
         } else {
-
             if(strings.length == 2){
                 Integer itemid = Integer.valueOf(strings[1]);
                 Item baseItem = Emulator.getGameEnvironment().getItemManager().getItem(itemid);
@@ -141,12 +137,15 @@ public class EditItemCommand extends Command
                     return true;
                     }
                 }
-
-            gameClient.getHabbo().whisper("Clique duas vezes em um mobi para abrir o menu de edição.");
-            gameClient.getHabbo().getHabboStats().cache.put("editaritem", true);
-            gameClient.getHabbo().whisper("Você também pode usar :editaritem id para abrir o menu de edição.");
-            gameClient.getHabbo().whisper("Caso deseja editar sem o menu, use :editaritem id parametro valor, exemplo: :editaritem 1 allow_sit 1");
-
+            if(gameClient.getHabbo().getHabboStats().cache.containsKey("editaritem")) {
+                gameClient.getHabbo().getHabboStats().cache.remove("editaritem");
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_editaritem.enabled"));
+            } else {
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_editaritem.disabled"));
+                gameClient.getHabbo().getHabboStats().cache.put("editaritem", true);
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_editaritem.exemplo1"));
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_editaritem.exemplo2"));
+            }
         }
         return true;
     }

@@ -2,7 +2,6 @@ package com.eu.habbo.phbplugin.websockets.clients;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.phbplugin.websockets.WebSocketManager;
-import com.eu.habbo.phbplugin.websockets.incoming.common.SSOTicketEvent;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelFutureListener;

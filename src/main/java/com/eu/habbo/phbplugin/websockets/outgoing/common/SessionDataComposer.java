@@ -1,7 +1,7 @@
 package com.eu.habbo.phbplugin.websockets.outgoing.common;
 
-import com.google.gson.JsonPrimitive;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
+import com.google.gson.JsonPrimitive;
 
 public class SessionDataComposer extends OutgoingWebMessage {
     public SessionDataComposer(int id, String username, int credits, String look) {

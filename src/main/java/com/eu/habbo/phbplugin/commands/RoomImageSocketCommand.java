@@ -6,9 +6,7 @@ import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.phbplugin.PHBPlugin;
-import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.ImageComposer;
-import com.eu.habbo.phbplugin.websockets.outgoing.common.VideoComposer;
 
 public class RoomImageSocketCommand extends Command {
     public RoomImageSocketCommand(String permission, String[] keys) {

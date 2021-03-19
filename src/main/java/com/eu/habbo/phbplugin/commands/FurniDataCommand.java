@@ -1,13 +1,10 @@
 package com.eu.habbo.phbplugin.commands;
 
-import com.eu.habbo.phbplugin.PHBPlugin;
-import com.eu.habbo.plugin.EventHandler;
-import com.eu.habbo.plugin.events.users.UserExitRoomEvent;
-import com.eu.habbo.habbohotel.gameclients.GameClient;
-import com.eu.habbo.plugin.HabboPlugin;
 import com.eu.habbo.Emulator;
-import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.habbohotel.commands.Command;
+import com.eu.habbo.habbohotel.gameclients.GameClient;
+import com.eu.habbo.phbplugin.PHBPlugin;
+import com.eu.habbo.plugin.EventListener;
 
 public class FurniDataCommand extends Command implements EventListener
 {

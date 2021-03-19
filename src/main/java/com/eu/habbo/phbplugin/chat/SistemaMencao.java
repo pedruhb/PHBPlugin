@@ -1,7 +1,6 @@
 package com.eu.habbo.phbplugin.chat;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.rooms.RoomChatType;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;

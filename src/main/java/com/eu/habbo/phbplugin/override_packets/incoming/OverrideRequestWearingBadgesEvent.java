@@ -6,10 +6,7 @@ import com.eu.habbo.habbohotel.users.inventory.BadgesComponent;
 import com.eu.habbo.messages.incoming.MessageHandler;
 import com.eu.habbo.messages.outgoing.users.UserBadgesComposer;
 import com.eu.habbo.phbplugin.PHBPlugin;
-import com.eu.habbo.phbplugin.websockets.WebSocketManager;
-import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.UserClickEvent;
-import com.eu.habbo.phbplugin.websockets.outgoing.common.YoutubeTVComposer;
 
 public class OverrideRequestWearingBadgesEvent extends MessageHandler {
     @Override

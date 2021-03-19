@@ -87,12 +87,15 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\c
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserCredits.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\UserInfoCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\BemVindoCommand.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\incoming\OverrideTradeStartEvent.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\HelloWorldComposer.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserFurni.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\outgoing\OverrideUserProfileComposer.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\SellRoomCommand.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserFurniOneTime.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\incoming\common\ResponderMencao.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\effects\WiredEffectUserWalkToFurni.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\NitroCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\UsersOnCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\FurnitureClickedEvent.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\incoming\common\SSOTicketEvent.java
@@ -146,5 +149,6 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\w
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\SetRoomAsPublicRoomCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserEffect.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\outgoing\OverrideMarketplaceConfigComposer.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\UpdateCatalogCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\eventloader\RegisterCommandsPermissions.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\FlagUserCommand.java

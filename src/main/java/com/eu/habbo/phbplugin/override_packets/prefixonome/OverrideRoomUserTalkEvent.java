@@ -1,13 +1,13 @@
 package com.eu.habbo.phbplugin.override_packets.prefixonome;
 
-import com.eu.habbo.habbohotel.rooms.Room;
+import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.modtool.ScripterManager;
+import com.eu.habbo.habbohotel.rooms.Room;
+import com.eu.habbo.habbohotel.rooms.RoomChatMessage;
+import com.eu.habbo.habbohotel.rooms.RoomChatType;
+import com.eu.habbo.messages.incoming.MessageHandler;
 import com.eu.habbo.plugin.Event;
 import com.eu.habbo.plugin.events.users.UserTalkEvent;
-import com.eu.habbo.habbohotel.rooms.RoomChatType;
-import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.rooms.RoomChatMessage;
-import com.eu.habbo.messages.incoming.MessageHandler;
 
 public class OverrideRoomUserTalkEvent extends MessageHandler
 {

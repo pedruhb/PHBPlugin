@@ -66,7 +66,10 @@ public class LoadConfig {
             Emulator.getConfig().register("phbplugin.nomecor.enabled", "1");
             Emulator.getConfig().register("phbplugin.blockcmd.enabled", "1");
             Emulator.getConfig().register("phbplugin.feiralivre.somenteltd.enabled", "1");
-
+            Emulator.getConfig().register("phbplugin.idlekick.roomowner.enabled", "1");
+            Emulator.getConfig().register("phbplugin.idlekick.allusers.enabled", "1");
+            Emulator.getConfig().register("phbplugin.wordfilter.alert.enabled", "1");
+            Emulator.getConfig().register("phbplugin.wordfilter.alert.minrank", "10");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

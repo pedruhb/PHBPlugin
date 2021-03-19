@@ -1,0 +1,105 @@
+<furnitype id="12089096" classname="wf_act_closes_dices">
+			<partcolors></partcolors>
+			<name>Efeito WIRED: Fechar dices</name>
+			<description>Efeito WIRED: Fechar dices</description>
+			<adurl/>
+			<offerid>12089096</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+		<furnitype id="21710448" classname="wf_give_furni1">
+			<partcolors></partcolors>
+			<name>Staff WIRED: Dar Mobília</name>
+			<description>Staff WIRED: Dar Mobília</description>
+			<adurl/>
+			<offerid>21710448</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+		<furnitype id="21710449" classname="wf_give_furni1">
+			<partcolors></partcolors>
+			<name>Staff WIRED: Dar Mobília (apenas uma vez)</name>
+			<description>Efeito dar mobi apenas uma vez por quarto ao usuário, se o usuário ganhou o mobi usando o wired, nunca mais irá ganhar denovo no quarto.</description>
+			<adurl/>
+			<offerid>21710449</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+		<furnitype id="22028034" classname="wf_staff_badge">
+			<partcolors></partcolors>
+			<name>Staff WIRED: Dar Emblema</name>
+			<description>Staff WIRED: Dar Emblema</description>
+			<adurl/>
+			<offerid>22028034</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+<furnitype id="15023328" classname="wf_act_forwa">
+			<partcolors></partcolors>
+			<name>EFEITO WIRED: Teletransporte para sala.</name>
+			<description>O usuário é teletransportado para a sala com o id indicado.</description>
+			<adurl/>
+			<offerid>15023328</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+<furnitype id="71175265" classname="wf_act_tiles">
+			<partcolors></partcolors>
+			<name>Efeito WIRED: Habbo anda até o mobi</name>
+			<description>Habbo anda até o mobi selecionado!</description>
+			<adurl/>
+			<offerid>71175265</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+<furnitype id="88805329" classname="wf_cstm_hnitem">
+			<partcolors></partcolors>
+			<name>Efeito Custom Wired: Item de mão</name>
+			<description>Deseja uma bebida.. um girasol..??</description>
+			<adurl/>
+			<offerid>88805329</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+		<furnitype id="88805327" classname="wf_cstm_fswalk">
+			<partcolors></partcolors>
+			<name>Efeito Custom Wired: Fast Walk</name>
+			<description>Já teve a sensação de estar andando na velocidade da luz?!</description>
+			<adurl/>
+			<offerid>88805327</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+		<furnitype id="88805326" classname="wf_cstm_freeze">
+			<partcolors></partcolors>
+			<name>Efeito Custom Wired: Congelar!</name>
+			<description>Congele Todo mundo!</description>
+			<adurl/>
+			<offerid>88805326</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+		<furnitype id="88805325" classname="wf_cstm_enable">
+			<partcolors></partcolors>
+			<name>Efeito Custom Wired: Efeito</name>
+			<description>Vista um Efeito!</description>
+			<adurl/>
+			<offerid>88805325</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+		<furnitype id="1346781569" classname="wf_give_coins1">
+			<partcolors></partcolors>
+			<name>Staff WIRED: Dar créditos</name>
+			<description>Dê créditos para os usuários.</description>
+			<adurl/>
+			<offerid>1346781569</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+		<furnitype id="188351255" classname="wf_give_ducket">
+			<partcolors></partcolors>
+			<name>Staff WIRED: Dar Duckets</name>
+			<description>Dê Duckets para os usuários.</description>
+			<adurl/>
+			<offerid>188351255</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+		<furnitype id="88805324" classname="wf_cstm_dancee">
+			<partcolors></partcolors>
+			<name>Efeito Custom Wired: Dance</name>
+			<description>Faça as pessoas literalmente DANÇAREM!!</description>
+			<adurl/>
+			<offerid>88805324</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+	<furnitype id="886729621" classname="wf_userr_youtb">
+			<partcolors></partcolors>
+			<name>Efeito Wired: Vídeo ou Imagem</name>
+			<description>Basta colocar o link do vídeo do Youtube, Facebook, Twitch ou link direto de uma imagem e usar com um efeito para que abra na client do usuário.</description>
+			<adurl/>
+			<offerid>886729621</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+<furnitype id="59412475" classname="wf_trg_afkkkdormeur">
+			<partcolors></partcolors>
+			<name>Ativador WIRED: Habbo ausente</name>
+			<description>O efeito será ativado quando o usuário ficar ausente.</description>
+			<adurl/>
+			<offerid>59412475</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>

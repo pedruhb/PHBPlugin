@@ -4,7 +4,6 @@ import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.Room;
-import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.users.Habbo;
 
 public class AmarrarCommand extends Command
@@ -26,7 +25,7 @@ public class AmarrarCommand extends Command
                             habbo.getRoomUnit().setCanWalk(false);
 
                             if (habbo.getHabboInfo().getRiding() == null)
-                                habbo.getHabboInfo().getCurrentRoom().makeSit(gameClient.getHabbo());
+                                habbo.getHabboInfo().getCurrentRoom().makeSit(habbo);
 
                             room.giveEffect(habbo, 995, -1);
                             gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_amarrar.amarrando").replace("%username%", habbo.getHabboInfo().getUsername()));
@@ -35,7 +34,7 @@ public class AmarrarCommand extends Command
                             habbo.getRoomUnit().setCanWalk(true);
 
                             if (habbo.getHabboInfo().getRiding() == null)
-                                habbo.getHabboInfo().getCurrentRoom().makeStand(gameClient.getHabbo());
+                                habbo.getHabboInfo().getCurrentRoom().makeStand(habbo);
 
                             room.giveEffect(habbo, 0, -1);
                             gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_amarrar.desamarrando").replace("%username%", habbo.getHabboInfo().getUsername()));

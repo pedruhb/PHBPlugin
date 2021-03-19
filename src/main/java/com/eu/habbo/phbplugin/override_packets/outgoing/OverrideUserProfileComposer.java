@@ -55,16 +55,19 @@ public class OverrideUserProfileComposer extends MessageComposer {
 
         int achievementScore = 0;
         int respects = 0;
+        int eventos = 0;
         if (this.habbo != null) {
             achievementScore = this.habbo.getHabboStats().getAchievementScore();
             respects = this.habbo.getHabboStats().respectPointsReceived;
+            eventos = Integer.valueOf(this.habbo.getHabboStats().cache.get("game_total_level").toString());
         } else {
-            try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("SELECT achievement_score, respects_received FROM users_settings WHERE user_id = ? LIMIT 1")) {
+            try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("SELECT users_settings.achievement_score, users_settings.respects_received, users.game_total_level FROM users_settings,users WHERE users_settings.user_id = ? AND users.id = users_settings.user_id LIMIT 1")) {
                 statement.setInt(1, this.habboInfo.getId());
                 try (ResultSet set = statement.executeQuery()) {
                     if (set.next()) {
                         achievementScore = set.getInt("achievement_score");
                         respects = set.getInt("respects_received");
+                        eventos = set.getInt("game_total_level");
                     }
                 }
             } catch (SQLException e) {
@@ -72,7 +75,7 @@ public class OverrideUserProfileComposer extends MessageComposer {
             }
         }
 
-        this.response.appendString((new SimpleDateFormat("dd/MM/yyyy").format(new Date(this.habboInfo.getAccountCreated() * 1000L)))+ "  "+Emulator.getTexts().getValue("phbplugin.profile.respects")+" "+respects);
+        this.response.appendString((new SimpleDateFormat("dd/MM/yyyy").format(new Date(this.habboInfo.getAccountCreated() * 1000L)))+ "  "+Emulator.getTexts().getValue("phbplugin.profile.respects")+" "+respects+"  "+Emulator.getTexts().getValue("phbplugin.profile.eventos")+" "+eventos);
 
 
         this.response.appendInt(achievementScore);

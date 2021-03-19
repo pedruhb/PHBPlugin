@@ -1,6 +1,8 @@
 package com.eu.habbo.phbplugin.utils;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 
 public class SimpleCacheManager {
 

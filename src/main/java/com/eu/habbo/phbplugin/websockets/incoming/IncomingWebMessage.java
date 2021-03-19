@@ -1,7 +1,7 @@
 package com.eu.habbo.phbplugin.websockets.incoming;
 
-import com.google.gson.JsonObject;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
+import com.google.gson.JsonObject;
 
 public abstract class IncomingWebMessage<T> {
     public final Class<T> type;

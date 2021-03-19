@@ -1,9 +1,6 @@
 package com.eu.habbo.phbplugin.websockets.outgoing.common;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.rooms.Room;
-import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
-import com.eu.habbo.messages.outgoing.rooms.RoomRelativeMapComposer;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.google.gson.JsonPrimitive;
 

@@ -1,9 +1,8 @@
 package com.eu.habbo.phbplugin.commands;
+
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
-import com.eu.habbo.habbohotel.rooms.RoomUnitEffect;
-import com.eu.habbo.habbohotel.users.Habbo;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

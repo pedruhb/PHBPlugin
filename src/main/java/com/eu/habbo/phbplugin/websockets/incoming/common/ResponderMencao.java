@@ -2,10 +2,8 @@ package com.eu.habbo.phbplugin.websockets.incoming.common;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.users.Habbo;
-import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.incoming.IncomingWebMessage;
-import com.eu.habbo.phbplugin.websockets.outgoing.common.YoutubeTVComposer;
 
 public class ResponderMencao extends IncomingWebMessage<ResponderMencao.JSONResponderMencao> {
 

@@ -364,7 +364,7 @@ body {
     }
 
     .illumina-button-close {
-        background-image: url("../img/illumina-close.png");
+        background-image: url("/illumina-close.png");
         width: 20px;
         height: 20px;
         position: absolute;

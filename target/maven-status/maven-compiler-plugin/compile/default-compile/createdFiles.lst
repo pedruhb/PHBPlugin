@@ -31,6 +31,7 @@ com\eu\habbo\phbplugin\websockets\incoming\common\PongEvent.class
 com\eu\habbo\phbplugin\commands\RoomVideoSocketCommand.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideYoutubeRequestPlaylists.class
 com\eu\habbo\phbplugin\websockets\incoming\common\SlimeCommand$JSONSlimeCommand.class
+com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserFurniOneTime$JsonData.class
 com\eu\habbo\phbplugin\commands\GivePointsCommand.class
 com\eu\habbo\phbplugin\override_packets\HabboPurchasesCatalogItemEvent.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectCloseDices.class
@@ -55,6 +56,7 @@ com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserDiamonds$1.class
 com\eu\habbo\phbplugin\websockets\clients\WebSocketClient.class
 com\eu\habbo\phbplugin\commands\AfkCommand.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserFurni.class
+com\eu\habbo\phbplugin\commands\NitroCommand.class
 com\eu\habbo\phbplugin\interactiontypes\TriggerColorWheelEventOverride.class
 com\eu\habbo\phbplugin\websockets\incoming\common\MoveAvatarEvent.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserEffect.class
@@ -120,6 +122,7 @@ com\eu\habbo\phbplugin\commands\UserInfoCommand.class
 com\eu\habbo\phbplugin\PHBPlugin$2.class
 com\eu\habbo\phbplugin\websockets\incoming\IncomingWebMessage$JSONIncomingEvent.class
 com\eu\habbo\phbplugin\commands\CataLTDCommand.class
+com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserFurniOneTime$1.class
 com\eu\habbo\phbplugin\commands\EditItemCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\ExplodirCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\EditarItemEvent$JSONObtido.class
@@ -135,6 +138,7 @@ com\eu\habbo\phbplugin\commands\BuyRoomCommand.class
 com\eu\habbo\phbplugin\commands\ViewInventoryCommand.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserPoints.class
 com\eu\habbo\phbplugin\websockets\incoming\common\BeijarCommand.class
+com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserFurniOneTime.class
 com\eu\habbo\phbplugin\PHBPlugin.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserCredits$1.class
 com\eu\habbo\phbplugin\websockets\incoming\common\AbracarCommand.class

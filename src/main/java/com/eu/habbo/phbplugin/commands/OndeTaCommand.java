@@ -6,7 +6,6 @@ import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
-import com.eu.habbo.plugin.HabboPlugin;
 import com.eu.habbo.plugin.events.users.UserExitRoomEvent;
 
 public class OndeTaCommand extends Command implements EventListener
