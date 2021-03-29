@@ -1,14 +1,15 @@
 ﻿/// by PHB - pedrohenriquebottoni@gmail.com - WPP 21998149241
 
 /// Configs
-var wsUri = "wss://wss.habbografx.me:2087";
-//var wsUri = "ws://127.0.0.1:2087"; /// local
-var debug = false;
+var wsUri = "wss://127.0.0.1:2087"; // Servidor WebSocket.
+var debug = true;
 
 // Users vars
 var logado = false;
 var userclicked = false;
 var myusername = "";
+var myrank = 0;
+var effectidrank = 0;
 var userclicked_username = "";
 var userclicked_pronome = "";
 var isOpenButtons = true;
@@ -18,8 +19,6 @@ var youtubevideoid = "";
 var jsonString;
 function init()
 {
-	var obj = { header: "sso", data: {"ticket": ssoticket} };
-	jsonString= JSON.stringify(obj);
 	connectWebSocket();
 }
 
@@ -34,14 +33,12 @@ function connectWebSocket()
 
 function onOpen(evt)
 {
-	if(debug)console.log("[EVENTO] Conectado ao servidor websocket.")
-		doSend(jsonString);
+	if(debug)console.log("[EVENTO] Conectado ao servidor websocket.");
+	doSend(JSON.stringify({ header: "sso", data: {"ticket": ssoticket} }));
 }
-
 function onClose(evt)
 {
 	if(debug)console.log("[EVENTO] Você foi desconectado do servidor websocket, tentando reconectar novamente...");
-	
 	if(logado == false){
 		setTimeout(function(){
 			connectWebSocket();
@@ -61,29 +58,36 @@ function onMessage(evt)
 		notify(obj.data.quarto,obj.data.remetente,obj.data.mensagem)
 	} else if(obj.header == "event_alert"){
 		var Mensagem = escapeHtml(obj.data.evento);
-		Mensagem = replaceAll(Mensagem, ':coracaopreto:', '<i class="fa fa-heart" aria-hidden="true"></i>');
-		Mensagem = replaceAll(Mensagem, ':coracaobranco:', '<i class="fal fa-heart"></i>');
-		Mensagem = replaceAll(Mensagem, ':joinha:', '<i class="fa fa-thumbs-up" aria-hidden="true"></i>');
-		Mensagem = replaceAll(Mensagem, ':estrela:', '<i class="fa fa-star" aria-hidden="true"></i>');
-		Mensagem = replaceAll(Mensagem, ':celular:', '<i class="fa fa-mobile" aria-hidden="true"></i>');
-		Mensagem = replaceAll(Mensagem, ':caveira:', '<i class="fas fa-skull"></i>');
-		Mensagem = replaceAll(Mensagem, ':peixe:', '<i class="fas fa-fish"></i>');
-		Mensagem = replaceAll(Mensagem, ':raio:', '<i class="fas fa-bolt"></i>');
-		newAlert("https://images.habbografx.me/1593310722.png",decode_utf8(obj.data.subtitulo),decode_utf8(Mensagem),decode_utf8(obj.data.titulo),obj.data.usuario,"Jogar",obj.data.roomid);
+		newAlert("https://grafx.me/images/1593310722.png",decode_utf8(obj.data.subtitulo),decode_utf8(Mensagem),decode_utf8(obj.data.titulo),obj.data.usuario,"Jogar",obj.data.roomid);
 	} else if(obj.header == "video_phb"){
 		if(obj.data.tipo == "youtube"){
 			youtubevideoid = obj.data.id;
 			YoutubeVideoExecutar();
 		} else if(obj.data.tipo == "twitch"){
 			TwitchVideoExecutar(obj.data.id);
+		} else if(obj.data.tipo == "xvideos"){
+			XvideosVideoExecutar(obj.data.id);
+		}  else if(obj.data.tipo == "pornhub"){
+			PornhubVideoExecutar(obj.data.id);
+		}  else if(obj.data.tipo == "facebook"){
+			FacebookVideo(obj.data.id);
 		} 
 	} else if(obj.header == "helloworld"){
+
 		logado = true;
 		setTimeout(function(){openBienvenue();},1000);
-		setTimeout(function(){document.getElementById("loadingspacephb").style.display = "none";},2000);
 		myusername = obj.data.username;
 		if(obj.data.username == "PHB")
 			debug = true;
+		myrank =  obj.data.rank;
+		effectidrank =  obj.data.rank_effect;
+
+		if(effectidrank == null || effectidrank == "" || effectidrank == 0){
+			document.getElementById("rankenable").style.display = 'none';
+		} else {
+			document.getElementById("buttonsPHB").style.height = '340px';
+		}
+
 	}  else if(obj.header == "userclick"){
 		if(obj.data.me == true){
 			closeUserMenu();
@@ -121,39 +125,28 @@ window.addEventListener("load", init, false);
 
 /// Botões user
 function SendWSUserBeijar(){
-var response = { header: "user_beijar", data: {"username": userclicked_username} };
-responseString = JSON.stringify(response);
-doSend(responseString);
+doSend(JSON.stringify({ header: "user_beijar", data: {"username": userclicked_username} }));
 }
 function SendWSUserAbracar(){
-var response = { header: "user_abracar", data: {"username": userclicked_username} };
-responseString = JSON.stringify(response);
-doSend(responseString);
+doSend(JSON.stringify({ header: "user_abracar", data: {"username": userclicked_username} }));
 }
 function SendWSUserSlime(){
-var response = { header: "user_slime", data: {"username": userclicked_username} };
-responseString = JSON.stringify(response);
-doSend(responseString);
+doSend(JSON.stringify({ header: "user_slime", data: {"username": userclicked_username} }));
 }
 function SendWSUserSex(){
-var response = { header: "user_sexo", data: {"username": userclicked_username} };
-responseString = JSON.stringify(response);
-doSend(responseString);
+doSend(JSON.stringify({ header: "user_sexo", data: {"username": userclicked_username} }));
 }
 function SendWSUserEmpurrar(){
-var response = { header: "user_empurrar", data: {"username": userclicked_username} };
-responseString = JSON.stringify(response);
-doSend(responseString);
+doSend(JSON.stringify({ header: "user_empurrar", data: {"username": userclicked_username} }));
 }
 function SendWSUserPuxar(){
-var response = { header: "user_puxar", data: {"username": userclicked_username} };
-responseString = JSON.stringify(response);
-doSend(responseString);
+doSend(JSON.stringify({ header: "user_puxar", data: {"username": userclicked_username} }));
 }
 function SendWSUserExplodir(){
-var response = { header: "user_explodir", data: {"username": userclicked_username} };
-responseString = JSON.stringify(response);
-doSend(responseString);
+doSend(JSON.stringify({ header: "user_explodir", data: {"username": userclicked_username} }));
+}
+function SendWSUserRankEnable(){
+doSend(JSON.stringify({ header: "enable", data: {"id": effectidrank, time: "-1"}}));
 }
 
 function showUserMenu(username)
@@ -167,6 +160,7 @@ function showUserMenu(username)
 		document.getElementById("puxar_text").innerHTML = "Puxar "+username;
 		document.getElementById("empurrar_text").innerHTML = "Empurrar "+username;
 		document.getElementById("explodir_text").innerHTML = "Explodir "+username;
+		document.getElementById("enable_text").innerHTML = "Ativar Efeito";
 		isOpenButtons = true;
         document.querySelector('.buttons').style.width = "50px";
         document.getElementById('close-button').style.transform = "scaleX(-1)";
@@ -209,8 +203,7 @@ function SalvarItem() {
 		"effect_id_female": elem.effect_id_female.value,
 		"clothing_on_walk": elem.clothing_on_walk.value
 	}};
-	responseString = JSON.stringify(response);
-	doSend(responseString);
+	doSend(JSON.stringify(response));
 	removeEditar();
   }
 function abrirEditarItem(baseitem){
@@ -275,23 +268,6 @@ addEventListener('keyup', function(event) {
 });
 
 /// Funções 
-function temflashkkk(){
-}
-function temflashnkkk(){
-	setTimeout(func, 0);
-	function func() {
-		location.href="/flash";
-	}
-}
-function swfcarregada(){
-	document.getElementById('textocarregamento').src = 'https://i.imgur.com/nhe7ryF.png';
-}
-function conectandoserver(){
-	document.getElementById('textocarregamento').src = 'https://i.imgur.com/nhe7ryF.png';
-}
-function conectadophb(){
-	document.getElementById('textocarregamento').src = 'https://i.imgur.com/dG7LnQr.png';
-}
 function openBienvenue(){
 	$("#bienvenuealert").animate({left:"0px"});
 }
@@ -299,12 +275,8 @@ function closeBienvenue(){
 	$("#bienvenuealert").animate({left:"-1000px"});
 	setTimeout(function(){$("#bienvenuealert").html(" ").hide();},500);
 }
-function logoutphb(){
-	window.location.href = "bye";
-}
 function YoutubeVideoExecutar(){
-	//document.getElementById("youtube-player").innerHTML = '<div class="illumina-box center ui-draggable ui-draggable-handle" style="z-index: 999; left: 631px; top: 304px;" id="youtubeplayer"><div class="illumina-box-title">&nbsp;</div><div id="removePlayer" onclick="removerplayer()" class="illumina-button-close"></div><div id="videophb"></div></div>';
-	document.getElementById("youtube-player").innerHTML = '<div class="illumina-box center ui-draggable ui-draggable-handle" style="z-index: 999; left: 631px; top: 304px;" id="youtubeplayer"><div class="illumina-box-title">&nbsp;</div><div id="removePlayer" onclick="removerplayer()" class="illumina-button-close"></div><iframe id="ytplayer" type="text/html" width="640" height="360"src="https://www.youtube.com/embed/'+youtubevideoid+'?autoplay=1&origin=https://habbografx.me"</div>';
+	document.getElementById("youtube-player").innerHTML = '<div class="illumina-box center ui-draggable ui-draggable-handle" style="z-index: 999; left: 631px; top: 304px;" id="youtubeplayer"><div class="illumina-box-title">&nbsp;</div><div id="removePlayer" onclick="removerplayer()" class="illumina-button-close"></div><iframe id="ytplayer" type="text/html" width="640" height="360"src="https://www.youtube.com/embed/'+youtubevideoid+'?autoplay=1&origin=https://grafx.me"</div>';
 	$( "#youtubeplayer" ).draggable({ containment: "window" });
 }
 function removerplayer(){
@@ -313,7 +285,6 @@ function removerplayer(){
 var notifyC=0;
 var numberOfNotif=0;
 function escapeHtml(text){var map={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'};return text.replace(/[&<>"']/g,function(m){return map[m];});}
-
 function replaceAll(str, de, para){
 	var pos = str.indexOf(de);
 	while (pos > -1){
@@ -322,45 +293,32 @@ function replaceAll(str, de, para){
 	}
 	return (str);
 }
-
 var notifyWriteFlood = true;
-
 function notifyOpenWrite(id) {
 	$(".notifyWrite-" + id).show();
 }
-
 function notifyCloseWrite(id) {
 	$(".notifyWrite-" + id).hide();
 }
-
 function notifyWrite(id, username) {
 	if (notifyWriteFlood) {
 		notifyWriteFlood = false;
 		var value = $(".notifyArea-" + id).val();
 		if (value.length > 0) {
-			//notifyCloseWrite(id);
-			//$(".notifyArea-" + id).val("");
 			hideNotif(id);
-			var response = { header: "responder_user", data: {"username": username, "text": value} };
-			responseString = JSON.stringify(response);
-			doSend(responseString);
+			doSend(JSON.stringify({ header: "responder_user", data: {"username": username, "text": value} }));
 		}
 		setTimeout(function () {
 			notifyWriteFlood = true;
 		}, 1000);
 	}
 }
-
-
 function notify(roomId, username, text) {
 	$("#notifcontainer").show();
-
 	if(numberOfNotif == 0 || numberOfNotif == null || numberOfNotif < 1){
 		$("#notifcontainer").prepend('<div onclick="closeAllNotif()" id="ntf6">Fechar tudo</div>');
 	}
-
 	if (roomId !== null && myusername != username) {
-        //language=HTML
         $("#notifcontainer").prepend(
         	'<div id="notify-'+notifyC+'" class="notifelement">'+
         	'<div id="ntf1">'+
@@ -386,10 +344,7 @@ function notify(roomId, username, text) {
         	'</div>'
         	);
     } else if (roomId !== null && myusername == username) {
-        //language=HTML
-
         username = "Você";
-
         $("#notifcontainer").prepend(
         	'<div id="notify-'+notifyC+'" class="notifelement">'+
         	'<div id="ntf1">'+
@@ -408,7 +363,7 @@ function notify(roomId, username, text) {
         	'</div>'
         	);
     } else {
-    	$("#notifcontainer").prepend('        <div id="notify-' + notifyC + '" class="notifelement">\n' +
+    	$("#notifcontainer").prepend('<div id="notify-' + notifyC + '" class="notifelement">\n' +
     		'            <div id="ntf1">\n' +
     		'                <div id="ntf2"></div>\n' +
     		'                <div id="ntf3"><u style="text-decoration: none;">' + username + '</u></div>\n' +
@@ -454,7 +409,6 @@ function notify(roomId, username, text) {
 				numberOfNotif--;
 			}
 		}
-
 		function closeAllNotif(){numberOfNotif=0;document.getElementById("notifcontainer").innerHTML = "";}
 		function decode_utf8(s) {
 			try {
@@ -480,10 +434,10 @@ function notify(roomId, username, text) {
 				' <div id="hotel15">\n'+                        
 				' <div id="hotel16"></div>\n  '+                  
 				' </div>\n '+   
-				' <div id="hotel17">\nUm evento está acontecendo!\n</div>\n'+
+				' <div id="hotel17">\n'+t+'\n</div>\n'+
 				' <div id="hotel18">\n '+o+'\n</div>\n '+
 				' <div id="hotel19">\n                       '+ 
-				' <img style="margin-top: 10px;" src="https://habbografx.me/avatar_image.php?user='+o+'&headonly=1&head_direction=4"/>\n '+
+				' <img style="margin-top: 10px;" src="https://grafx.me/avatar_image.php?user='+o+'&headonly=1&head_direction=4"/>\n '+
 				' </div>\n                    '+
 				' <div class="alerteimg'+alerte+'" id="hotel20">\n '+        
 				' <img src="'+e+'"/>\n '+
@@ -576,13 +530,9 @@ function notify(roomId, username, text) {
 			document.getElementById("youtube_frame").innerHTML = "<iframe src=\"https://www.xvideos.com/embedframe/"+id+"\" frameborder=\"0\" allowfullscreen=\"true\" scrolling=\"no\" height=\"302\" width=\"431\"></iframe>";
 		}
 		function responder(username,notif){
-			var response = { header: "responder_mencao", data: {"user": username} };
-			responseString= JSON.stringify(response);
-			doSend(responseString);
+			doSend(JSON.stringify({ header: "responder_mencao", data: {"user": username} }));
 			hideNotif(notif)
 		}
 		function ir(roomid){
-			var response = { header: "ir_quarto", data: {"roomid": roomid} };
-			responseString= JSON.stringify(response);
-			doSend(responseString);
+			doSend(JSON.stringify({ header: "ir_quarto", data: {"roomid": roomid} }));
 		}

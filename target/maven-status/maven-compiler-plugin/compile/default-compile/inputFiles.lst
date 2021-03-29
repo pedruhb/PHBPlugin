@@ -55,6 +55,7 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\o
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\PHBPlugin.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\SuperPullCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\DisableEventAlertCommand.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\incoming\common\EnableCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserPoints.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\MencaoComposer.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\PingComposer.java
@@ -127,6 +128,7 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\w
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\effects\WiredEffectSendUserToRoom.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\PrefixoCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\UserClickEvent.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\YoutubeCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\incoming\common\EditTVEvent.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\ColorADDCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\EntryRoomComposer.java

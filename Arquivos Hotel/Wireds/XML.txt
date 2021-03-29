@@ -103,3 +103,17 @@
 			<adurl/>
 			<offerid>59412475</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
 		</furnitype>
+<furnitype id="48287882" classname="wf_trg_cls_user6">
+			<partcolors></partcolors>
+			<name>Efeito Wired Custom: Teletransporte</name>
+			<description>Ative/Desative teletransporte com este wired.</description>
+			<adurl/>
+			<offerid>48287882</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>
+		<furnitype id="1000234" classname="wf_give_diamod">
+			<partcolors></partcolors>
+			<name>Staff WIRED: Dar diamantes</name>
+			<description>Dê diamantes para os usuários.</description>
+			<adurl/>
+			<offerid>1000234</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+		</furnitype>

@@ -137,14 +137,14 @@ public class EditItemCommand extends Command
                     return true;
                     }
                 }
-            if(gameClient.getHabbo().getHabboStats().cache.containsKey("editaritem")) {
-                gameClient.getHabbo().getHabboStats().cache.remove("editaritem");
-                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_editaritem.enabled"));
-            } else {
-                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_editaritem.disabled"));
+            if(!gameClient.getHabbo().getHabboStats().cache.containsKey("editaritem")) {
                 gameClient.getHabbo().getHabboStats().cache.put("editaritem", true);
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_editaritem.enabled"));
                 gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_editaritem.exemplo1"));
                 gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_editaritem.exemplo2"));
+            } else {
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_editaritem.disabled"));
+                gameClient.getHabbo().getHabboStats().cache.remove("editaritem");
             }
         }
         return true;

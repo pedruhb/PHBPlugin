@@ -40,13 +40,19 @@ import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
 import com.eu.habbo.plugin.events.furniture.FurniturePlacedEvent;
 import com.eu.habbo.plugin.events.users.*;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import gnu.trove.map.hash.THashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.InputStream;
 import java.lang.reflect.Field;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.sql.*;
 import java.util.Map;
+import java.util.Scanner;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -210,7 +216,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         }
         catch (SQLException e)
         {}
-
     }
 
     @EventHandler

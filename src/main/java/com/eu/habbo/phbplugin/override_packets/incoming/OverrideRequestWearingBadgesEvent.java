@@ -19,12 +19,14 @@ public class OverrideRequestWearingBadgesEvent extends MessageHandler {
         else {
             this.client.sendResponse(new UserBadgesComposer(habbo.getInventory().getBadgesComponent().getWearingBadges(), habbo.getHabboInfo().getId()));
 
+            if(habbo.getHabboInfo().getCurrentRoom().getId() == this.client.getHabbo().getHabboInfo().getCurrentRoom().getId()) {
                 /// WS
                 Boolean isme = false;
-                if(this.client.getHabbo().getHabboInfo().getId() == habbo.getHabboInfo().getId())
+                if (this.client.getHabbo().getHabboInfo().getId() == habbo.getHabboInfo().getId())
                     isme = true;
-
                 PHBPlugin.sendWSForUser(new UserClickEvent(habbo.getHabboInfo().getUsername(), habbo.getHabboInfo().getGender().toString(), isme), this.client.getHabbo());
+            }
+
         }
     }
 }

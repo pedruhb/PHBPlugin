@@ -70,6 +70,7 @@ public class LoadConfig {
             Emulator.getConfig().register("phbplugin.idlekick.allusers.enabled", "1");
             Emulator.getConfig().register("phbplugin.wordfilter.alert.enabled", "1");
             Emulator.getConfig().register("phbplugin.wordfilter.alert.minrank", "10");
+            Emulator.getConfig().register("phbplugin.cmd_youtube.apikey", "AIzaSyBuqxbBxZGnERmWBta-oVGIdFwaoV0WDgU&");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

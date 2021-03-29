@@ -80,6 +80,7 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("acc_override_sex", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_update_catalog_phb", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_nitro", "'0', '1'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_youtube", "'0', '1'", "1", reloadPermissions);
 
         if (reloadPermissions)
         {

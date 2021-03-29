@@ -324,6 +324,12 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_editaritem.exemplo1", "Você também pode usar :editaritem id para abrir o menu de edição.");
             Emulator.getTexts().register("commands.text.cmd_editaritem.exemplo2", "Caso deseja editar sem o menu, use :editaritem id parametro valor, exemplo: :editaritem 1 allow_sit 1");
             Emulator.getTexts().register("phbplugin.wordfilter.alert.text", "O usuário %username% utilizou uma palavra proibida pelo filtro: %palavra%.");
+            Emulator.getTexts().register("commands.keys.cmd_youtube", "youtube");
+            Emulator.getTexts().register("commands.description.cmd_youtube", ":youtube - Busca um vídeo do Youtube");
+            Emulator.getTexts().register("commands.texts.cmd_youtube.api_error", "Erro com a API do Youtube, tente novamente mais tarde.");
+            Emulator.getTexts().register("commands.texts.cmd_youtube.apikey_error", "A API do YouTube não foi configurada, configure em emulator_settings.");
+            Emulator.getTexts().register("commands.texts.cmd_youtube.error", "Você não digitrou o nome do vídeo que gostaria de reproduzir.");
+            Emulator.getTexts().register("commands.texts.cmd_youtube.success", "Reproduzindo o vídeo %title% no quarto.");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

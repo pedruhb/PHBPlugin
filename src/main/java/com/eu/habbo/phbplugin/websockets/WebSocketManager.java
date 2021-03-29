@@ -74,6 +74,7 @@ public class WebSocketManager extends Server {
         this.registerMessage("user_empurrar", EmpurrarCommand.class);
         this.registerMessage("user_puxar", PuxarCommand.class);
         this.registerMessage("editar_item", EditarItemEvent.class);
+        this.registerMessage("enable", EnableCommand.class);
         }
 
     public void registerMessage(String key, Class<? extends IncomingWebMessage> message) {
