@@ -119,7 +119,9 @@ Sistema de pico de usuários e quarto, onde é salvado na tabela "graficos_phbpl
 Sistema de websockets aprimorado, onde verifica se usuário recebeu a mensagem enviada, e se não, faz 10 tentativas em um intervalo de 300ms para garantir que seja entregue.
 Exibição da quantidade de respeitos recebidos no perfil do usuário.
 Bloqueio na utilização da feira livre para quem está com tradeban.
-Sistema anti-flop de comandos, caso o comando digitado não exista, ele retorna um sussurro e não mostra o comando que você digitou. (configurável através do emulator_settings)
+Sistema anti-flop de comandos, caso o comando digitado não exista, ele retorna um sussurro e não mostra o comando que você digitou. (configurável através do emulator_settings).
+Sistema de log de comandos staffs com informações do quarto.
+Sistema de logs de feira livre.
 ```
 
 
