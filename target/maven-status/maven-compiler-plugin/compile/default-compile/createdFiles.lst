@@ -128,6 +128,7 @@ com\eu\habbo\phbplugin\commands\EditItemCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\ExplodirCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\EditarItemEvent$JSONObtido.class
 com\eu\habbo\phbplugin\websockets\incoming\IncomingWebMessage.class
+com\eu\habbo\phbplugin\commands\PHBPluginCommand.class
 com\eu\habbo\phbplugin\commands\YoutubeCommand.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserDuckets$1.class
 com\eu\habbo\phbplugin\commands\UpdateCatalogCommand.class

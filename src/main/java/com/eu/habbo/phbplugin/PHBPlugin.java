@@ -38,6 +38,7 @@ import com.eu.habbo.plugin.HabboPlugin;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
 import com.eu.habbo.plugin.events.furniture.FurniturePlacedEvent;
+import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
 import com.eu.habbo.plugin.events.users.*;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
 import com.google.gson.Gson;
@@ -63,6 +64,8 @@ import static com.eu.habbo.phbplugin.eventloader.loadAll.loadAll;
 public class PHBPlugin extends HabboPlugin implements EventListener {
     public static PHBPlugin INSTANCE = null;
     private static final Logger LOGGER = LoggerFactory.getLogger(PHBPlugin.class);
+
+    public String PHBPluginVersion = "1.1.0";
 
     public Integer UsersPeak = 0;
     public Integer RoomsPeak = 0;
@@ -231,6 +234,29 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             UserInvisible(event.habbo);
         }
 
+    }
+
+    @EventHandler
+    public void MarketPlaceItemSoldEvent(MarketPlaceItemSoldEvent event){
+        Integer item_id = event.item.getId();
+        Integer limited_sells = event.item.getLimitedSells();
+        Integer limited_stack = event.item.getLimitedSells();
+        Integer base_item_id = event.item.getBaseItem().getId();
+        Integer dono_novo = event.purchaser.getHabboInfo().getId();
+        Integer dono_antigo = event.seller.getHabboInfo().getId();
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+             PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phbplugin_marketplace_logs` (`item_id`, `base_item_id`, `vendedor`, `comprador`, `limited_sells`, `limited_stack`, `time`) VALUES (?, ?, ?, ?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+            pstmt.setInt(1, item_id);
+            pstmt.setInt(2, base_item_id);
+            pstmt.setInt(3, dono_antigo);
+            pstmt.setInt(4, dono_novo);
+            pstmt.setInt(5, limited_sells);
+            pstmt.setInt(6, limited_stack);
+            pstmt.setInt(7, Emulator.getIntUnixTimestamp());
+            pstmt.execute();
+        } catch (SQLException e) {
+            Emulator.getLogging().logSQLException(e);
+        }
     }
 
     public static void UserInvisible(Habbo habbo) throws InterruptedException {

@@ -47,6 +47,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new OndeTaCommand("cmd_ondeta", Emulator.getTexts().getValue("commands.keys.cmd_ondeta").split(";")));
             CommandHandler.addCommand(new DisableSexCommand("cmd_disablesex", Emulator.getTexts().getValue("commands.keys.cmd_disablesex").split(";")));
             CommandHandler.addCommand(new AboutCommand());
+            CommandHandler.addCommand(new PHBPluginCommand());
             CommandHandler.addCommand(new RoomImageSocketCommand("cmd_roomimage", Emulator.getTexts().getValue("commands.keys.cmd_roomimage").split(";")));
             CommandHandler.addCommand(new HotelImageSocketCommand("cmd_hotelimage", Emulator.getTexts().getValue("commands.keys.cmd_hotelimage").split(";")));
             CommandHandler.addCommand(new ColorADDCommand("cmd_coloradd", Emulator.getTexts().getValue("commands.keys.cmd_coloradd").split(";")));
