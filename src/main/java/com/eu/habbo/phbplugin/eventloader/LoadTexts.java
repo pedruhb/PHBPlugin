@@ -313,8 +313,8 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.keys.cmd_update_catalog_phb", "update_catalog");
             Emulator.getTexts().register("commands.description.cmd_update_catalog_phb", ":update_catalog");
             Emulator.getTexts().register("commands.text.cmd_update_catalog_phb.ok", "O catálogo foi atualizado :)");
-            Emulator.getTexts().register("commands.keys.cmd_nitro", "nitro;nitromaster");
-            Emulator.getTexts().register("commands.description.cmd_nitro", ":nitro - Desativa/Ativa nitro em eventos.");
+            Emulator.getTexts().register("commands.keys.cmd_nitro", "nitrar");
+            Emulator.getTexts().register("commands.description.cmd_nitro", ":nitrar - Desativa/Ativa nitro em eventos.");
             Emulator.getTexts().register("commands.text.cmd_nitro.enabled", "Agora você será enviado para quartos de eventos automaticamente.");
             Emulator.getTexts().register("commands.text.cmd_nitro.disabled", "Agora você não será enviado para quartos de eventos automaticamente.");
             Emulator.getTexts().register("phbplugin.profile.eventos", "Eventos:");
