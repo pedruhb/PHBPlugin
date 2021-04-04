@@ -8,8 +8,7 @@
 :userinfo - Comando de user info modificado, com informações dos pontos do premiar.
 :invisible - Comando invisible modificado, onde você continuará invisível caso mude de quarto, só desativando através do comando.
 :sit - Comando sit modificado com cooldown.
-:userinfo [user] - Comando de user info modificado, com informações dos pontos do premiar.
-
+:userinfo - Comando de user info modificado, com informações dos pontos do premiar.
 ```
 # Comandos de ferramentas
 ```
