@@ -26,7 +26,7 @@ public class RoomVideoSocketCommand extends Command {
         String VideoId = "";
         OutgoingWebMessage enviar = null;
 
-        if(!room.isOwner(gameClient.getHabbo())) {
+        if(!room.hasRights(gameClient.getHabbo())) {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.errordono"));
             return false;
         }

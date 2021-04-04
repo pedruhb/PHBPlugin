@@ -7,4 +7,4 @@ ALTER TABLE `users`
 	ADD COLUMN `prefixo_cor` VARCHAR(50) NULL DEFAULT 'off' AFTER `prefixo`,
 	ADD COLUMN `nome_cor` VARCHAR(50) NULL DEFAULT 'off' AFTER `prefixo_cor`,
 	ADD COLUMN `texto_cor` VARCHAR(50) NULL DEFAULT 'black' AFTER `nome_cor`,
-	ADD COLUMN `nitro_enabled` ENUM('true','false') NULL DEFAULT 'true' AFTER `texto_cor`;
+	ADD COLUMN `nitro_enabled` ENUM('true','false') NULL DEFAULT 'false' AFTER `texto_cor`;

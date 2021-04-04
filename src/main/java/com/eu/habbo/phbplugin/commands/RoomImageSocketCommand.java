@@ -25,7 +25,7 @@ public class RoomImageSocketCommand extends Command {
         final Room room = gameClient.getHabbo().getHabboInfo().getCurrentRoom();
         String imageLink = strings[1].replace("http://", "https://");
 
-        if(!room.isOwner(gameClient.getHabbo())) {
+        if(!room.hasRights(gameClient.getHabbo())) {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_roomimage.errordono"));
             return false;
         }

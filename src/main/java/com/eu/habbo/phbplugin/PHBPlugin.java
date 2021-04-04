@@ -26,6 +26,7 @@ import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserShout
 import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserTalkEvent;
 import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserWhisperEvent;
 import com.eu.habbo.phbplugin.room.RoomLoaded;
+import com.eu.habbo.phbplugin.utils.RoomCacheManager;
 import com.eu.habbo.phbplugin.utils.SimpleCacheManager;
 import com.eu.habbo.phbplugin.websockets.WebSocketManager;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
@@ -39,6 +40,7 @@ import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
 import com.eu.habbo.plugin.events.furniture.FurniturePlacedEvent;
 import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
+import com.eu.habbo.plugin.events.rooms.RoomLoadedEvent;
 import com.eu.habbo.plugin.events.users.*;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
 import com.google.gson.Gson;
@@ -65,7 +67,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     public static PHBPlugin INSTANCE = null;
     private static final Logger LOGGER = LoggerFactory.getLogger(PHBPlugin.class);
 
-    public String PHBPluginVersion = "1.1.1";
+    public String PHBPluginVersion = "1.1.2";
 
     public Integer UsersPeak = 0;
     public Integer RoomsPeak = 0;
@@ -130,7 +132,46 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     @EventHandler
     public void onUserTalk(com.eu.habbo.plugin.events.users.UserTalkEvent event) {
+
+        /// Room Cooldown
+        if (event.habbo.getHabboInfo().getRank().getPermissions().get("acc_override_roomcooldown").setting == PermissionSetting.DISALLOWED) {
+            if (event.habbo.getHabboStats().cache.get("ultima_mensagem") != null) {
+                Integer roomid = event.habbo.getHabboInfo().getCurrentRoom().getId();
+                if (RoomCacheManager.getInstance().get(roomid.toString()) != null) {
+                    Integer roomcooldown = Integer.valueOf(RoomCacheManager.getInstance().get(roomid.toString()).toString());
+                    Integer ultimamensagem = Integer.valueOf(event.habbo.getHabboStats().cache.get("ultima_mensagem").toString());
+                    if (roomcooldown > 0) {
+                        if ((ultimamensagem + roomcooldown) > Emulator.getIntUnixTimestamp()) {
+                            event.setCancelled(true);
+                            event.habbo.whisper(Emulator.getTexts().getValue("commands.text.cmd_roomcooldown.whisper").replace("%cooldown%", String.valueOf(Emulator.getIntUnixTimestamp() - (ultimamensagem + roomcooldown)).replace("-", "") ));
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+
         Mencao(event);
+
+        event.habbo.getHabboStats().cache.put("ultima_mensagem", Emulator.getIntUnixTimestamp());
+    }
+
+    @EventHandler
+    public void RoomLoadedEvent(RoomLoadedEvent e){
+        /// Room Cooldown - Armazena cooldown em cachê ao carregar sala.
+        Integer roomid = e.room.getId();
+        try ( Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+              PreparedStatement statement = connection.prepareStatement("SELECT phbplugin_cooldown FROM rooms WHERE id = ?")) {
+            statement.setInt(1, e.room.getId());
+            try (ResultSet set = statement.executeQuery()) {
+                if (set.next()) {
+                    RoomCacheManager.getInstance().put(roomid.toString(), set.getInt("phbplugin_cooldown"));
+                }
+            }
+        } catch (SQLException error) {
+            LOGGER.error(error.toString());
+        }
+        ///
     }
 
     @EventHandler
@@ -325,6 +366,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_givediamonds_phb", WiredEffectGiveUserDiamonds.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_givepoints_phb", WiredEffectGiveUserPoints.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_givefurni_umavez_phb", WiredEffectGiveUserFurniOneTime.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_show_message_phb", PHBWiredEffectWhisper.class)); /// Corrigido.
 
         /// Botem
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_leg", InteractionBotemPlanet.class));
@@ -452,7 +494,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         }
 
         /// Carrega variáveis em cachê
-        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+       try ( Connection connection = Emulator.getDatabase().getDataSource().getConnection();
              PreparedStatement statement = connection.prepareStatement("SELECT * FROM users WHERE id = ?")) {
             statement.setInt(1, event.habbo.getHabboInfo().getId());
             try (ResultSet set = statement.executeQuery()) {

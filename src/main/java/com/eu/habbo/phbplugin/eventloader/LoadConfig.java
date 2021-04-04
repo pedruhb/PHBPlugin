@@ -70,7 +70,8 @@ public class LoadConfig {
             Emulator.getConfig().register("phbplugin.idlekick.allusers.enabled", "1");
             Emulator.getConfig().register("phbplugin.wordfilter.alert.enabled", "1");
             Emulator.getConfig().register("phbplugin.wordfilter.alert.minrank", "10");
-            Emulator.getConfig().register("phbplugin.cmd_youtube.apikey", "AIzaSyBuqxbBxZGnERmWBta-oVGIdFwaoV0WDgU&");
+            Emulator.getConfig().register("phbplugin.cmd_youtube.apikey", "");
+            Emulator.getConfig().register("phbplugin.cmd_covid.api_url", "https://covid19-brazil-api.now.sh/api/report/v1/brazil");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

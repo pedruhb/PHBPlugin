@@ -35,14 +35,14 @@ public class SexCommand extends Command
 
                             /// Verifica se o próprio sexo tá ativo
                             if (gameClient.getHabbo().getHabboStats().cache.get("sex_enabled").equals("false")) {
-                                gameClient.getHabbo().whisper("Você não pode usar esse comando se estiver com o sexo desativado! use o comando :disablesex");
+                                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_sexo.my_disabled"));
                                 return true;
                             }
 
 
                             /// Verifica se o sexo do user está ativo
                             if (habbo.getHabboStats().cache.get("sex_enabled").equals("false")) {
-                                gameClient.getHabbo().whisper("O usuário está com o sexo desativado.");
+                                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_sexo.user_disabled"));
                                 return true;
                             }
 
@@ -59,7 +59,7 @@ public class SexCommand extends Command
                                 last_sex = 0;
 
                             if (timestamp - last_sex < cooldown) {
-                                gameClient.getHabbo().whisper("Você precisa esperar " + ((last_sex + cooldown) - timestamp) + " segundos para transar novamente.");
+                                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_sexo.cooldown").replace("%tempo", ""+((last_sex + cooldown) - timestamp)));
                                 return true;
                             }
                         }
@@ -75,49 +75,49 @@ public class SexCommand extends Command
                         /// Realiza as falas de acordo com o gênero
                         // M & M
                         if(gameClient.getHabbo().getHabboInfo().getGender().toString().toLowerCase().contains("m") && habbo.getHabboInfo().getGender().toString().toLowerCase().contains("m")) {
-                            gameClient.getHabbo().talk("*Botando com força no buraco do "+habbo.getHabboInfo().getUsername()+"*", RoomChatMessageBubbles.HEARTS);
+                            gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk1").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            gameClient.getHabbo().talk("*Empurro com força no "+habbo.getHabboInfo().getUsername()+"*", RoomChatMessageBubbles.HEARTS);
+                            gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk2").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*Ohaaaaaaaaaaaaaar*", RoomChatMessageBubbles.HEARTS);
+                            habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk3").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*Que pau de jegue "+gameClient.getHabbo().getHabboInfo().getUsername()+"*", RoomChatMessageBubbles.HEARTS);
+                            habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk4").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*Não enfia tudo, tá doendo*", RoomChatMessageBubbles.HEARTS);
+                            habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk5").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            gameClient.getHabbo().talk("*Aiiii pai paraaaaaa*", RoomChatMessageBubbles.HEARTS);
+                            gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk6").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*Não bota tudõo que eu piro aloka*", RoomChatMessageBubbles.HEARTS);
+                            habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk7").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            gameClient.getHabbo().talk("*Eu to pro crime hoje*", RoomChatMessageBubbles.HEARTS);
+                            gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk8").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*Ain que pauzinho gostoso*", RoomChatMessageBubbles.HEARTS);
+                            habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk9").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*Aahhhhhhhhhhhhhhr*", RoomChatMessageBubbles.HEARTS);
+                            habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk10").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*Mete gostosinho no meu cuzinho vai dlç*", RoomChatMessageBubbles.HEARTS);
+                            habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk11").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            gameClient.getHabbo().talk("*Gozei litros dentro de você*", RoomChatMessageBubbles.HEARTS);
+                            gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_m.talk12").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                         }
                         // F & F
                         else if(gameClient.getHabbo().getHabboInfo().getGender().toString().toLowerCase().contains("f") && habbo.getHabboInfo().getGender().toString().toLowerCase().contains("f")) {
-                            gameClient.getHabbo().talk("*Colando velcro com a "+habbo.getHabboInfo().getUsername()+"*", RoomChatMessageBubbles.HEARTS);
+                            gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_f.talk1").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            gameClient.getHabbo().talk("*Puxa delicadamente para não raspar os pelos da "+habbo.getHabboInfo().getUsername()+"*", RoomChatMessageBubbles.HEARTS);
+                            gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_f.talk2").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            gameClient.getHabbo().talk("*nheeeeeeeeeeeec*", RoomChatMessageBubbles.HEARTS);
+                            gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_f.talk3").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*ohaaaaaaaaaaaaaaaaar*", RoomChatMessageBubbles.HEARTS);
+                            habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_f.talk4").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*Esfrega vai, esfregaa*", RoomChatMessageBubbles.HEARTS);
+                            habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_f.talk5").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*Esfrega mais rápido*", RoomChatMessageBubbles.HEARTS);
+                            habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_f.talk6").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            gameClient.getHabbo().talk("*Faz aquela posição que eu piro*", RoomChatMessageBubbles.HEARTS);
+                            gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_f.talk7").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            gameClient.getHabbo().talk("*Sentindo prazer*", RoomChatMessageBubbles.HEARTS);
+                            gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_f.talk8").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            habbo.talk("*Corta as unhas e faz o dj em mim amor*", RoomChatMessageBubbles.HEARTS);
+                            habbo.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_f.talk9").replace("%user%", habbo.getHabboInfo().getUsername()).replace("%user2%", gameClient.getHabbo().getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                         }
                         // M & F (F COMEÇA)
                         else if(habbo.getHabboInfo().getGender().toString().toLowerCase().contains("m") && gameClient.getHabbo().getHabboInfo().getGender().toString().toLowerCase().contains("f")) {
@@ -130,21 +130,21 @@ public class SexCommand extends Command
                                 femea = habbo;
                             }
 
-                            femea.talk("*Seduzindo o "+macho.getHabboInfo().getUsername()+", VEM E EMPURRA TUDO NA MINHA XOXOTA*", RoomChatMessageBubbles.HEARTS);
+                            femea.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_m.talk1").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            macho.talk("*Botando na xavasca da "+femea.getHabboInfo().getUsername()+"*", RoomChatMessageBubbles.HEARTS);
+                            macho.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_m.talk2").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            femea.talk("*AAAAAAIN QUE DELÍÍÍCIA, FODE ESSA BUCETAAA!*", RoomChatMessageBubbles.HEARTS);
+                            femea.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_m.talk3").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            macho.talk("*Empurrando com força na "+femea.getHabboInfo().getUsername()+", vou esfolar o seu cabaço*", RoomChatMessageBubbles.HEARTS);
+                            macho.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_m.talk4").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            femea.talk("*Ain pai paraaa, vai devagar, seu gostoso!*", RoomChatMessageBubbles.HEARTS);
+                            femea.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_m.talk5").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            macho.talk("*Empurra rapidamente o cano do fuzil*", RoomChatMessageBubbles.HEARTS);
+                            macho.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_m.talk6").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            macho.talk("*Retirando a jeba da prexeca da "+femea.getHabboInfo().getUsername()+", ahhh quase gozei dentro*", RoomChatMessageBubbles.HEARTS);
+                            macho.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_m.talk7").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            femea.talk("*Que gostoso seu pirocudo, fode mais, vai*", RoomChatMessageBubbles.HEARTS);
+                            femea.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.f_m.talk8").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                         } else {
                             // M & F (M COMEÇA)
                             Habbo macho = habbo;
@@ -155,29 +155,28 @@ public class SexCommand extends Command
                                 femea = habbo;
                             }
 
-                            macho.talk("*Botando na xavasca da "+femea.getHabboInfo().getUsername()+"*", RoomChatMessageBubbles.HEARTS);
+                            macho.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_f.talk1").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            femea.talk("*AAAAAAIN QUE DELÍÍÍCIA, FODE ESSA BUCETAAA!*", RoomChatMessageBubbles.HEARTS);
+                            femea.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_f.talk2").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            macho.talk("*Empurrando com força na "+femea.getHabboInfo().getUsername()+", vou esfolar o seu cabaço*", RoomChatMessageBubbles.HEARTS);
+                            macho.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_f.talk3").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            femea.talk("*Ain pai paraaa, vai devagar, seu gostoso!*", RoomChatMessageBubbles.HEARTS);
+                            femea.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_f.talk4").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            macho.talk("*Empurra rapidamente o cano do fuzil*", RoomChatMessageBubbles.HEARTS);
+                            macho.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_f.talk5").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            macho.talk("*Retirando a jeba da prexeca da "+femea.getHabboInfo().getUsername()+", ahhh quase gozei dentro*", RoomChatMessageBubbles.HEARTS);
+                            macho.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_f.talk6").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                             new Thread().sleep(1000);
-                            femea.talk("*Que gostoso seu pirocudo, fode mais, vai*", RoomChatMessageBubbles.HEARTS);
+                            femea.talk(Emulator.getTexts().getValue("commands.texts.cmd_sexo.m_f.talk7").replace("%f%", femea.getHabboInfo().getUsername()).replace("%m%", macho.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
                         }
-
                     }
                     else {
-                        gameClient.getHabbo().whisper("Esse usuário está longe demais para transar, chegue mais perto e tente novamente.");
+                        gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_sexo.longe"));
                     }
                 }
-                else gameClient.getHabbo().whisper("Você não pode transar com você mesmo, tá carente, é?");
-            } else gameClient.getHabbo().whisper("Usuário não encontrado..");
-        } else gameClient.getHabbo().whisper("Usuário não encontrado..");
+                else gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_sexo.carente"));
+            } else gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_sexo.error_user"));
+        } else gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_sexo.error_user"));
 
         return true;
     }

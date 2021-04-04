@@ -5,6 +5,7 @@ com\eu\habbo\phbplugin\websockets\incoming\common\PuxarCommand$JSONPuxarCommand.
 com\eu\habbo\phbplugin\websockets\incoming\common\BeijarCommand$JSONBeijarCommand.class
 com\eu\habbo\phbplugin\override_packets\prefixonome\VipUtils.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideTradeStartEvent.class
+com\eu\habbo\phbplugin\commands\RoomCooldownCommand.class
 com\eu\habbo\phbplugin\commands\DjCommand.class
 com\eu\habbo\phbplugin\interactiontypes\botem\InteractionBotemHead.class
 com\eu\habbo\phbplugin\commands\InvisibleCommand.class
@@ -16,6 +17,7 @@ com\eu\habbo\phbplugin\commands\EmptyInventoryPHBCommand.class
 com\eu\habbo\phbplugin\websockets\WebSocketManager$1.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\UserClickEvent.class
 com\eu\habbo\phbplugin\websockets\outgoing\OutgoingWebMessage.class
+com\eu\habbo\phbplugin\commands\CoronaVirusCommand.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserEffect$1.class
 com\eu\habbo\phbplugin\commands\SexCommand.class
 com\eu\habbo\phbplugin\eventloader\LoadConfig.class
@@ -53,7 +55,7 @@ com\eu\habbo\phbplugin\websockets\incoming\common\PongEvent$JSONPongEvent.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectSendUserVideoImage.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\EntryRoomComposer.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserDiamonds$1.class
-com\eu\habbo\phbplugin\websockets\clients\WebSocketClient.class
+com\eu\habbo\phbplugin\utils\RoomCacheManager.class
 com\eu\habbo\phbplugin\commands\AfkCommand.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserFurni.class
 com\eu\habbo\phbplugin\commands\NitroCommand.class
@@ -64,6 +66,7 @@ com\eu\habbo\phbplugin\websockets\outgoing\common\ExitRoomComposer.class
 com\eu\habbo\phbplugin\commands\BeijarCommand.class
 com\eu\habbo\phbplugin\commands\GiveCreditsCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\PuxarCommand.class
+com\eu\habbo\phbplugin\wireds\effects\PHBWiredEffectWhisper.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\HelloWorldComposer.class
 com\eu\habbo\phbplugin\commands\SitCommand.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserHanditem.class
@@ -122,6 +125,7 @@ com\eu\habbo\phbplugin\websockets\outgoing\common\EventAlertComposer.class
 com\eu\habbo\phbplugin\commands\UserInfoCommand.class
 com\eu\habbo\phbplugin\PHBPlugin$2.class
 com\eu\habbo\phbplugin\websockets\incoming\IncomingWebMessage$JSONIncomingEvent.class
+com\eu\habbo\phbplugin\wireds\effects\PHBWiredEffectWhisper$JsonData.class
 com\eu\habbo\phbplugin\commands\CataLTDCommand.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserFurniOneTime$1.class
 com\eu\habbo\phbplugin\commands\EditItemCommand.class
@@ -183,6 +187,7 @@ com\eu\habbo\phbplugin\rconcommands\ResponderMencaoCommand.class
 com\eu\habbo\phbplugin\commands\HotelImageSocketCommand.class
 com\eu\habbo\phbplugin\wireds\effects\WiredEffectSendUserVideoImage$1.class
 com\eu\habbo\phbplugin\utils\SimpleCacheManager.class
+com\eu\habbo\phbplugin\wireds\effects\PHBWiredEffectWhisper$1.class
 com\eu\habbo\phbplugin\websockets\incoming\common\ResponderMencao.class
 com\eu\habbo\phbplugin\websockets\incoming\common\EnableCommand$JsonEnableCommand.class
 com\eu\habbo\phbplugin\commands\FurniDataCommand.class

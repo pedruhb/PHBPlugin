@@ -81,6 +81,9 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_update_catalog_phb", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_nitro", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_youtube", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_covid", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_roomcooldown", "'0', '1'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("acc_override_roomcooldown", "'0', '1'", "0", reloadPermissions);
 
         if (reloadPermissions)
         {

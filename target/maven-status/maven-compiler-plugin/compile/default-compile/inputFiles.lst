@@ -103,6 +103,7 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\w
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\incoming\common\AbracarCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\eventloader\LoadConfig.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\interactiontypes\InteractionCorPrefixo.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\effects\PHBWiredEffectWhisper.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\prefixonome\OverrideRoomUserNameChangedComposer.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\EmojiCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\incoming\OverrideRequestUserProfileEvent.java
@@ -110,13 +111,16 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\w
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\WebSocketMessageHandler.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\OpenRoomCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\effects\WiredEffectFreezeUserEffect.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\CoronaVirusCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\effects\WiredEffectGiveUserDance.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\BeijarCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\incoming\OverrideYoutubeRequestPlaylists.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\interactiontypes\TriggerColorWheelEventOverride.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\PHBPluginCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\InvisibleCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\ViewInventoryCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\WiredHandler.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\utils\RoomCacheManager.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\security\SSLCertificateLoader.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\PremiarCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\interactiontypes\InteractionCorNome.java
@@ -144,6 +148,7 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\c
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\interactiontypes\botem\InteractionBotemHead.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\utils\JsonFactory.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\prefixonome\OverrideRoomUserTalkEvent.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\RoomCooldownCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\eventloader\LoadPlayerCommands.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\TeleportRoomToMeCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\clients\WebSocketClientManager.java

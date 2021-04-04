@@ -59,7 +59,12 @@ public class OverrideUserProfileComposer extends MessageComposer {
         if (this.habbo != null) {
             achievementScore = this.habbo.getHabboStats().getAchievementScore();
             respects = this.habbo.getHabboStats().respectPointsReceived;
-            eventos = Integer.valueOf(this.habbo.getHabboStats().cache.get("game_total_level").toString());
+
+            if(this.habbo.getHabboStats().cache.get("game_total_level") != null)
+                eventos = Integer.valueOf(this.habbo.getHabboStats().cache.get("game_total_level").toString());
+            else
+                eventos = 0;
+
         } else {
             try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("SELECT users_settings.achievement_score, users_settings.respects_received, users.game_total_level FROM users_settings,users WHERE users_settings.user_id = ? AND users.id = users_settings.user_id LIMIT 1")) {
                 statement.setInt(1, this.habboInfo.getId());

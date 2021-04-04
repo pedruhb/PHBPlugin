@@ -56,8 +56,6 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_roomvideo", ":roomvideo Abre um popup de vídeo na sala");
             Emulator.getTexts().register("commands.description.cmd_roomvideo.error", "Você não digitou um link válido (Youtube, Twitch, Facebook, Xvideos ou PornHUB)");
             Emulator.getTexts().register("commands.description.cmd_roomvideo.errordono", "Você não pode usar esse comando aqui.");
-            Emulator.getTexts().register("fun.cmd_sexo.keys", "sexo;transar");
-            Emulator.getTexts().register("commands.description.cmd_sexo", ":sexo <user> Faz sexo com um usuário");
             Emulator.getTexts().register("fun.cmd_beijar.keys", "beijar");
             Emulator.getTexts().register("commands.description.cmd_beijar", ":beijar <user> Beija um usuário");
             Emulator.getTexts().register("commands.texts.cmd_beijar.error", "O usuário que você quer beijar está longe demais.");
@@ -330,6 +328,70 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_youtube.apikey_error", "A API do YouTube não foi configurada, configure em emulator_settings.");
             Emulator.getTexts().register("commands.texts.cmd_youtube.error", "Você não digitrou o nome do vídeo que gostaria de reproduzir.");
             Emulator.getTexts().register("commands.texts.cmd_youtube.success", "Reproduzindo o vídeo %title% no quarto.");
+            Emulator.getTexts().register("commands.keys.cmd_covid", "covid;coronavirus");
+            Emulator.getTexts().register("commands.description.cmd_covid", ":covid");
+            Emulator.getTexts().register("commands.texts.cmd_covid.api_error", "Houve um erro com a API, tente novamente mais tarde.");
+            Emulator.getTexts().register("commands.texts.cmd_covid.title", "Boletim Coronavírus Brasil");
+            Emulator.getTexts().register("commands.texts.cmd_covid.casos", "Casos confirmados: %valor%");
+            Emulator.getTexts().register("commands.texts.cmd_covid.recuperados", "Casos Recuperados: %valor%");
+            Emulator.getTexts().register("commands.texts.cmd_covid.mortes", "Mortes confirmadas: %valor%");
+            Emulator.getTexts().register("commands.texts.cmd_covid.fim", "#FiqueEmCasa");
+            /// SexCommand
+            Emulator.getTexts().register("fun.cmd_sexo.keys", "sexo;transar;sex");
+            Emulator.getTexts().register("commands.description.cmd_sexo", ":sexo <user> Faz sexo com um usuário");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.my_disabled", "Você não pode usar esse comando se estiver com o sexo desativado! use o comando :disablesex");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.user_disabled", "O usuário está com o sexo desativado.");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.cooldown", "Você precisa esperar %tempo% segundos para transar novamente.");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.longe", "Esse usuário está longe demais para transar, chegue mais perto e tente novamente.");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.carente", "Você não pode transar com você mesmo, tá carente, é?");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.error_user", "Usuário não encontrado.");
+            // M & M
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk1", "*Botando com força no buraco do %user%*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk2", "*Empurro com força no %user%*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk3", "*Ohaaaaaaaaaaaaaar*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk4", "*Que pau de jegue %user2%*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk5", "*Não enfia tudo, tá doendo*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk6", "*Aiiii pai paraaaaaa*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk7", "*Não bota tudõo que eu piro aloka*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk8", "*Eu to pro crime hoje*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk9", "**Ain que pauzinho gostoso*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk10", "*Aahhhhhhhhhhhhhhr*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk11", "*Mete gostosinho no meu cuzinho vai dlç*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_m.talk12", "*Gozei litros dentro do %user%*");
+            // F & F
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_f.talk1", "*Colando velcro com a %user%*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_f.talk2", "*Puxa delicadamente para não raspar os pelos da %user%*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_f.talk3", "*nheeeeeeeeeeeec*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_f.talk4", "*ohaaaaaaaaaaaaaaaaar*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_f.talk5", "*Esfrega vai, esfregaa*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_f.talk6", "*Esfrega mais rápido*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_f.talk7", "*Faz aquela posição que eu piro*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_f.talk8", "*Sentindo prazer*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_f.talk9", "*Corta as unhas e faz o dj em mim amor*");
+            // M & F (M COMEÇA)
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_f.talk1", "*Botando na xavasca da %f%*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_f.talk2", "*AAAAAAIN QUE DELÍÍÍCIA, FODE ESSA BUCETAAA!*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_f.talk3", "*Empurrando com força na %f%*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_f.talk4", "*Ain pai paraaa, vai devagar, seu gostoso!*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_f.talk5", "*Empurra rapidamente o cano do fuzil*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_f.talk6", "*Retirando a jeba da prexeca da %f%*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.m_f.talk7", "*Que gostoso seu pirocudo, fode mais, vai*");
+            // M & F (F COMEÇA)
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk1", "*Seduzindo o %m%, VEM E EMPURRA TUDO NA MINHA XOXOTINHA*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk2", "*Botando na xavasca da %f%*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk3", "*AAAAAAIN QUE DELÍÍÍCIA, FODE ESSA BUCETAAA!*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk4", "*Empurrando com força na %f%*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk5", "*Ain pai paraaa, vai devagar, seu gostoso!*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk6", "*Empurra rapidamente o cano do fuzil*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk7", "*Retirando a jeba da prexeca da %f%*");
+            Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk8", "*Que gostoso seu pirocudo, fode mais, vai*");
+
+            Emulator.getTexts().register("commands.keys.cmd_roomcooldown", "roomcooldown;cooldown");
+            Emulator.getTexts().register("commands.text.cmd_roomcooldown.sucesso", "Cooldown definido para a sala de %cooldown% segundos.");
+            Emulator.getTexts().register("commands.text.cmd_roomcooldown.error", "Você deve usar :cooldown %segundos%.");
+            Emulator.getTexts().register("commands.text.cmd_roomcooldown.whisper", "O Cooldown está ativo, aguarde %cooldown% segundos para enviar uma nova mensagem.");
+
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }
