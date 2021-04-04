@@ -56,6 +56,7 @@
 :nitrar - Comando que habilita determinados ranks pré configurados a entrar automaticamente no quarto após o eventalert ser enviado.
 :youtube [nome do video] - Pega o vídeo com o titulo correspondente, por meio da API v3 do Youtube. (configure sua api_key em emulator_settings).
 :roomcooldown [segundos] - Ativa o cooldown de mensagens da sala. (há uma permissão para override).
+:covid - Informações sobre o Coronavírus no Brasil, F.
 ```
 
 # Comandos divertidos
