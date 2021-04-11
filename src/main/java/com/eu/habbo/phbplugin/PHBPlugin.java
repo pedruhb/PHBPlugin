@@ -66,7 +66,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     public static PHBPlugin INSTANCE = null;
     private static final Logger LOGGER = LoggerFactory.getLogger(PHBPlugin.class);
 
-    public String PHBPluginVersion = "1.1.2";
+    public String PHBPluginVersion = "1.2";
 
     public Integer Last_UsersPeak = 0;
     public Integer Last_RoomsPeak = 0;
