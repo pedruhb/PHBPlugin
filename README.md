@@ -75,6 +75,7 @@
 
 # Wireds
 ```
+Efeitos:
 WiredEffectCloseDices - Fecha dices selecionadas.
 WiredEffectUserWalkToFurni - Faz o usuário andar até o mobi selecionado.
 WiredEffectSendUserToRoom - Envia o usuário para o quarto espeficiado.
@@ -90,6 +91,42 @@ WiredEffectGiveUserDuckets - Dá duckets ao usuário.
 WiredEffectGiveUserDiamonds - Dá diamantes ao usuário.
 WiredEffectGiveUserPoints - Dá pontos ao usuário.
 PHBWiredEffectWhisper - Wired modificado, removido o código que faz com que a mensagem dita pelo wired seja reconhecida pelo wired ativador de fala.
+WiredEffectFreezeUnfreezeUserEffect - Congela ou descongela o usuário.
+WiredEffectLowerFurni - Abaixa a altura do mobi.
+WiredEffectRaiseFurni - Aumenta a altura do mobi.
+WiredEffectOpenHabboPages - Abre um alerta no estilo NUX.
+WiredEffectRemoveBadge - Remove um emblema.
+WiredEffectRemoveInventoryFurni - Remove um item do inventário.
+WiredEffectShowBubbleAlert - Exibe um alerta em bolha.
+WiredEffectToggleMoodlight - Acende ou apaga a luz do quarto.
+
+Ativadores:
+WiredTriggerDuploClickDistante - Executa os efeitos quando um dos mobis selecionados é clicado duas vezes, independente da distância.
+WiredTriggerHabboExitsRoom - Executa os efeitos quando um usuário sai do quarto.
+
+Condições:
+WiredConditionHabboIsAFK - Usuário ausente.
+WiredConditionHabboIsNotAFK - Usuário não está ausente.
+WiredConditionHabboIsDancing - Usuário está dançando.
+WiredConditionNotHabboIsDancing - Usuário não está dançando.
+WiredConditionMottoContains - Missão do usuário tem.
+WiredConditionNotMottoContains - Missão do usuário não tem.
+WiredConditionBattleBanzaiGameActive - Há um Battle Banzai ativo na sala.
+WiredConditionNotBattleBanzaiGameActive - Não há um Battle Banzai ativo na sala.
+WiredConditionFreezeGameActive - Há um Freeze ativo na sala.
+WiredConditionNotFreezeGameActive - Não há um Freeze ativo na sala.
+WiredConditionHabboHasCredits - Usuário tem créditos.
+WiredConditionNotHabboHasCredits - Usuário não tem créditos.
+WiredConditionHabboHasDiamonds - Usuário tem diamantes.
+WiredConditionNotHabboHasDiamonds - Usuário não tem diamantes.
+WiredConditionHabboHasDuckets - Usuário tem duckets.
+WiredConditionNotHabboHasDuckets - Usuário não tem duckets.
+WiredConditionHabboHasRank - Usuário tem rank.
+WiredConditionHabboNotRank - Usuário não tem rank.
+WiredConditionHabboOwnsFurni - Usuário é dono do mobi.
+WiredConditionHabboNotOwnsFurni - Usuário não é dono do mobi.
+WiredConditionHabboOwnsBadge - Usuário tem emblema.
+WiredConditionNotHabboOwnsBadge - Usuário não tem emblema.
 ```
 
 # Interações
@@ -102,6 +139,7 @@ InteractionPrefixo - Responsável por permitir compras de prefixo pela loja.
 InteractionBotemPlanet - Planeta botem. (Botem é como se fosse o totem, porém com efeitos diferentes e configuráveis no emulator_settings).
 InteractionBotemHead - Corpo do botem.
 InteractionBotemLegs - Pés do botem.
+
 ```
 
 # Funções extras
