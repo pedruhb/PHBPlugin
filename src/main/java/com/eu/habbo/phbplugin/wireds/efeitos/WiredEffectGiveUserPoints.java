@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.wireds.effects;
+package com.eu.habbo.phbplugin.wireds.efeitos;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
@@ -20,16 +20,16 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class WiredEffectGiveUserDiamonds extends InteractionWiredEffect {
+public class WiredEffectGiveUserPoints extends InteractionWiredEffect {
     public static final WiredEffectType type = WiredEffectType.SHOW_MESSAGE;
 
     protected String message = "";
 
-    public WiredEffectGiveUserDiamonds(ResultSet set, Item baseItem) throws SQLException {
+    public WiredEffectGiveUserPoints(ResultSet set, Item baseItem) throws SQLException {
         super(set, baseItem);
     }
 
-    public WiredEffectGiveUserDiamonds(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
+    public WiredEffectGiveUserPoints(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
         super(id, userId, item, extradata, limitedStack, limitedSells);
     }
 
@@ -97,7 +97,7 @@ public class WiredEffectGiveUserDiamonds extends InteractionWiredEffect {
                 Habbo habbo = room.getHabbo(roomUnit);
                 if (habbo != null) {
                     if(value > 0) {
-                        habbo.givePoints(5, value);
+                        habbo.givePoints(Integer.valueOf(Emulator.getConfig().getValue("phbplugin.wireds.seasonal.id", "103")), value);
                         habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givediamonds.success").replace("%value%", value.toString()));
                     }
                 }

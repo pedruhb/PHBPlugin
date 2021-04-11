@@ -3,6 +3,7 @@ package com.eu.habbo.phbplugin.override_packets;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.users.HabboItem;
+import com.eu.habbo.habbohotel.wired.WiredTriggerType;
 import com.eu.habbo.messages.ICallable;
 import com.eu.habbo.messages.incoming.MessageHandler;
 import com.eu.habbo.phbplugin.PHBPlugin;
@@ -11,6 +12,7 @@ import com.eu.habbo.phbplugin.commands.OndeTaCommand;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.EditarItemComposer;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.MencaoComposer;
+import com.eu.habbo.phbplugin.wireds.WiredHandler;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -91,6 +93,9 @@ public class FurnitureClickedEvent implements ICallable
 
             }
         }
+
+        /// Wired
+        WiredHandler.handle(WiredTriggerType.STATE_CHANGED_DISTANTE, messageHandler.client.getHabbo().getRoomUnit(), messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom(), null);
 
         /// Editar Item
         if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey("editaritem")) {

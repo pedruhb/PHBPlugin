@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.wireds.effects;
+package com.eu.habbo.phbplugin.wireds.efeitos;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
@@ -7,7 +7,6 @@ import com.eu.habbo.habbohotel.items.interactions.InteractionWiredEffect;
 import com.eu.habbo.habbohotel.items.interactions.InteractionWiredTrigger;
 import com.eu.habbo.habbohotel.permissions.Permission;
 import com.eu.habbo.habbohotel.rooms.Room;
-import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.rooms.RoomUnit;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.wired.WiredEffectType;
@@ -21,16 +20,16 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class WiredEffectSendUserToRoom extends InteractionWiredEffect {
+public class WiredEffectGiveUserDiamonds extends InteractionWiredEffect {
     public static final WiredEffectType type = WiredEffectType.SHOW_MESSAGE;
 
     protected String message = "";
 
-    public WiredEffectSendUserToRoom(ResultSet set, Item baseItem) throws SQLException {
+    public WiredEffectGiveUserDiamonds(ResultSet set, Item baseItem) throws SQLException {
         super(set, baseItem);
     }
 
-    public WiredEffectSendUserToRoom(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
+    public WiredEffectGiveUserDiamonds(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
         super(id, userId, item, extradata, limitedStack, limitedSells);
     }
 
@@ -93,23 +92,14 @@ public class WiredEffectSendUserToRoom extends InteractionWiredEffect {
     @Override
     public boolean execute(RoomUnit roomUnit, Room room, Object[] stuff) {
         if (this.message.length() > 0) {
+            Integer value = Integer.valueOf(message);
             if (roomUnit != null) {
                 Habbo habbo = room.getHabbo(roomUnit);
-
                 if (habbo != null) {
-
-                    Room toroom = Emulator.getGameEnvironment().getRoomManager().getRoom(Integer.valueOf(message));
-
-                    if (toroom == null) {
-                        habbo.whisper(Emulator.getTexts().getValue("wired.effect.sendusertoroom.roomerror"), RoomChatMessageBubbles.ALERT);
-                        return true;
-                    } else if(toroom.getId() == habbo.getHabboInfo().getCurrentRoom().getId()){
-                        return true;
-                    } else {
-                        habbo.goToRoom(toroom.getId());
+                    if(value > 0) {
+                        habbo.givePoints(5, value);
+                        habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givediamonds.success").replace("%value%", value.toString()));
                     }
-
-                    return true;
                 }
             }
         }

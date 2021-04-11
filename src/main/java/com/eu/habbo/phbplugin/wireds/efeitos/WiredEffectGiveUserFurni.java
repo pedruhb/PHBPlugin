@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.wireds.effects;
+package com.eu.habbo.phbplugin.wireds.efeitos;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
@@ -18,20 +18,21 @@ import com.eu.habbo.messages.outgoing.inventory.InventoryRefreshComposer;
 import com.eu.habbo.phbplugin.wireds.WiredHandler;
 import gnu.trove.procedure.TObjectProcedure;
 
-import java.sql.*;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class WiredEffectGiveUserFurniOneTime extends InteractionWiredEffect {
+public class WiredEffectGiveUserFurni extends InteractionWiredEffect {
     public static final WiredEffectType type = WiredEffectType.SHOW_MESSAGE;
 
     protected String message = "";
 
-    public WiredEffectGiveUserFurniOneTime(ResultSet set, Item baseItem) throws SQLException {
+    public WiredEffectGiveUserFurni(ResultSet set, Item baseItem) throws SQLException {
         super(set, baseItem);
     }
 
-    public WiredEffectGiveUserFurniOneTime(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
+    public WiredEffectGiveUserFurni(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
         super(id, userId, item, extradata, limitedStack, limitedSells);
     }
 
@@ -97,7 +98,6 @@ public class WiredEffectGiveUserFurniOneTime extends InteractionWiredEffect {
             if (roomUnit != null) {
                 Habbo habbo = room.getHabbo(roomUnit);
                 if (habbo != null) {
-
                     Integer itemId = Integer.valueOf(message);
                     Item baseItem = Emulator.getGameEnvironment().getItemManager().getItem(itemId);
 
@@ -105,46 +105,11 @@ public class WiredEffectGiveUserFurniOneTime extends InteractionWiredEffect {
                         habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givefurni.error").replace("%itemid%", itemId.toString()));
                         return true;
                     } else {
-
-                        Integer total = 0;
-                        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-                             PreparedStatement statement = connection.prepareStatement("SELECT COUNT(id) as total FROM phbplugin_wired_givefurni WHERE room_id = ? AND user_id = ? AND wired_id = ?")) {
-                                statement.setInt(1, room.getId());
-                                statement.setInt(2, habbo.getHabboInfo().getId());
-                                statement.setInt(3, this.getId());
-                            try (ResultSet set = statement.executeQuery()) {
-                                if (set.next()) {
-                                    total = set.getInt("total");
-                                }
-                            }
-                        } catch (SQLException e) {
-                            Emulator.getLogging().logSQLException(e);
-                        }
-
-                        if(total > 0){
-                            habbo.whisper(Emulator.getTexts().getValue("phbplugin.wired.givefurnione.error"));
-                            return true;
-                        }
-
                         HabboItem newItem = Emulator.getGameEnvironment().getItemManager().createItem(habbo.getHabboInfo().getId(), baseItem, 0, 0, "");
                         habbo.getInventory().getItemsComponent().addItem(newItem);
                         habbo.getClient().sendResponse(new AddHabboItemComposer(newItem));
                         habbo.getClient().sendResponse(new InventoryRefreshComposer());
                         habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givefurni.success").replace("%itemid%", itemId.toString()));
-
-                        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-                             PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phbplugin_wired_givefurni` (`user_id`, `room_id`, `item_id`, `wired_id`, `timestamp`) VALUES (?, ?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
-                            pstmt.setInt(1, habbo.getHabboInfo().getId());
-                            pstmt.setInt(2, room.getId());
-                            pstmt.setInt(3, itemId);
-                            pstmt.setInt(4, this.getId());
-                            pstmt.setString(5, Emulator.getUnixTimestamp());
-                            pstmt.execute();
-                        } catch (SQLException e) {
-                            Emulator.getLogging().logSQLException(e);
-                        }
-
-
                     }
                 }
             }

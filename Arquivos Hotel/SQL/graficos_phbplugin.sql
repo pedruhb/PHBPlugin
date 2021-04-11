@@ -1,1 +1,13 @@
-SELECT refid FROM referrer 
+CREATE TABLE `graficos_phbplugin` (
+	`id` INT(11) NOT NULL AUTO_INCREMENT,
+	`onlines` INT(11) NULL DEFAULT NULL,
+	`quartos` INT(11) NULL DEFAULT NULL,
+	`timestamp` INT(11) NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE,
+	UNIQUE INDEX `timestamp` (`timestamp`) USING BTREE
+)
+COLLATE='latin1_swedish_ci'
+ENGINE=InnoDB
+ROW_FORMAT=COMPACT
+AUTO_INCREMENT=1351
+;

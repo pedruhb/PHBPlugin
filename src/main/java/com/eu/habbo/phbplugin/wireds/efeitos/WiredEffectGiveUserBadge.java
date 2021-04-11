@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.wireds.effects;
+package com.eu.habbo.phbplugin.wireds.efeitos;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
@@ -9,12 +9,11 @@ import com.eu.habbo.habbohotel.permissions.Permission;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.rooms.RoomUnit;
 import com.eu.habbo.habbohotel.users.Habbo;
-import com.eu.habbo.habbohotel.users.HabboItem;
+import com.eu.habbo.habbohotel.users.HabboBadge;
 import com.eu.habbo.habbohotel.wired.WiredEffectType;
 import com.eu.habbo.messages.ClientMessage;
 import com.eu.habbo.messages.ServerMessage;
-import com.eu.habbo.messages.outgoing.inventory.AddHabboItemComposer;
-import com.eu.habbo.messages.outgoing.inventory.InventoryRefreshComposer;
+import com.eu.habbo.messages.outgoing.users.AddUserBadgeComposer;
 import com.eu.habbo.phbplugin.wireds.WiredHandler;
 import gnu.trove.procedure.TObjectProcedure;
 
@@ -23,16 +22,16 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class WiredEffectGiveUserFurni extends InteractionWiredEffect {
+public class WiredEffectGiveUserBadge extends InteractionWiredEffect {
     public static final WiredEffectType type = WiredEffectType.SHOW_MESSAGE;
 
     protected String message = "";
 
-    public WiredEffectGiveUserFurni(ResultSet set, Item baseItem) throws SQLException {
+    public WiredEffectGiveUserBadge(ResultSet set, Item baseItem) throws SQLException {
         super(set, baseItem);
     }
 
-    public WiredEffectGiveUserFurni(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
+    public WiredEffectGiveUserBadge(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
         super(id, userId, item, extradata, limitedStack, limitedSells);
     }
 
@@ -98,18 +97,14 @@ public class WiredEffectGiveUserFurni extends InteractionWiredEffect {
             if (roomUnit != null) {
                 Habbo habbo = room.getHabbo(roomUnit);
                 if (habbo != null) {
-                    Integer itemId = Integer.valueOf(message);
-                    Item baseItem = Emulator.getGameEnvironment().getItemManager().getItem(itemId);
-
-                    if (baseItem == null) {
-                        habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givefurni.error").replace("%itemid%", itemId.toString()));
-                        return true;
+                    if (habbo.getInventory().getBadgesComponent().hasBadge(message)) {
+                        habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givebadge.error"));
                     } else {
-                        HabboItem newItem = Emulator.getGameEnvironment().getItemManager().createItem(habbo.getHabboInfo().getId(), baseItem, 0, 0, "");
-                        habbo.getInventory().getItemsComponent().addItem(newItem);
-                        habbo.getClient().sendResponse(new AddHabboItemComposer(newItem));
-                        habbo.getClient().sendResponse(new InventoryRefreshComposer());
-                        habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givefurni.success").replace("%itemid%", itemId.toString()));
+                        HabboBadge badge = new HabboBadge(0, message, 0, habbo);
+                        badge.run();
+                        habbo.getInventory().getBadgesComponent().addBadge(badge);
+                        habbo.getClient().sendResponse(new AddUserBadgeComposer(badge));
+                        habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givebadge.success"));
                     }
                 }
             }

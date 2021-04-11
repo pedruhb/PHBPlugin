@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.wireds.effects;
+package com.eu.habbo.phbplugin.wireds.efeitos;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
@@ -7,8 +7,8 @@ import com.eu.habbo.habbohotel.items.interactions.InteractionWiredEffect;
 import com.eu.habbo.habbohotel.items.interactions.InteractionWiredTrigger;
 import com.eu.habbo.habbohotel.permissions.Permission;
 import com.eu.habbo.habbohotel.rooms.Room;
+import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.rooms.RoomUnit;
-import com.eu.habbo.habbohotel.users.DanceType;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.wired.WiredEffectType;
 import com.eu.habbo.messages.ClientMessage;
@@ -21,16 +21,16 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class WiredEffectGiveUserDance extends InteractionWiredEffect {
+public class WiredEffectFreezeUserEffect extends InteractionWiredEffect {
     public static final WiredEffectType type = WiredEffectType.SHOW_MESSAGE;
 
     protected String message = "";
 
-    public WiredEffectGiveUserDance(ResultSet set, Item baseItem) throws SQLException {
+    public WiredEffectFreezeUserEffect(ResultSet set, Item baseItem) throws SQLException {
         super(set, baseItem);
     }
 
-    public WiredEffectGiveUserDance(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
+    public WiredEffectFreezeUserEffect(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
         super(id, userId, item, extradata, limitedStack, limitedSells);
     }
 
@@ -95,28 +95,9 @@ public class WiredEffectGiveUserDance extends InteractionWiredEffect {
         if (this.message.length() > 0) {
             if (roomUnit != null) {
                 Habbo habbo = room.getHabbo(roomUnit);
-
                 if (habbo != null) {
-                    Integer dance = Integer.valueOf(message);
-
-                    DanceType dancetype = DanceType.DUCK_FUNK;
-
-                    if(dance.equals(1)){
-                        dancetype = DanceType.HAB_HOP;
-                    } else if(dance.equals(2)){
-                        dancetype = DanceType.POGO_MOGO;
-                    } else if(dance.equals(3)){
-                        dancetype = DanceType.DUCK_FUNK;
-                    } else if(dance.equals(4)){
-                        dancetype = DanceType.THE_ROLLIE;
-                    } else if(dance.equals(0)){
-                        dancetype = DanceType.NONE;
-                    } else {
-                        habbo.whisper("Digite um número de 0 a 4. (0 desativa)");
-                    }
-
-                    habbo.getHabboInfo().getCurrentRoom().dance(habbo, dancetype);
-                    return true;
+                    habbo.getRoomUnit().setCanWalk(false);
+                    habbo.whisper(Emulator.getTexts().getValue("wired.effect.userfreeze.congelado"), RoomChatMessageBubbles.ALERT);
                 }
             }
         }

@@ -35,8 +35,8 @@ public class AboutCommand extends Command {
             message += "<b>Estatísticas do hotel</b>\r" +
                     "- Usuários online: " + Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "\r" +
                     "- Quartos ativos: " + Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size() + "\r" +
-                    "- Pico de usuários: " + PHBPlugin.INSTANCE.UsersPeak + "\r" +
-                    "- Pico de quartos ativos: " + PHBPlugin.INSTANCE.RoomsPeak + "\r" +
+                    "- Pico de usuários: " + PHBPlugin.INSTANCE.Last_UsersPeak + "\r" +
+                    "- Pico de quartos ativos: " + PHBPlugin.INSTANCE.Last_RoomsPeak + "\r" +
                     "- Loja:  " + Emulator.getGameEnvironment().getCatalogManager().catalogPages.size() + " páginas com " + CatalogManager.catalogItemAmount + " items. \r" +
                     "- Mobis: " + Emulator.getGameEnvironment().getItemManager().getItems().size() + " definições de items" + "\r" +
                     "\n" +

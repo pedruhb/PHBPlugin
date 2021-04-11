@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.wireds.effects;
+package com.eu.habbo.phbplugin.wireds.efeitos;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
@@ -9,31 +9,29 @@ import com.eu.habbo.habbohotel.permissions.Permission;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.rooms.RoomUnit;
 import com.eu.habbo.habbohotel.users.Habbo;
+import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.habbohotel.wired.WiredEffectType;
 import com.eu.habbo.messages.ClientMessage;
 import com.eu.habbo.messages.ServerMessage;
-import com.eu.habbo.phbplugin.PHBPlugin;
-import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
-import com.eu.habbo.phbplugin.websockets.outgoing.common.ImageComposer;
-import com.eu.habbo.phbplugin.websockets.outgoing.common.VideoComposer;
+import com.eu.habbo.messages.outgoing.inventory.AddHabboItemComposer;
+import com.eu.habbo.messages.outgoing.inventory.InventoryRefreshComposer;
 import com.eu.habbo.phbplugin.wireds.WiredHandler;
 import gnu.trove.procedure.TObjectProcedure;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class WiredEffectSendUserVideoImage extends InteractionWiredEffect {
+public class WiredEffectGiveUserFurniOneTime extends InteractionWiredEffect {
     public static final WiredEffectType type = WiredEffectType.SHOW_MESSAGE;
 
     protected String message = "";
 
-    public WiredEffectSendUserVideoImage(ResultSet set, Item baseItem) throws SQLException {
+    public WiredEffectGiveUserFurniOneTime(ResultSet set, Item baseItem) throws SQLException {
         super(set, baseItem);
     }
 
-    public WiredEffectSendUserVideoImage(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
+    public WiredEffectGiveUserFurniOneTime(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
         super(id, userId, item, extradata, limitedStack, limitedSells);
     }
 
@@ -98,65 +96,56 @@ public class WiredEffectSendUserVideoImage extends InteractionWiredEffect {
         if (this.message.length() > 0) {
             if (roomUnit != null) {
                 Habbo habbo = room.getHabbo(roomUnit);
-
                 if (habbo != null) {
 
-                    String videolink = message.replace("http://", "https://");
-                    String VideoId = "";
-                    OutgoingWebMessage enviar = null;
+                    Integer itemId = Integer.valueOf(message);
+                    Item baseItem = Emulator.getGameEnvironment().getItemManager().getItem(itemId);
 
-                    /// Youtube JSON
-                    if (videolink.contains("https://www.youtube.com/watch?v=") || videolink.contains("https://youtu.be/")) {
-                        /// Obtem o ID do vídeo
-                        if (videolink.contains("https://www.youtube.com/watch?v=")) {
-                            VideoId = videolink.replace("https://www.youtube.com/watch?v=", "");
-                            VideoId = VideoId.split("&")[0];
-                        } else if (videolink.contains("https://youtu.be/")) {
-                            VideoId = videolink.replace("https://youtu.be/", "");
-                        }
-                        enviar = new VideoComposer("youtube", VideoId);
-                    }
-                    /// Twitch JSON
-                    else if (videolink.contains("https://www.twitch.tv/")) {
-                        /// Obtem o ID do vídeo
-                        VideoId = videolink.replace("https://www.twitch.tv/", "");
-                        enviar = new VideoComposer("twitch", VideoId);
-                    }
-                    /// Facebook JSON
-                    else if (videolink.contains("facebook.com") && videolink.contains("videos/")) {
-                        enviar = new VideoComposer("facebook", videolink);
-                    }
-                    /// PornHUB JSON
-                    else if (videolink.contains("pornhub.com")) {
-                        VideoId = videolink.replace("https://www.pornhub.com/view_video.php?viewkey=", "").replace("https://pt.pornhub.com/view_video.php?viewkey=", "");
-                        enviar = new VideoComposer("pornhub", VideoId);
-                    }
-                    /// Xvideos JSON
-                    else if (videolink.contains("xvideos.com")) {
-                        VideoId = videolink.replace("https://www.xvideos.com/video", "").replace("http://www.xvideos.com/video", "");
-                        String VideoXVID = VideoId.split("/")[0];
-                        enviar = new VideoComposer("xvideos", VideoXVID);
-                    }
+                    if (baseItem == null) {
+                        habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givefurni.error").replace("%itemid%", itemId.toString()));
+                        return true;
+                    } else {
 
-                        if (enviar != null) {
-                            try {
-                                PHBPlugin.sendWSForUser(enviar, habbo);
-                            } catch (InterruptedException e) {
-                                habbo.whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.error"));
-                            }
-                        } else {
-                            if(videolink.contains("png") || videolink.contains("gif") || videolink.contains("jpg")){
-                                try {
-                                    PHBPlugin.sendWSForUser(new ImageComposer(videolink),habbo);
-                                } catch (InterruptedException e) {
-                                    habbo.whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.error"));
+                        Integer total = 0;
+                        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                             PreparedStatement statement = connection.prepareStatement("SELECT COUNT(id) as total FROM phbplugin_wired_givefurni WHERE room_id = ? AND user_id = ? AND wired_id = ?")) {
+                                statement.setInt(1, room.getId());
+                                statement.setInt(2, habbo.getHabboInfo().getId());
+                                statement.setInt(3, this.getId());
+                            try (ResultSet set = statement.executeQuery()) {
+                                if (set.next()) {
+                                    total = set.getInt("total");
                                 }
                             }
-                            else
-                            habbo.whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.error"));
+                        } catch (SQLException e) {
+                            Emulator.getLogging().logSQLException(e);
                         }
 
-                    return true;
+                        if(total > 0){
+                            habbo.whisper(Emulator.getTexts().getValue("phbplugin.wired.givefurnione.error"));
+                            return true;
+                        }
+
+                        HabboItem newItem = Emulator.getGameEnvironment().getItemManager().createItem(habbo.getHabboInfo().getId(), baseItem, 0, 0, "");
+                        habbo.getInventory().getItemsComponent().addItem(newItem);
+                        habbo.getClient().sendResponse(new AddHabboItemComposer(newItem));
+                        habbo.getClient().sendResponse(new InventoryRefreshComposer());
+                        habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givefurni.success").replace("%itemid%", itemId.toString()));
+
+                        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                             PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phbplugin_wired_givefurni` (`user_id`, `room_id`, `item_id`, `wired_id`, `timestamp`) VALUES (?, ?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                            pstmt.setInt(1, habbo.getHabboInfo().getId());
+                            pstmt.setInt(2, room.getId());
+                            pstmt.setInt(3, itemId);
+                            pstmt.setInt(4, this.getId());
+                            pstmt.setString(5, Emulator.getUnixTimestamp());
+                            pstmt.execute();
+                        } catch (SQLException e) {
+                            Emulator.getLogging().logSQLException(e);
+                        }
+
+
+                    }
                 }
             }
         }

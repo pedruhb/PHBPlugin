@@ -72,6 +72,8 @@ public class LoadConfig {
             Emulator.getConfig().register("phbplugin.wordfilter.alert.minrank", "10");
             Emulator.getConfig().register("phbplugin.cmd_youtube.apikey", "");
             Emulator.getConfig().register("phbplugin.cmd_covid.api_url", "https://covid19-brazil-api.now.sh/api/report/v1/brazil");
+            Emulator.getConfig().register("phbplugin.cmd_dj.image_url", "${image.library.url}notifications/fig/%look%.png");
+            Emulator.getConfig().register("phbplugin.wired.showbubble.image_url", "${image.library.url}notifications/furni_placement_error.png");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

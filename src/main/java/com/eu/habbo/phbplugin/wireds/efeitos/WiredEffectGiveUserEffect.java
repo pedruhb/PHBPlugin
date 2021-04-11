@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.wireds.effects;
+package com.eu.habbo.phbplugin.wireds.efeitos;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
@@ -20,16 +20,16 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class WiredEffectGiveUserHanditem extends InteractionWiredEffect {
+public class WiredEffectGiveUserEffect extends InteractionWiredEffect {
     public static final WiredEffectType type = WiredEffectType.SHOW_MESSAGE;
 
     protected String message = "";
 
-    public WiredEffectGiveUserHanditem(ResultSet set, Item baseItem) throws SQLException {
+    public WiredEffectGiveUserEffect(ResultSet set, Item baseItem) throws SQLException {
         super(set, baseItem);
     }
 
-    public WiredEffectGiveUserHanditem(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
+    public WiredEffectGiveUserEffect(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
         super(id, userId, item, extradata, limitedStack, limitedSells);
     }
 
@@ -96,8 +96,8 @@ public class WiredEffectGiveUserHanditem extends InteractionWiredEffect {
                 Habbo habbo = room.getHabbo(roomUnit);
 
                 if (habbo != null) {
-                    Integer handitem = Integer.valueOf(message);
-                    habbo.getHabboInfo().getCurrentRoom().giveHandItem(habbo, handitem);
+                    Integer effect = Integer.valueOf(message);
+                    habbo.getHabboInfo().getCurrentRoom().giveEffect(habbo, effect, -1);
                     return true;
                 }
             }

@@ -6,6 +6,7 @@ import com.eu.habbo.habbohotel.permissions.PermissionSetting;
 import com.eu.habbo.habbohotel.rooms.RoomUnit;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.users.HabboItem;
+import com.eu.habbo.habbohotel.wired.WiredTriggerType;
 import com.eu.habbo.messages.ICallable;
 import com.eu.habbo.messages.PacketManager;
 import com.eu.habbo.messages.incoming.Incoming;
@@ -32,7 +33,11 @@ import com.eu.habbo.phbplugin.websockets.WebSocketManager;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.*;
-import com.eu.habbo.phbplugin.wireds.effects.*;
+import com.eu.habbo.phbplugin.wireds.WiredHandler;
+import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerDuploClickDistante;
+import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerHabboExitsRoom;
+import com.eu.habbo.phbplugin.wireds.condicoes.*;
+import com.eu.habbo.phbplugin.wireds.efeitos.*;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
@@ -43,19 +48,13 @@ import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
 import com.eu.habbo.plugin.events.rooms.RoomLoadedEvent;
 import com.eu.habbo.plugin.events.users.*;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import gnu.trove.map.hash.THashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.InputStream;
 import java.lang.reflect.Field;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.sql.*;
 import java.util.Map;
-import java.util.Scanner;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -69,10 +68,10 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     public String PHBPluginVersion = "1.1.2";
 
-    public Integer UsersPeak = 0;
-    public Integer RoomsPeak = 0;
     public Integer Last_UsersPeak = 0;
     public Integer Last_RoomsPeak = 0;
+    public Integer UsersOnline = 0;
+    public Integer QuartosCarregados = 0;
 
     @Override
     public void onEnable() {
@@ -319,6 +318,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     @EventHandler
     public void UserExitRoomEvent(UserExitRoomEvent event) throws InterruptedException {
+
         boolean cancelado = false;
         if(Emulator.getConfig().getInt("phbplugin.idlekick.allusers.enabled") == 1) {
             if ((event.reason == UserExitRoomEvent.UserExitRoomReason.KICKED_IDLE || (event.reason == UserExitRoomEvent.UserExitRoomReason.KICKED_HABBO && event.habbo.getRoomUnit().getIdleTimer() >= Emulator.getConfig().getInt("hotel.roomuser.idle.cycles.kick", Integer.valueOf(480))))) {
@@ -335,7 +335,9 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
         if(cancelado == false){
             PHBPlugin.sendWSForUser(new ExitRoomComposer(), event.habbo);
+            WiredHandler.handle(WiredTriggerType.EXIT_ROOM, event.habbo.getRoomUnit(), event.habbo.getHabboInfo().getCurrentRoom(), null);
         }
+
     }
 
     @EventHandler
@@ -350,7 +352,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("prefixname", InteractionPrefixo.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("televisao", InteractionAlternativeYoutubeTV.class));
 
-        /// Wireds
+        /// Efeitos Wired
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_moveusertofurni_phb", WiredEffectUserWalkToFurni.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_sendusertoroom_phb", WiredEffectSendUserToRoom.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_userdance_phb", WiredEffectGiveUserDance.class));
@@ -366,7 +368,43 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_givediamonds_phb", WiredEffectGiveUserDiamonds.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_givepoints_phb", WiredEffectGiveUserPoints.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_givefurni_umavez_phb", WiredEffectGiveUserFurniOneTime.class));
-        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_show_message_phb", PHBWiredEffectWhisper.class)); /// Corrigido.
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_show_message_phb", PHBWiredEffectWhisper.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_userfreezeunfreeze_phb", WiredEffectFreezeUnfreezeUserEffect.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_lowerfurni", WiredEffectLowerFurni.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_raisefurni", WiredEffectRaiseFurni.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_openhabbopages", WiredEffectOpenHabboPages.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_removebadge", WiredEffectRemoveBadge.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_removeinventoryfurni", WiredEffectRemoveInventoryFurni.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_showbubblealert", WiredEffectShowBubbleAlert.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_togglemoodlight", WiredEffectToggleMoodlight.class));
+
+        /// Condições Wireds
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habboisafk", WiredConditionHabboIsAFK.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbonotisafk", WiredConditionHabboIsNotAFK.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habboisdancing", WiredConditionHabboIsDancing.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbonotisdancing", WiredConditionNotHabboIsDancing.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbomottocontains", WiredConditionMottoContains.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbonotmottocontains", WiredConditionNotMottoContains.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_banzaigameactive", WiredConditionBattleBanzaiGameActive.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_notbanzaigameactive", WiredConditionNotBattleBanzaiGameActive.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_freezegameactive", WiredConditionFreezeGameActive.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_notfreezegameactive", WiredConditionNotFreezeGameActive.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbohascredits", WiredConditionHabboHasCredits.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbonothascredits", WiredConditionNotHabboHasCredits.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbohasdiamonds", WiredConditionHabboHasDiamonds.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbonothasdiamonds", WiredConditionNotHabboHasDiamonds.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbohasduckets", WiredConditionHabboHasDuckets.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbonothasduckets", WiredConditionNotHabboHasDuckets.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbohasrank", WiredConditionHabboHasRank.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbonothasrank", WiredConditionHabboNotRank.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbonotownsfurni", WiredConditionHabboNotOwnsFurni.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habboownsfurni", WiredConditionHabboOwnsFurni.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbonotownsbadge", WiredConditionNotHabboOwnsBadge.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habboownsbadge", WiredConditionHabboOwnsBadge.class));
+
+        /// Ativadores Wired
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_duplocliquenomobi", WiredTriggerDuploClickDistante.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_habbosaidoquarto", WiredTriggerHabboExitsRoom.class));
 
         /// Botem
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_leg", InteractionBotemPlanet.class));
@@ -436,18 +474,18 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     public static void Peak(){
 
-        if(INSTANCE.Last_RoomsPeak != INSTANCE.RoomsPeak && INSTANCE.Last_UsersPeak != INSTANCE.UsersPeak) {
+        if(INSTANCE.QuartosCarregados != INSTANCE.Last_RoomsPeak || INSTANCE.UsersOnline != INSTANCE.Last_UsersPeak){
             try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
                  PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `graficos_phbplugin` (`onlines`, `quartos`, `timestamp`) VALUES (?,?,?);", Statement.RETURN_GENERATED_KEYS)) {
-                pstmt.setInt(1, INSTANCE.UsersPeak);
-                pstmt.setInt(2, INSTANCE.RoomsPeak);
+                pstmt.setInt(1, INSTANCE.UsersOnline);
+                pstmt.setInt(2, INSTANCE.QuartosCarregados);
                 pstmt.setInt(3, Emulator.getIntUnixTimestamp());
                 pstmt.execute();
             } catch (SQLException e) {
                 Emulator.getLogging().logSQLException(e);
             }
-            INSTANCE.Last_RoomsPeak = INSTANCE.RoomsPeak;
-            INSTANCE.Last_UsersPeak = INSTANCE.UsersPeak;
+            INSTANCE.Last_RoomsPeak = INSTANCE.UsersOnline;
+            INSTANCE.Last_UsersPeak = INSTANCE.QuartosCarregados;
         }
     }
 
@@ -486,12 +524,8 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         }
 
         /// Sistema de Peak
-        if(Emulator.getGameEnvironment().getHabboManager().getOnlineCount() > INSTANCE.UsersPeak) {
-            INSTANCE.UsersPeak = Emulator.getGameEnvironment().getHabboManager().getOnlineCount();
-        }
-        if(Emulator.getGameEnvironment().getRoomManager().loadedRoomsCount() > INSTANCE.RoomsPeak) {
-            INSTANCE.RoomsPeak = Emulator.getGameEnvironment().getRoomManager().loadedRoomsCount();
-        }
+        INSTANCE.UsersOnline = Emulator.getGameEnvironment().getHabboManager().getOnlineCount();
+        INSTANCE.QuartosCarregados = Emulator.getGameEnvironment().getRoomManager().loadedRoomsCount();
 
         /// Carrega variáveis em cachê
        try ( Connection connection = Emulator.getDatabase().getDataSource().getConnection();

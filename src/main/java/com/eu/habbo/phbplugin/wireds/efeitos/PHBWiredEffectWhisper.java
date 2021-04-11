@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.wireds.effects;
+package com.eu.habbo.phbplugin.wireds.efeitos;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
@@ -6,15 +6,14 @@ import com.eu.habbo.habbohotel.items.Item;
 import com.eu.habbo.habbohotel.items.interactions.InteractionWiredEffect;
 import com.eu.habbo.habbohotel.items.interactions.InteractionWiredTrigger;
 import com.eu.habbo.habbohotel.permissions.Permission;
-import com.eu.habbo.habbohotel.rooms.Room;
-import com.eu.habbo.habbohotel.rooms.RoomUnit;
+import com.eu.habbo.habbohotel.rooms.*;
 import com.eu.habbo.habbohotel.users.Habbo;
-import com.eu.habbo.habbohotel.users.HabboBadge;
 import com.eu.habbo.habbohotel.wired.WiredEffectType;
+import com.eu.habbo.habbohotel.wired.WiredHandler;
 import com.eu.habbo.messages.ClientMessage;
 import com.eu.habbo.messages.ServerMessage;
-import com.eu.habbo.messages.outgoing.users.AddUserBadgeComposer;
-import com.eu.habbo.phbplugin.wireds.WiredHandler;
+import com.eu.habbo.messages.incoming.wired.WiredSaveException;
+import com.eu.habbo.messages.outgoing.rooms.users.RoomUserWhisperComposer;
 import gnu.trove.procedure.TObjectProcedure;
 
 import java.sql.ResultSet;
@@ -22,16 +21,16 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class WiredEffectGiveUserBadge extends InteractionWiredEffect {
+public class PHBWiredEffectWhisper extends InteractionWiredEffect {
     public static final WiredEffectType type = WiredEffectType.SHOW_MESSAGE;
 
     protected String message = "";
 
-    public WiredEffectGiveUserBadge(ResultSet set, Item baseItem) throws SQLException {
+    public PHBWiredEffectWhisper(ResultSet set, Item baseItem) throws SQLException {
         super(set, baseItem);
     }
 
-    public WiredEffectGiveUserBadge(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
+    public PHBWiredEffectWhisper(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
         super(id, userId, item, extradata, limitedStack, limitedSells);
     }
 
@@ -69,7 +68,7 @@ public class WiredEffectGiveUserBadge extends InteractionWiredEffect {
     }
 
     @Override
-    public boolean saveData(ClientMessage packet, GameClient gameClient)  {
+    public boolean saveData(ClientMessage packet, GameClient gameClient) throws WiredSaveException {
         packet.readInt();
 
         String message = packet.readString();
@@ -84,7 +83,7 @@ public class WiredEffectGiveUserBadge extends InteractionWiredEffect {
         int delay = packet.readInt();
 
         if(delay > Emulator.getConfig().getInt("hotel.wired.max_delay", 20))
-            System.out.println("Delay too long");
+            throw new WiredSaveException("Delay too long");
 
         this.message = message;
         this.setDelay(delay);
@@ -96,17 +95,23 @@ public class WiredEffectGiveUserBadge extends InteractionWiredEffect {
         if (this.message.length() > 0) {
             if (roomUnit != null) {
                 Habbo habbo = room.getHabbo(roomUnit);
+
                 if (habbo != null) {
-                    if (habbo.getInventory().getBadgesComponent().hasBadge(message)) {
-                        habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givebadge.error"));
-                    } else {
-                        HabboBadge badge = new HabboBadge(0, message, 0, habbo);
-                        badge.run();
-                        habbo.getInventory().getBadgesComponent().addBadge(badge);
-                        habbo.getClient().sendResponse(new AddUserBadgeComposer(badge));
-                        habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givebadge.success"));
+                    String msg = this.message.replace("%user%", habbo.getHabboInfo().getUsername()).replace("%online_count%", Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "").replace("%room_count%", Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size() + "");
+                    habbo.getClient().sendResponse(new RoomUserWhisperComposer(new RoomChatMessage(msg, habbo, habbo, RoomChatMessageBubbles.WIRED)));
+                    //Emulator.getThreading().run(() -> WiredHandler.handle(WiredTriggerType.SAY_SOMETHING, roomUnit, room, new Object[]{ msg }));
+
+                    if (habbo.getRoomUnit().isIdle()) {
+                        habbo.getRoomUnit().getRoom().unIdle(habbo);
                     }
+                    return true;
                 }
+            } else {
+                for (Habbo h : room.getHabbos()) {
+                    h.getClient().sendResponse(new RoomUserWhisperComposer(new RoomChatMessage(this.message.replace("%user%", h.getHabboInfo().getUsername()).replace("%online_count%", Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "").replace("%room_count%", Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size() + ""), h, h, RoomChatMessageBubbles.WIRED)));
+                }
+
+                return true;
             }
         }
         return false;

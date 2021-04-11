@@ -30,7 +30,7 @@ public class DjCommand extends Command
         /// Envia mensagem bubble
         THashMap<String, String> keys = new THashMap<>();
         keys.put("display", "BUBBLE");
-        keys.put("image", "${image.library.url}notifications/fig/"+gameClient.getHabbo().getHabboInfo().getLook()+".png");
+        keys.put("image", Emulator.getConfig().getValue("phbplugin.cmd_dj.image_url").replace("%look%", gameClient.getHabbo().getHabboInfo().getLook()));
         keys.put("message", Emulator.getTexts().getValue("commands.text.cmd_dj.bubble").replace("%msg%", mensagem));
         Emulator.getGameServer().getGameClientManager().sendBroadcastResponse(new BubbleAlertComposer(BubbleAlertKeys.RECEIVED_BADGE.key, keys));
 
