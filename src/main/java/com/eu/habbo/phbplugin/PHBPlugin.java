@@ -54,6 +54,8 @@ import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Field;
 import java.sql.*;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Map;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -68,10 +70,8 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     public String PHBPluginVersion = "1.2";
 
-    public Integer Last_UsersPeak = 0;
-    public Integer Last_RoomsPeak = 0;
-    public Integer UsersOnline = 0;
-    public Integer QuartosCarregados = 0;
+    public Integer UsersPeak = 0;
+    public String PeakDate = new SimpleDateFormat("yyyy/MM/dd").format(Calendar.getInstance().getTime());
 
     @Override
     public void onEnable() {
@@ -473,20 +473,14 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     }
 
     public static void Peak(){
-
-        if(INSTANCE.QuartosCarregados != INSTANCE.Last_RoomsPeak || INSTANCE.UsersOnline != INSTANCE.Last_UsersPeak){
-            try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-                 PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `graficos_phbplugin` (`onlines`, `quartos`, `timestamp`) VALUES (?,?,?);", Statement.RETURN_GENERATED_KEYS)) {
-                pstmt.setInt(1, INSTANCE.UsersOnline);
-                pstmt.setInt(2, INSTANCE.QuartosCarregados);
-                pstmt.setInt(3, Emulator.getIntUnixTimestamp());
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                 PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `graficos_phbplugin` (`onlines`, `timestamp`) VALUES (?,?);", Statement.RETURN_GENERATED_KEYS)) {
+                pstmt.setInt(1, INSTANCE.UsersPeak);
+                pstmt.setInt(2, Emulator.getIntUnixTimestamp());
                 pstmt.execute();
             } catch (SQLException e) {
                 Emulator.getLogging().logSQLException(e);
             }
-            INSTANCE.Last_RoomsPeak = INSTANCE.UsersOnline;
-            INSTANCE.Last_UsersPeak = INSTANCE.QuartosCarregados;
-        }
     }
 
     @EventHandler
@@ -508,24 +502,29 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     @EventHandler
     public static void onUserLoginEvent(UserLoginEvent event){
 
+        /// Peak
+        if(INSTANCE.PeakDate != new SimpleDateFormat("yyyy/MM/dd").format(Calendar.getInstance().getTime())){
+            INSTANCE.UsersPeak = Emulator.getGameEnvironment().getHabboManager().getOnlineCount();
+            INSTANCE.PeakDate = new SimpleDateFormat("yyyy/MM/dd").format(Calendar.getInstance().getTime());
+        } else if(Emulator.getGameEnvironment().getHabboManager().getOnlineCount() > INSTANCE.UsersPeak) {
+            INSTANCE.UsersPeak = Emulator.getGameEnvironment().getHabboManager().getOnlineCount();
+        }
+
         if(Integer.valueOf(Emulator.getConfig().getValue("phbplugin.habboair.alertaincompativel.enabled")) == 1) {
-              if (event.habbo.getHabboInfo().getSso().contains(Emulator.getConfig().getValue("phbplugin.habboair.prefixsso"))) {
-                    event.habbo.getHabboStats().cache.put("habboair", "true");
+            if (event.habbo.getHabboInfo().getSso().contains(Emulator.getConfig().getValue("phbplugin.habboair.prefixsso"))) {
+                event.habbo.getHabboStats().cache.put("habboair", "true");
               } else {
-                    event.habbo.getHabboStats().cache.put("habboair", "false");
-              }
+                event.habbo.getHabboStats().cache.put("habboair", "false");
+            }
         } else {
-                    event.habbo.getHabboStats().cache.put("habboair", "false");
+            event.habbo.getHabboStats().cache.put("habboair", "false");
         }
 
-        WebSocketClient conn = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(event.habbo.getHabboInfo().getId());
-        if(conn != null) {
-            conn.sendMessage(new SessionDataComposer(event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getUsername(), event.habbo.getHabboInfo().getCredits(), event.habbo.getHabboInfo().getLook()));
+        try {
+            PHBPlugin.sendWSForUser(new SessionDataComposer(event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getUsername(), event.habbo.getHabboInfo().getCredits(), event.habbo.getHabboInfo().getLook()), event.habbo);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
         }
-
-        /// Sistema de Peak
-        INSTANCE.UsersOnline = Emulator.getGameEnvironment().getHabboManager().getOnlineCount();
-        INSTANCE.QuartosCarregados = Emulator.getGameEnvironment().getRoomManager().loadedRoomsCount();
 
         /// Carrega variáveis em cachê
        try ( Connection connection = Emulator.getDatabase().getDataSource().getConnection();
