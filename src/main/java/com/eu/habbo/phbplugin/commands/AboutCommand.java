@@ -15,8 +15,8 @@ public class AboutCommand extends Command {
     public AboutCommand() {
         super(null, new String[]{"about", "info", "online", "server", "onlines"});
     }
-    public static String credits = "Arcturus Morningstar é um projeto de código aberto baseado no Arcturus por TheGeneral \n" +
-            "As seguintes pessoas contribuíram para este emulador:\n" +
+    public static String credits = Emulator.getTexts().getValue("commands.text.cmd_about.credits.title")+" \n" +
+            Emulator.getTexts().getValue("commands.text.cmd_about.credits.desc")+"\n" +
             " TheGeneral\n Beny\n Alejandro\n Capheus\n Skeletor\n Harmonic\n Mike\n Remco\n zGrav \n Quadral \n Harmony\n Swirny\n ArpyAge\n Mikkel\n Rodolfo\n Rasmus\n Kitt Mustang\n Snaiker\n nttzx\n necmi\n Dome\n Jose Flores\n Cam\n Oliver\n Narzo\n Tenshie\n MartenM\n Ridge\n SenpaiDipper";
     @Override
     public boolean handle(GameClient gameClient, String[] params) {
@@ -29,30 +29,33 @@ public class AboutCommand extends Command {
         long minute = TimeUnit.SECONDS.toMinutes(seconds) - (TimeUnit.SECONDS.toHours(seconds) * 60);
         long second = TimeUnit.SECONDS.toSeconds(seconds) - (TimeUnit.SECONDS.toMinutes(seconds) * 60);
 
-        String message = "<b>Arcturus Morningstar + PHBPlugin "+PHBPlugin.INSTANCE.PHBPluginVersion+"</b>\r\n";
+        String message = "<b>Arcturus Morningstar + PHBPlugin v"+PHBPlugin.INSTANCE.PHBPluginVersion+"</b>\r\n";
 
         if (Emulator.getConfig().getBoolean("info.shown", true)) {
-            message += "<b>Estatísticas do hotel</b>\r" +
-                    "- Usuários online: " + Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "\r" +
-                    "- Quartos ativos: " + Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size() + "\r" +
-                    "- Pico de usuários: " + PHBPlugin.INSTANCE.Last_UsersPeak + "\r" +
-                    "- Pico de quartos ativos: " + PHBPlugin.INSTANCE.Last_RoomsPeak + "\r" +
-                    "- Loja:  " + Emulator.getGameEnvironment().getCatalogManager().catalogPages.size() + " páginas com " + CatalogManager.catalogItemAmount + " items. \r" +
-                    "- Mobis: " + Emulator.getGameEnvironment().getItemManager().getItems().size() + " definições de items" + "\r" +
-                    "\n" +
-                    "<b>Estatísticas do servidor</b>\r" +
-                    "- Uptime: " + day + (day > 1 ? " dias, " : " dia, ") + hours + (hours > 1 ? " horas, " : " hora, ") + minute + (minute > 1 ? " minutos, " : " minuto, ") + second + (second > 1 ? " segundos!" : " segundo!") + "\r" +
-                    "- Uso de RAM: " + (Emulator.getRuntime().totalMemory() - Emulator.getRuntime().freeMemory()) / (1024 * 1024) + "/" + (Emulator.getRuntime().freeMemory()) / (1024 * 1024) + "MB\r" +
-                    "- Núcleos do processador: " + Emulator.getRuntime().availableProcessors() + "\r" +
-                    "- Memória total: " + Emulator.getRuntime().maxMemory() / (1024 * 1024) + "MB" + "\r\n";
+            message += "<b>"+Emulator.getTexts().getValue("commands.text.cmd_about.estatisticashotel")+"</b>\r" +
+                    "- "+Emulator.getTexts().getValue("commands.text.cmd_about.userson")+": " + Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "\r" +
+                    "- "+Emulator.getTexts().getValue("commands.text.cmd_about.quartosativos")+": " + Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size() + "\r" +
+                    "- "+Emulator.getTexts().getValue("commands.text.cmd_about.pico")+": " + PHBPlugin.INSTANCE.UsersPeak + "\r" +
+                    "- "+Emulator.getTexts().getValue("commands.text.cmd_about.loja")+":  " + Emulator.getTexts().getValue("commands.text.cmd_about.loja.info").replace("%pages%", String.valueOf(Emulator.getGameEnvironment().getCatalogManager().catalogPages.size()).replace("%items%", String.valueOf(CatalogManager.catalogItemAmount))) + "\r" +
+                    "- "+Emulator.getTexts().getValue("commands.text.cmd_about.mobis")+": " + Emulator.getTexts().getValue("commands.text.cmd_about.mobis.info").replace("%items%", String.valueOf(Emulator.getGameEnvironment().getItemManager().getItems().size())) + "\r\n"
+
+            ;
+            if(gameClient.getHabbo().getHabboInfo().getRank().getId() >= Emulator.getConfig().getInt("phbplugin.about.serverinfo.minrank")) {
+                message += "<b>"+Emulator.getTexts().getValue("commands.text.cmd_about.estatisticasservidor")+"</b>\r" +
+                        "- "+Emulator.getTexts().getValue("commands.text.cmd_about.uptime")+": " + day + (day > 1 ? " "+Emulator.getTexts().getValue("commands.text.cmd_about.uptime.dia")+"s, " : " "+Emulator.getTexts().getValue("commands.text.cmd_about.uptime.dia")+", ") + hours + (hours > 1 ? " "+Emulator.getTexts().getValue("commands.text.cmd_about.uptime.hora")+"s, " : " "+Emulator.getTexts().getValue("commands.text.cmd_about.uptime.hora")+", ") + minute + (minute > 1 ? " "+Emulator.getTexts().getValue("commands.text.cmd_about.uptime.minuto")+"s, " : " "+Emulator.getTexts().getValue("commands.text.cmd_about.uptime.minuto")+", ") + second + (second > 1 ? " "+Emulator.getTexts().getValue("commands.text.cmd_about.uptime.segundo")+"s!" : " "+Emulator.getTexts().getValue("commands.text.cmd_about.uptime.segundo")+"!") + "\r" +
+                        "- "+Emulator.getTexts().getValue("commands.text.cmd_about.ram")+": " + (Emulator.getRuntime().totalMemory() - Emulator.getRuntime().freeMemory()) / (1024 * 1024) + "/" + (Emulator.getRuntime().freeMemory()) / (1024 * 1024) + "MB\r" +
+                        "- "+Emulator.getTexts().getValue("commands.text.cmd_about.nucleos")+": " + Emulator.getRuntime().availableProcessors() + "\r" +
+                        "- "+Emulator.getTexts().getValue("commands.text.cmd_about.memoria")+": " + Emulator.getRuntime().maxMemory() / (1024 * 1024) + "MB" + "\r\n";
+            }
+
         }
 
         message += "\r" +
 
-                "<b>Obrigado por usar Arcturus. Relate problemas no fórum http://arcturus.wf \r\r" +
+                "<b>"+Emulator.getTexts().getValue("commands.text.cmd_about.obrigado")+"\r\r" +
                 "    - O General \n"+
                 "    - PedroHB#9569 (+5521998149241)\n" +
-                "    - Use :phbplugin para mais informações do plugin.";
+                "    - "+Emulator.getTexts().getValue("commands.text.cmd_about.phbplugin.info");
         gameClient.getHabbo().alert(message);
         gameClient.sendResponse(new MessagesForYouComposer(Collections.singletonList(credits)));
         return true;

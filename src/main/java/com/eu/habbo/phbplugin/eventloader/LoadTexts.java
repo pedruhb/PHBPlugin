@@ -391,6 +391,30 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_roomcooldown.error", "Você deve usar :cooldown %segundos%.");
             Emulator.getTexts().register("commands.text.cmd_roomcooldown.whisper", "O Cooldown está ativo, aguarde %cooldown% segundos para enviar uma nova mensagem.");
 
+            Emulator.getTexts().register("commands.text.cmd_about.estatisticashotel", "Estatísticas do hotel");
+            Emulator.getTexts().register("commands.text.cmd_about.userson", "Usuários Online");
+            Emulator.getTexts().register("commands.text.cmd_about.quartosativos", "Quartos ativos");
+            Emulator.getTexts().register("commands.text.cmd_about.pico", "Pico de usuários");
+            Emulator.getTexts().register("commands.text.cmd_about.loja", "Loja");
+            Emulator.getTexts().register("commands.text.cmd_about.loja.info", "%pages% páginas com %items% items.");
+            Emulator.getTexts().register("commands.text.cmd_about.mobis", "Mobis");
+            Emulator.getTexts().register("commands.text.cmd_about.mobis.info", "%items% definições de items.");
+
+            Emulator.getTexts().register("commands.text.cmd_about.estatisticasservidor", "Estatísticas do servidor");
+            Emulator.getTexts().register("commands.text.cmd_about.uptime", "Uptime");
+            Emulator.getTexts().register("commands.text.cmd_about.uptime.dia", "dia");
+            Emulator.getTexts().register("commands.text.cmd_about.uptime.hora", "hora");
+            Emulator.getTexts().register("commands.text.cmd_about.uptime.minuto", "minuto");
+            Emulator.getTexts().register("commands.text.cmd_about.uptime.segundo", "segundo");
+            Emulator.getTexts().register("commands.text.cmd_about.ram", "Uso de RAM");
+            Emulator.getTexts().register("commands.text.cmd_about.nucleos", "Uso de RAM");
+            Emulator.getTexts().register("commands.text.cmd_about.memoria", "Memória total");
+            Emulator.getTexts().register("commands.text.cmd_about.obrigado", "Obrigado por usar Arcturus. Relate problemas no fórum http://arcturus.wf");
+            Emulator.getTexts().register("commands.text.cmd_about.credits.title", "Arcturus Morningstar é um projeto de código aberto baseado no Arcturus por TheGeneral");
+            Emulator.getTexts().register("commands.text.cmd_about.credits.desc", "As seguintes pessoas contribuíram para este emulador:");
+            Emulator.getTexts().register("commands.text.cmd_about.phbplugin.info", "Use :phbplugin para mais informações do plugin.");
+
+
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

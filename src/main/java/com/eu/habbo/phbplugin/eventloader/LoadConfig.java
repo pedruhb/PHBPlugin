@@ -54,9 +54,9 @@ public class LoadConfig {
             Emulator.getConfig().register("phbplugin.rosie.buyroom.currency.type","5");
             Emulator.getConfig().register("phbplugin.command.not.found.error.enabled", "1");
             Emulator.getConfig().register("phbplugin.feiralivre.limite", "1000000000");
-            Emulator.getConfig().register("ws.host", "127.0.0.1");
+            Emulator.getConfig().register("ws.host", "0.0.0.0");
             Emulator.getConfig().register("ws.port", "8443");
-            Emulator.getConfig().register("ws.cert.pass", "MUDEISSO");
+            Emulator.getConfig().register("ws.cert.pass", "");
             Emulator.getConfig().register("phbplugin.command.emoji.user.url", "http://habbo.city/habbo-imaging/avatarimage?figure=%look%&headonly=1");
             Emulator.getConfig().register("phbplugin.command.emoji.url", "http://localhost/swf/c_images/phbplugin_emojis/%id%.png");
             Emulator.getConfig().register("phbplugin.command.emoji.limite", "189");
@@ -70,10 +70,12 @@ public class LoadConfig {
             Emulator.getConfig().register("phbplugin.idlekick.allusers.enabled", "1");
             Emulator.getConfig().register("phbplugin.wordfilter.alert.enabled", "1");
             Emulator.getConfig().register("phbplugin.wordfilter.alert.minrank", "10");
+            Emulator.getConfig().register("phbplugin.cmd_amarrar.enable", "995");
             Emulator.getConfig().register("phbplugin.cmd_youtube.apikey", "");
             Emulator.getConfig().register("phbplugin.cmd_covid.api_url", "https://covid19-brazil-api.now.sh/api/report/v1/brazil");
             Emulator.getConfig().register("phbplugin.cmd_dj.image_url", "${image.library.url}notifications/fig/%look%.png");
             Emulator.getConfig().register("phbplugin.wired.showbubble.image_url", "${image.library.url}notifications/furni_placement_error.png");
+            Emulator.getConfig().register("phbplugin.about.serverinfo.minrank", "10");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }
