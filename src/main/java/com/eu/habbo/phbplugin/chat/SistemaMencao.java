@@ -35,7 +35,7 @@ public class SistemaMencao  {
             event.habbo.getHabboStats().cache.remove("respondermencao");
         }
 
-        if (mensagem.length() > 3) {
+        if (mensagem.length() > 3 && !event.habbo.getHabboStats().cache.contains("respondermencao")) {
             if (mensagem.startsWith("@")) {
                 String mensagemCortada = mensagem.substring(1);
                 String[] mensagemsplitada = mensagemCortada.split(" ");
