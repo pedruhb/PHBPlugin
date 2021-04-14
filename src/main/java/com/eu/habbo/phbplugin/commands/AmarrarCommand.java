@@ -27,7 +27,7 @@ public class AmarrarCommand extends Command
                             if (habbo.getHabboInfo().getRiding() == null)
                                 habbo.getHabboInfo().getCurrentRoom().makeSit(habbo);
 
-                            room.giveEffect(habbo, 995, -1);
+                            room.giveEffect(habbo, Emulator.getConfig().getInt("phbplugin.cmd_amarrar.enable", 995), -1);
                             gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_amarrar.amarrando").replace("%username%", habbo.getHabboInfo().getUsername()));
                         }
                         else {
