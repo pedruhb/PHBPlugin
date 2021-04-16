@@ -28,7 +28,7 @@ public class GetRoomRandomUser extends Command
     {
        Habbo usersorteado = random(gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbos());
 
-       gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_roomrandomuser.whisper").replace("%gameclient%", usersorteado.getHabboInfo().getUsername()));
+        gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_roomrandomuser.whisper").replace("%username%", usersorteado.getHabboInfo().getUsername()));
 
         /// Room Bubble
         Collection<Habbo> habbos = new ArrayList<>(gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbos());

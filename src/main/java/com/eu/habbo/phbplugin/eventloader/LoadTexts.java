@@ -433,6 +433,11 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_roomrandomuser.bubble", "O %gameclient% sorteou o usuário %username%!");
             Emulator.getTexts().register("commands.texts.cmd_roomrandomuser.whisper", "Você sorteou o usuário %username%!");
 
+            Emulator.getTexts().register("commands.keys.cmd_randomuser", "randomuser;sortearuser");
+            Emulator.getTexts().register("commands.description.cmd_randomuser", ":sortearuser");
+            Emulator.getTexts().register("commands.texts.cmd_randomuser.bubble", "O %gameclient% sorteou o usuário %username%!");
+            Emulator.getTexts().register("commands.texts.cmd_randomuser.whisper", "Você sorteou o usuário %username%!");
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }
