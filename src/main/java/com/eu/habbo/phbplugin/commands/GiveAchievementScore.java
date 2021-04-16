@@ -32,7 +32,7 @@ public class GiveAchievementScore extends Command {
                 habbo.getHabboStats().addAchievementScore(amount);
                 if (habbo.getHabboInfo().getCurrentRoom() != null)
                     habbo.whisper(Emulator.getTexts().getValue("commands.success.cmd_giveachievement.recebido").replace("%amount%", amount + ""), RoomChatMessageBubbles.ALERT);
-                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.success.cmd_giveachievement.enviado").replace("amount", String.valueOf(amount)).replace("%username", habbo.getHabboInfo().getUsername()));
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.success.cmd_giveachievement.enviado").replace("%amount%", String.valueOf(amount)).replace("%username%", habbo.getHabboInfo().getUsername()));
             }
             return true;
         }
