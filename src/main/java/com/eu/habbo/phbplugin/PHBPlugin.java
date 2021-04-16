@@ -499,11 +499,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     @EventHandler
     public void onUserDisconnectEvent(UserDisconnectEvent e) {
-
-        if(e.habbo.getHabboStats().cache.containsKey("ViewInventoryCommand")) {
-            e.habbo.getHabboStats().setAllowTrade(Boolean.getBoolean(e.habbo.getHabboStats().cache.get("ViewInventoryCommandTradeStatus").toString()));
-        }
-
         SimpleCacheManager.getInstance().put("respect-" + e.habbo.getHabboInfo().getId(), e.habbo.getHabboStats().respectPointsToGive);
         SimpleCacheManager.getInstance().put("respectPet-" + e.habbo.getHabboInfo().getId(), e.habbo.getHabboStats().petRespectPointsToGive);
 

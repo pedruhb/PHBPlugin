@@ -69,7 +69,6 @@ public class ViewInventoryCommand extends Command
             Habbo habbo = gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbo(strings[1]);
             if (habbo != null) {
                 if (habbo != gameClient.getHabbo()) {
-                        gameClient.getHabbo().getHabboStats().setAllowTrade(false);
                         gameClient.getHabbo().getHabboStats().cache.put("ViewInventoryCommand", habbo.getHabboInfo().getId());
                         gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_inv.ok"));
                         gameClient.getHabbo().getInventory().getItemsComponent().getItems().clear();
