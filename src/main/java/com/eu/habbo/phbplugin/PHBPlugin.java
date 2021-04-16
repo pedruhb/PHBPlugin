@@ -68,7 +68,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     public static PHBPlugin INSTANCE = null;
     private static final Logger LOGGER = LoggerFactory.getLogger(PHBPlugin.class);
 
-    public String PHBPluginVersion = "1.2";
+    public String PHBPluginVersion = "1.2.1";
 
     public Integer UsersPeak = 0;
     public String PeakDate = new SimpleDateFormat("yyyy/MM/dd").format(Calendar.getInstance().getTime());
