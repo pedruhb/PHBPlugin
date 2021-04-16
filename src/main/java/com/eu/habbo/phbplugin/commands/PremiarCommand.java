@@ -69,7 +69,7 @@ public class PremiarCommand extends Command {
 
             /// Pega a quantidade de moedas que o usuário irá receber
             try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-                 PreparedStatement statement = connection.prepareStatement("SELECT premiar_moedas,premiar_duckets,premiar_diamantes,premiar_gotw FROM permissions WHERE id = ?")) {
+                 PreparedStatement statement = connection.prepareStatement("SELECT premiar_moedas,premiar_duckets,premiar_diamantes,premiar_gotw,premiar_conquistas FROM permissions WHERE id = ?")) {
                 statement.setInt(1, rank);
                 try (ResultSet set = statement.executeQuery()) {
                     if (set.next()) {
