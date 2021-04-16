@@ -379,6 +379,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_removeinventoryfurni", WiredEffectRemoveInventoryFurni.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_showbubblealert", WiredEffectShowBubbleAlert.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_togglemoodlight", WiredEffectToggleMoodlight.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_give_achievement_points", WiredEffectGiveUserAchievement.class));
 
         /// Condições Wireds
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habboisafk", WiredConditionHabboIsAFK.class));
