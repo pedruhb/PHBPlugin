@@ -72,7 +72,9 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     public String PHBPluginVersion = "1.2.1";
 
     public Integer UsersPeak = 0;
+    public Integer UsersPeakLastInsert = 0;
     public String PeakDate = new SimpleDateFormat("yyyy/MM/dd").format(Calendar.getInstance().getTime());
+    public Integer MaxUsersOn = 0;
 
     @Override
     public void onEnable() {
@@ -225,16 +227,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(99), callable1);
         Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(210), callable1);
 
-        /// Peak System
-        if(Integer.valueOf(Emulator.getConfig().getValue("phbplugin.peak.enabled")) == 1) {
-            Timer timer = new Timer();
-            timer.schedule(new TimerTask() {
-                public void run() {
-                    PHBPlugin.Peak();
-                }
-            }, 0, Integer.valueOf(Emulator.getConfig().getValue("phbplugin.peak.time")) * 1000);
-        }
-
         /// Websocket
         WebSocketManager.Init();
         WebSocketManager.getInstance().initializePipeline();
@@ -262,6 +254,16 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         }
         catch (SQLException e)
         {}
+
+        /// Peak System
+        if(Emulator.getConfig().getInt("phbplugin.peak.enabled") == 1) {
+            Timer timer = new Timer();
+            timer.schedule(new TimerTask() {
+                public void run() {
+                    PHBPlugin.Peak();
+                }
+            }, 0, Emulator.getConfig().getInt("phbplugin.peak.time") * 1000);
+        }
     }
 
     @EventHandler
@@ -479,14 +481,17 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     }
 
     public static void Peak(){
-        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+        if(INSTANCE.UsersPeakLastInsert != INSTANCE.UsersPeak) {
+            try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
                  PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `graficos_phbplugin` (`onlines`, `timestamp`) VALUES (?,?);", Statement.RETURN_GENERATED_KEYS)) {
                 pstmt.setInt(1, INSTANCE.UsersPeak);
                 pstmt.setInt(2, Emulator.getIntUnixTimestamp());
                 pstmt.execute();
+                INSTANCE.UsersPeakLastInsert = INSTANCE.UsersPeak;
             } catch (SQLException e) {
                 Emulator.getLogging().logSQLException(e);
             }
+        }
     }
 
     @EventHandler
@@ -511,13 +516,19 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     @EventHandler
     public static void onUserLoginEvent(UserLoginEvent event){
 
-        /// Peak
+        /// zera o peak se mudar de dia
         if(INSTANCE.PeakDate != new SimpleDateFormat("yyyy/MM/dd").format(Calendar.getInstance().getTime())){
-            INSTANCE.UsersPeak = Emulator.getGameEnvironment().getHabboManager().getOnlineCount();
+            INSTANCE.UsersPeak = 0;
             INSTANCE.PeakDate = new SimpleDateFormat("yyyy/MM/dd").format(Calendar.getInstance().getTime());
-        } else if(Emulator.getGameEnvironment().getHabboManager().getOnlineCount() > INSTANCE.UsersPeak) {
+        }
+
+        /// Verifica se o valor do peak é maior que a quantidade de users online atualmente
+        if(Emulator.getGameEnvironment().getHabboManager().getOnlineCount() > INSTANCE.UsersPeak) {
             INSTANCE.UsersPeak = Emulator.getGameEnvironment().getHabboManager().getOnlineCount();
         }
+
+        if(Emulator.getGameEnvironment().getHabboManager().getOnlineCount() > INSTANCE.MaxUsersOn)
+            INSTANCE.MaxUsersOn = Emulator.getGameEnvironment().getHabboManager().getOnlineCount();
 
         if(Integer.valueOf(Emulator.getConfig().getValue("phbplugin.habboair.alertaincompativel.enabled")) == 1) {
             if (event.habbo.getHabboInfo().getSso().contains(Emulator.getConfig().getValue("phbplugin.habboair.prefixsso"))) {

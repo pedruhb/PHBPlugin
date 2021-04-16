@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 
 public class AboutCommand extends Command {
     public AboutCommand() {
-        super(null, new String[]{"about", "info", "online", "server", "onlines"});
+        super(null, new String[]{"about", "info", "server"});
     }
     public static String credits = Emulator.getTexts().getValue("commands.text.cmd_about.credits.title")+" \n" +
             Emulator.getTexts().getValue("commands.text.cmd_about.credits.desc")+"\n" +
@@ -35,7 +35,7 @@ public class AboutCommand extends Command {
             message += "<b>"+Emulator.getTexts().getValue("commands.text.cmd_about.estatisticashotel")+"</b>\r" +
                     "- "+Emulator.getTexts().getValue("commands.text.cmd_about.userson")+": " + Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "\r" +
                     "- "+Emulator.getTexts().getValue("commands.text.cmd_about.quartosativos")+": " + Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size() + "\r" +
-                    "- "+Emulator.getTexts().getValue("commands.text.cmd_about.pico")+": " + PHBPlugin.INSTANCE.UsersPeak + "\r" +
+                    "- "+Emulator.getTexts().getValue("commands.text.cmd_about.pico")+": " + PHBPlugin.INSTANCE.MaxUsersOn + "\r" +
                     "- "+Emulator.getTexts().getValue("commands.text.cmd_about.loja")+":  " + Emulator.getTexts().getValue("commands.text.cmd_about.loja.info").replace("%pages%", String.valueOf(Emulator.getGameEnvironment().getCatalogManager().catalogPages.size())).replace("%items%", String.valueOf(CatalogManager.catalogItemAmount)) + "\r" +
                     "- "+Emulator.getTexts().getValue("commands.text.cmd_about.mobis")+": " + Emulator.getTexts().getValue("commands.text.cmd_about.mobis.info").replace("%items%", String.valueOf(Emulator.getGameEnvironment().getItemManager().getItems().size())) + "\r\n"
 
