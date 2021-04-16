@@ -81,6 +81,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new YoutubeCommand("cmd_youtube", Emulator.getTexts().getValue("commands.keys.cmd_youtube").split(";")));
             CommandHandler.addCommand(new CoronaVirusCommand("cmd_covid", Emulator.getTexts().getValue("commands.keys.cmd_covid").split(";")));
             CommandHandler.addCommand(new RoomCooldownCommand("cmd_roomcooldown", Emulator.getTexts().getValue("commands.keys.cmd_roomcooldown").split(";")));
+            CommandHandler.addCommand(new PromocaoPremiarCommand("cmd_pontopromo", Emulator.getTexts().getValue("commands.keys.cmd_pontopromo").split(";")));
 
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");

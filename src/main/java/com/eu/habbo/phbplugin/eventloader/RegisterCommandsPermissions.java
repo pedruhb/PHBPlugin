@@ -84,6 +84,7 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_covid", "'0', '1'", "1", reloadPermissions);
         reloadPermissions = registerPermission("cmd_roomcooldown", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("acc_override_roomcooldown", "'0', '1'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_pontopromo", "'0', '1'", "0", reloadPermissions);
 
         if (reloadPermissions)
         {
@@ -98,7 +99,7 @@ public class RegisterCommandsPermissions {
             try (PreparedStatement statement = connection.prepareStatement("ALTER TABLE  `permissions` ADD  `" + name +"` ENUM(  " + options + " ) NOT NULL DEFAULT  '" + defaultValue + "'"))
             {
                 statement.execute();
-                LOGGER.info("[PHB Plugin] - Adicionando permissao para o comando \"" + name +"\"!");
+                LOGGER.info("[PHB Plugin] - Adicionando a permissao para o comando \"" + name +"\"!");
                 return true;
             }
         }
@@ -115,7 +116,6 @@ public class RegisterCommandsPermissions {
         }
         catch (SQLException e)
         {}
-
 
         return defaultReturn;
     }

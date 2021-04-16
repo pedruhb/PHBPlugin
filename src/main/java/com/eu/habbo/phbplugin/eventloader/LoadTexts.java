@@ -399,7 +399,6 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_about.loja.info", "%pages% páginas com %items% items.");
             Emulator.getTexts().register("commands.text.cmd_about.mobis", "Mobis");
             Emulator.getTexts().register("commands.text.cmd_about.mobis.info", "%items% definições de items.");
-
             Emulator.getTexts().register("commands.text.cmd_about.estatisticasservidor", "Estatísticas do servidor");
             Emulator.getTexts().register("commands.text.cmd_about.uptime", "Uptime");
             Emulator.getTexts().register("commands.text.cmd_about.uptime.dia", "dia");
@@ -414,6 +413,11 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_about.credits.desc", "As seguintes pessoas contribuíram para este emulador:");
             Emulator.getTexts().register("commands.text.cmd_about.phbplugin.info", "Use :phbplugin para mais informações do plugin.");
 
+            Emulator.getTexts().register("commands.keys.cmd_pontopromo", "pontopromo");
+            Emulator.getTexts().register("commands.texts.cmd_pontopromo.bubble", "O usuário %username% ganhou uma promoção no hotel!");
+            Emulator.getTexts().register("commands.texts.cmd_pontopromo.usererror", "O usuário não existe!");
+            Emulator.getTexts().register("commands.texts.cmd_pontopromo.autopremio", "Você não pode se premiar.");
+            Emulator.getTexts().register("commands.texts.cmd_pontopromo.params", "Você deve especificar um usuário.");
 
 
         } catch (Exception ex) {

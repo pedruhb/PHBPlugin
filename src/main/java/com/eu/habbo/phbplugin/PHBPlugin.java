@@ -34,8 +34,7 @@ import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.*;
 import com.eu.habbo.phbplugin.wireds.WiredHandler;
-import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerDuploClickDistante;
-import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerHabboExitsRoom;
+import com.eu.habbo.phbplugin.wireds.ativadores.*;
 import com.eu.habbo.phbplugin.wireds.condicoes.*;
 import com.eu.habbo.phbplugin.wireds.efeitos.*;
 import com.eu.habbo.plugin.EventHandler;
@@ -62,6 +61,7 @@ import java.util.TimerTask;
 
 import static com.eu.habbo.phbplugin.chat.SistemaMencao.Mencao;
 import static com.eu.habbo.phbplugin.eventloader.RegisterCommandsPermissions.checkDatabase;
+import static com.eu.habbo.phbplugin.eventloader.PluginDatabaseRegister.checkPluginDB;
 import static com.eu.habbo.phbplugin.eventloader.loadAll.loadAll;
 
 public class PHBPlugin extends HabboPlugin implements EventListener {
@@ -82,6 +82,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
         if (Emulator.isReady) {
             checkDatabase();
+            checkPluginDB();
 
             /// Furnidata command
             final ICallable callable1 = (ICallable)new FurnitureClickedEvent();
@@ -213,6 +214,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     @EventHandler
     public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws Exception {
         checkDatabase();
+        checkPluginDB();
         loadAll();
         IncomingReplaces();
         LOGGER.info("[PHB Plugin] - O plugin foi iniciado!");
