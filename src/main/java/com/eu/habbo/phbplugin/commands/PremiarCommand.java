@@ -134,6 +134,8 @@ public class PremiarCommand extends Command {
                 AchievementManager.progressAchievement(gameClient.getHabbo(), Emulator.getGameEnvironment().getAchievementManager().getAchievement("SelfModKickSeen"));
             }
 
+            gameClient.getHabbo().whisper("Você premiou o usuário "+habbo.getHabboInfo().getUsername());
+
             /// Envia mensagem bubble
             THashMap<String, String> keys = new THashMap<>();
             keys.put("display", "BUBBLE");

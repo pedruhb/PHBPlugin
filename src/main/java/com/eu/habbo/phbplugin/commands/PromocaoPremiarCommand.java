@@ -84,6 +84,7 @@ public class PromocaoPremiarCommand extends Command {
                 Emulator.getLogging().logSQLException(e);
             }
 
+            gameClient.getHabbo().whisper("Você premiou o usuário "+habbo.getHabboInfo().getUsername());
 
             /// Envia mensagem bubble
             THashMap<String, String> keys = new THashMap<>();
