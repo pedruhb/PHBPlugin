@@ -48,6 +48,7 @@ public class PremiarCommand extends Command {
             Integer duckets = 0;
             Integer diamantes = 0;
             Integer gotw = 0;
+            Integer conquistas = 0;
             String prefixoemblema = Emulator.getConfig().getValue("commands.cmd_premiar.badge.prefix");
             Integer rank = habbo.getHabboInfo().getRank().getId();
             //Integer game_level = 0;
@@ -76,6 +77,7 @@ public class PremiarCommand extends Command {
                         duckets = set.getInt("premiar_duckets");
                         diamantes = set.getInt("premiar_diamantes");
                         gotw = set.getInt("premiar_gotw");
+                        conquistas = set.getInt("premiar_conquistas");
                     }
                 }
             } catch (SQLException e) {
@@ -101,6 +103,9 @@ public class PremiarCommand extends Command {
             habbo.givePoints(Integer.parseInt(Emulator.getConfig().getValue("commands.cmd_premiar.seasonal.id")),gotw); /// Gotw
             habbo.givePoints(5, diamantes); /// Diamantes
             habbo.givePoints(0,duckets); // Duckets
+
+            /// Dá conquista para o usuário
+            habbo.getHabboStats().addAchievementScore(conquistas);
 
             /// Adiciona um ponto na conta do usuário
             habbo.getHabboStats().cache.put("game_level", game_level+1);
