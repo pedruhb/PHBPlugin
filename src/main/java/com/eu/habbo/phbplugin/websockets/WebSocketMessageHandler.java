@@ -66,6 +66,7 @@ public class WebSocketMessageHandler extends SimpleChannelInboundHandler<WebSock
             } else if (e.state() == IdleState.WRITER_IDLE) {
                 client.sendMessage(new PingComposer(""));
             }
+
         }
 
         if (evt instanceof ChannelInputShutdownEvent) {

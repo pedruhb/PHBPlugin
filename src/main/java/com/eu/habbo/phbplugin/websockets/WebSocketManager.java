@@ -2,6 +2,7 @@ package com.eu.habbo.phbplugin.websockets;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.networking.Server;
+import com.eu.habbo.networking.gameserver.handlers.IdleTimeoutHandler;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClientManager;
 import com.eu.habbo.phbplugin.websockets.incoming.IncomingWebMessage;
 import com.eu.habbo.phbplugin.websockets.incoming.common.*;
@@ -52,11 +53,12 @@ public class WebSocketManager extends Server {
                 ch.pipeline().addLast(new HttpServerCodec());
                 ch.pipeline().addLast(new HttpObjectAggregator(65536));
                 ch.pipeline().addLast(new WebSocketServerProtocolHandler("/", true));
-                ch.pipeline().addLast(new IdleStateHandler(60, 30, 0));
+                ch.pipeline().addLast(new IdleStateHandler(128, 10, 0));
                 ch.pipeline().addLast(new WebSocketMessageHandler());
             }
         });
     }
+
 
     public void initializeMessages() {
         this.registerMessage("sso", SSOTicketEvent.class);
