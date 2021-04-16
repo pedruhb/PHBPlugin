@@ -414,11 +414,19 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_about.phbplugin.info", "Use :phbplugin para mais informações do plugin.");
 
             Emulator.getTexts().register("commands.keys.cmd_pontopromo", "pontopromo");
+            Emulator.getTexts().register("commands.description.cmd_pontopromo", ":pontopromo");
             Emulator.getTexts().register("commands.texts.cmd_pontopromo.bubble", "O usuário %username% ganhou uma promoção no hotel!");
             Emulator.getTexts().register("commands.texts.cmd_pontopromo.usererror", "O usuário não existe!");
             Emulator.getTexts().register("commands.texts.cmd_pontopromo.autopremio", "Você não pode se premiar.");
             Emulator.getTexts().register("commands.texts.cmd_pontopromo.params", "Você deve especificar um usuário.");
 
+            Emulator.getTexts().register("commands.keys.cmd_giveachievement", "giveachievement;giveconquistas");
+            Emulator.getTexts().register("commands.description.cmd_giveachievement", ":giveachievement");
+            Emulator.getTexts().register("commands.error.cmd_giveachievement.invalid_amount", "O valor é inválido.");
+            Emulator.getTexts().register("commands.success.cmd_giveachievement.recebido", "Você recebeu %amount% pontos de conquista.");
+            Emulator.getTexts().register("commands.success.cmd_giveachievement.enviado", "Você enviou %amount% pontos de conquista para o usuário %username%.");
+
+            Emulator.getTexts().register("phbplugin.wireds.giveachievement.success", "Um Wired te deu %value% pontos de conquista.");
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
