@@ -10,6 +10,8 @@ import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.EventAlertComposer;
 
+import java.util.logging.Handler;
+
 public class EventAlertSocketCommand extends Command
 {
     public EventAlertSocketCommand(String permission, String[] keys)
@@ -82,25 +84,12 @@ public class EventAlertSocketCommand extends Command
         /// Fecha quarto
         if(Integer.valueOf(Emulator.getConfig().getValue("phbplugin.eventalert.fecharquarto.enabled")) == 1) {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_eventalert.roomclose"));
-            FechaQuarto(gameClient.getHabbo());
+            Emulator.getThreading().run(() -> {
+                gameClient.getHabbo().getHabboInfo().getCurrentRoom().setState(RoomState.LOCKED);
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_fecharquarto.ok"));
+            }, Integer.valueOf(Emulator.getConfig().getValue("phbplugin.eventalert.fecharquarto.tempo")) * 1000);
         }
         return true;
     }
 
-    public static void FechaQuarto(Habbo user) throws InterruptedException {
-        Emulator.getThreading().run(new Runnable() {
-            Integer counter = 0;
-            @Override
-            public void run() {
-                    if(counter > 0) {
-                        user.getHabboInfo().getCurrentRoom().setState(RoomState.LOCKED);
-                        user.whisper(Emulator.getTexts().getValue("commands.text.cmd_fecharquarto.ok"));
-                        Emulator.getThreading().run(this).cancel(true);
-                        return;
-                    } else {
-                        counter++;
-                        Emulator.getThreading().run(this, Integer.valueOf(Emulator.getConfig().getValue("phbplugin.eventalert.fecharquarto.tempo")) * 1000);
-                    }
-            }});
-    }
 }

@@ -237,7 +237,6 @@ com\eu\habbo\phbplugin\websockets\outgoing\common\VideoComposer.class
 com\eu\habbo\phbplugin\eventloader\RegisterCommandsPermissions.class
 com\eu\habbo\phbplugin\interactiontypes\InteractionCorPrefixo.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserFurniOneTime$1.class
-com\eu\habbo\phbplugin\commands\EventAlertSocketCommand$1.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionFreezeGameActive.class
 com\eu\habbo\phbplugin\commands\PrefixoCommand.class
 com\eu\habbo\phbplugin\commands\UsersOnCommand.class
