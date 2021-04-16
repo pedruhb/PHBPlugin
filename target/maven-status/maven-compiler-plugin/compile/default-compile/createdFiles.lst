@@ -2,6 +2,7 @@ com\eu\habbo\phbplugin\utils\JsonFactory.class
 com\eu\habbo\phbplugin\override_packets\outgoing\OverrideUserProfileComposer.class
 com\eu\habbo\phbplugin\websockets\incoming\common\PuxarCommand$JSONPuxarCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\BeijarCommand$JSONBeijarCommand.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSetBodyRotation.class
 com\eu\habbo\phbplugin\override_packets\prefixonome\VipUtils.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboOwnsBadge.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideTradeStartEvent.class
@@ -52,6 +53,7 @@ com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectShowBubbleAlert$1.class
 com\eu\habbo\phbplugin\interactiontypes\InteractionCorNome.class
 com\eu\habbo\phbplugin\override_packets\incoming\marketplace\OverrideBuyItemEvent.class
 com\eu\habbo\phbplugin\commands\HotelVideoSocketCommand.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSetBodyRotation$1.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideRequestUserProfileEvent.class
 com\eu\habbo\phbplugin\override_packets\incoming\marketplace\OverrideSellItemEvent.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserPoints.class
@@ -78,6 +80,7 @@ com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectFreezeUserEffect.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserEffect$1.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectToggleMoodlight.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserCredits$JsonData.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSendAlert$1.class
 com\eu\habbo\phbplugin\websockets\incoming\common\ResponderUser.class
 com\eu\habbo\phbplugin\websockets\incoming\common\ResponderMencao$JSONResponderMencao.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionNotMottoContains.class
@@ -161,6 +164,7 @@ com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionNotHabboIsDancing.class
 com\eu\habbo\phbplugin\websockets\incoming\common\EditTVEvent$JSONEditTVEvent.class
 com\eu\habbo\phbplugin\commands\SellRoomCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserFurni$JsonData.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSendAlert.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectUserWalkToFurni.class
 com\eu\habbo\phbplugin\commands\BuyRoomCommand.class
 com\eu\habbo\phbplugin\commands\ViewInventoryCommand.class
@@ -248,6 +252,7 @@ com\eu\habbo\phbplugin\commands\PrefixoCommand.class
 com\eu\habbo\phbplugin\commands\UsersOnCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectCloseDices$1.class
 com\eu\habbo\phbplugin\commands\ColorADDCommand.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSendAlert$JsonData.class
 com\eu\habbo\phbplugin\override_packets\prefixonome\OverrideRoomUserWhisperEvent.class
 com\eu\habbo\phbplugin\commands\EventAlertSocketCommand.class
 com\eu\habbo\phbplugin\room\RoomLoaded.class
@@ -256,6 +261,7 @@ com\eu\habbo\phbplugin\websockets\incoming\common\EditTVEvent.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionNotHabboHasCredits.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\YoutubeTVComposer.class
 com\eu\habbo\phbplugin\commands\OndeTaCommand.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSetBodyRotation$JsonData.class
 com\eu\habbo\phbplugin\interactiontypes\InteractionArcas.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserDuckets$1.class
 com\eu\habbo\phbplugin\commands\EmojiCommand.class

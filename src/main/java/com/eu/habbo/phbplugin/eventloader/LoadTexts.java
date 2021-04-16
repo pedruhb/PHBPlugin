@@ -385,12 +385,10 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk6", "*Empurra rapidamente o cano do fuzil*");
             Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk7", "*Retirando a jeba da prexeca da %f%*");
             Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk8", "*Que gostoso seu pirocudo, fode mais, vai*");
-
             Emulator.getTexts().register("commands.keys.cmd_roomcooldown", "roomcooldown;cooldown");
             Emulator.getTexts().register("commands.text.cmd_roomcooldown.sucesso", "Cooldown definido para a sala de %cooldown% segundos.");
             Emulator.getTexts().register("commands.text.cmd_roomcooldown.error", "Você deve usar :cooldown %segundos%.");
             Emulator.getTexts().register("commands.text.cmd_roomcooldown.whisper", "O Cooldown está ativo, aguarde %cooldown% segundos para enviar uma nova mensagem.");
-
             Emulator.getTexts().register("commands.text.cmd_about.estatisticashotel", "Estatísticas do hotel");
             Emulator.getTexts().register("commands.text.cmd_about.userson", "Usuários Online");
             Emulator.getTexts().register("commands.text.cmd_about.quartosativos", "Quartos ativos");
@@ -412,31 +410,27 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_about.credits.title", "Arcturus Morningstar é um projeto de código aberto baseado no Arcturus por TheGeneral");
             Emulator.getTexts().register("commands.text.cmd_about.credits.desc", "As seguintes pessoas contribuíram para este emulador:");
             Emulator.getTexts().register("commands.text.cmd_about.phbplugin.info", "Use :phbplugin para mais informações do plugin.");
-
             Emulator.getTexts().register("commands.keys.cmd_pontopromo", "pontopromo");
             Emulator.getTexts().register("commands.description.cmd_pontopromo", ":pontopromo");
             Emulator.getTexts().register("commands.texts.cmd_pontopromo.bubble", "O usuário %username% ganhou uma promoção no hotel!");
             Emulator.getTexts().register("commands.texts.cmd_pontopromo.usererror", "O usuário não existe!");
             Emulator.getTexts().register("commands.texts.cmd_pontopromo.autopremio", "Você não pode se premiar.");
             Emulator.getTexts().register("commands.texts.cmd_pontopromo.params", "Você deve especificar um usuário.");
-
             Emulator.getTexts().register("commands.keys.cmd_giveachievement", "giveachievement;giveconquistas");
             Emulator.getTexts().register("commands.description.cmd_giveachievement", ":giveachievement");
             Emulator.getTexts().register("commands.error.cmd_giveachievement.invalid_amount", "O valor é inválido.");
             Emulator.getTexts().register("commands.success.cmd_giveachievement.recebido", "Você recebeu %amount% pontos de conquista.");
             Emulator.getTexts().register("commands.success.cmd_giveachievement.enviado", "Você enviou %amount% pontos de conquista para o usuário %username%.");
-
             Emulator.getTexts().register("phbplugin.wireds.giveachievement.success", "Um Wired te deu %value% pontos de conquista.");
-
             Emulator.getTexts().register("commands.keys.cmd_roomrandomuser", "roomrandomuser;sortearuserquarto");
             Emulator.getTexts().register("commands.description.cmd_roomrandomuser", ":sortearuserquarto");
             Emulator.getTexts().register("commands.texts.cmd_roomrandomuser.bubble", "O %gameclient% sorteou o usuário %username%!");
             Emulator.getTexts().register("commands.texts.cmd_roomrandomuser.whisper", "Você sorteou o usuário %username%!");
-
             Emulator.getTexts().register("commands.keys.cmd_randomuser", "randomuser;sortearuser");
             Emulator.getTexts().register("commands.description.cmd_randomuser", ":sortearuser");
             Emulator.getTexts().register("commands.texts.cmd_randomuser.bubble", "O %gameclient% sorteou o usuário %username%!");
             Emulator.getTexts().register("commands.texts.cmd_randomuser.whisper", "Você sorteou o usuário %username%!");
+            Emulator.getTexts().register("phbplugin.deleteroom.permission.error", "Você não pode apagar esse quarto pois não tem as permissões necessárias.")
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

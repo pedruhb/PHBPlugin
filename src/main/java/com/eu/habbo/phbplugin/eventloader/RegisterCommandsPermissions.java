@@ -88,6 +88,7 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_giveachievement", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_roomrandomuser", "'0', '1', '2'", "2", reloadPermissions);
         reloadPermissions = registerPermission("cmd_randomuser", "'0', '1', '2'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("acc_delete_any_room", "'0', '1'", "0", reloadPermissions);
 
         if (reloadPermissions)
         {

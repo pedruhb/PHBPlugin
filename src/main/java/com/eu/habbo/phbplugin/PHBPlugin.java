@@ -44,6 +44,7 @@ import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
 import com.eu.habbo.plugin.events.furniture.FurniturePlacedEvent;
 import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
+import com.eu.habbo.plugin.events.navigator.NavigatorRoomDeletedEvent;
 import com.eu.habbo.plugin.events.rooms.RoomLoadedEvent;
 import com.eu.habbo.plugin.events.users.*;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
@@ -486,6 +487,14 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             } catch (SQLException e) {
                 Emulator.getLogging().logSQLException(e);
             }
+    }
+
+    @EventHandler
+    public void NavigatorRoomDeletedEvent(NavigatorRoomDeletedEvent e){
+        if(e.habbo.getHabboInfo().getId() != e.room.getOwnerId() && e.habbo.getHabboInfo().getRank().getPermissions().get("acc_delete_any_room").setting == PermissionSetting.DISALLOWED) {
+            e.habbo.whisper(Emulator.getTexts().getValue("phbplugin.deleteroom.permission.error"));
+            e.setCancelled(true);
+        }
     }
 
     @EventHandler
