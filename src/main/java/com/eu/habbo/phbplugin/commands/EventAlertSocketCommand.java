@@ -89,17 +89,16 @@ public class EventAlertSocketCommand extends Command
 
     public static void FechaQuarto(Habbo user) throws InterruptedException {
         Emulator.getThreading().run(new Runnable() {
-            Boolean runtask = false;
+            Integer counter = 0;
             @Override
             public void run() {
-                    if(runtask == true) {
-                        runtask = false;
+                    if(counter > 0) {
                         user.getHabboInfo().getCurrentRoom().setState(RoomState.LOCKED);
                         user.whisper(Emulator.getTexts().getValue("commands.text.cmd_fecharquarto.ok"));
                         Emulator.getThreading().run(this).cancel(true);
                         return;
                     } else {
-                        runtask = true;
+                        counter++;
                         Emulator.getThreading().run(this, Integer.valueOf(Emulator.getConfig().getValue("phbplugin.eventalert.fecharquarto.tempo")) * 1000);
                     }
             }});
