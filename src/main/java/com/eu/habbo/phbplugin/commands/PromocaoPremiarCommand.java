@@ -77,7 +77,7 @@ public class PromocaoPremiarCommand extends Command {
 
             /// Adiciona um ponto de promoção na conta do usuário.
             try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-                 PreparedStatement pstmt = connection.prepareStatement("UPDATE users SET promo_points = promo_points+1 WHERE id = ? LIMIT 1", Statement.RETURN_GENERATED_KEYS)) {
+                 PreparedStatement pstmt = connection.prepareStatement("UPDATE users SET promo_level = promo_level+1 WHERE id = ? LIMIT 1", Statement.RETURN_GENERATED_KEYS)) {
                 pstmt.setInt(1, habbo.getHabboInfo().getId());
                 pstmt.execute();
             } catch (SQLException e) {
@@ -89,7 +89,7 @@ public class PromocaoPremiarCommand extends Command {
             THashMap<String, String> keys = new THashMap<>();
             keys.put("display", "BUBBLE");
             keys.put("image", "${image.library.url}notifications/fig/"+habbo.getHabboInfo().getLook()+".png");
-            keys.put("message", Emulator.getTexts().getValue("commands.text.cmd_pontopromo.bubble").replace("%username%", habbo.getHabboInfo().getUsername()));
+            keys.put("message", Emulator.getTexts().getValue("commands.texts.cmd_pontopromo.bubble").replace("%username%", habbo.getHabboInfo().getUsername()));
             Emulator.getGameServer().getGameClientManager().sendBroadcastResponse(new BubbleAlertComposer(BubbleAlertKeys.RECEIVED_BADGE.key, keys));
 
         }
