@@ -428,6 +428,11 @@ public class LoadTexts {
 
             Emulator.getTexts().register("phbplugin.wireds.giveachievement.success", "Um Wired te deu %value% pontos de conquista.");
 
+            Emulator.getTexts().register("commands.keys.cmd_roomrandomuser", "roomrandomuser;sortearuserquarto");
+            Emulator.getTexts().register("commands.description.cmd_roomrandomuser", ":sortearuserquarto");
+            Emulator.getTexts().register("commands.texts.cmd_roomrandomuser.bubble", "O %gameclient% sorteou o usuário %username%!");
+            Emulator.getTexts().register("commands.texts.cmd_roomrandomuser.whisper", "Você sorteou o usuário %username%!");
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

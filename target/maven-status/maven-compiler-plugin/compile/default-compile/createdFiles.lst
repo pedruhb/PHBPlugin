@@ -17,6 +17,7 @@ com\eu\habbo\phbplugin\interactiontypes\InteractionLoteria.class
 com\eu\habbo\phbplugin\commands\EmptyInventoryPHBCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSendUserVideoImage.class
 com\eu\habbo\phbplugin\websockets\WebSocketManager$1.class
+com\eu\habbo\phbplugin\commands\GetRoomRandomUser.class
 com\eu\habbo\phbplugin\wireds\ativadores\WiredTriggerHabboExitsRoom$JsonData.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\UserClickEvent.class
 com\eu\habbo\phbplugin\websockets\outgoing\OutgoingWebMessage.class
@@ -32,6 +33,7 @@ com\eu\habbo\phbplugin\websockets\incoming\common\EmpurrarCommand.class
 com\eu\habbo\phbplugin\override_packets\prefixonome\OverrideRoomUserTalkEvent.class
 com\eu\habbo\phbplugin\websockets\incoming\common\IrQuartoEvent$JSONIrQuarto.class
 com\eu\habbo\phbplugin\websockets\incoming\common\PongEvent.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserAchievement.class
 com\eu\habbo\phbplugin\commands\RoomVideoSocketCommand.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideYoutubeRequestPlaylists.class
 com\eu\habbo\phbplugin\websockets\incoming\common\SlimeCommand$JSONSlimeCommand.class
@@ -85,6 +87,7 @@ com\eu\habbo\phbplugin\room\IsForSale.class
 com\eu\habbo\phbplugin\websockets\WebSocketMessageHandler.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectFreezeUserEffect$1.class
 com\eu\habbo\phbplugin\utils\UtilityMethods.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserAchievement$1.class
 com\eu\habbo\phbplugin\commands\SuperPullCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserEffect$JsonData.class
 com\eu\habbo\phbplugin\eventloader\loadAll.class
@@ -123,6 +126,7 @@ com\eu\habbo\phbplugin\commands\AmarrarCommand.class
 com\eu\habbo\phbplugin\eventloader\LoadTexts.class
 com\eu\habbo\phbplugin\wireds\ativadores\WiredTriggerDuploClickDistante$JsonData.class
 com\eu\habbo\phbplugin\websockets\incoming\common\SexCommand.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserAchievement$JsonData.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\EditarItemComposer.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideRequestMarketplaceConfigEvent.class
 com\eu\habbo\phbplugin\websockets\incoming\common\MoveAvatarEvent$JSONMoveAvatarEvent.class
@@ -173,6 +177,7 @@ com\eu\habbo\phbplugin\commands\ViewFakesCommand.class
 com\eu\habbo\phbplugin\interactiontypes\botem\InteractionBotemLegs.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\UpdateCreditsComposer.class
 com\eu\habbo\phbplugin\commands\PayCommand.class
+com\eu\habbo\phbplugin\commands\GiveAchievementScore.class
 com\eu\habbo\phbplugin\commands\LoteriaComprarCommand.class
 com\eu\habbo\phbplugin\rconcommands\ResponderMencaoCommand$JSONResponderMencao.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserHanditem.class
