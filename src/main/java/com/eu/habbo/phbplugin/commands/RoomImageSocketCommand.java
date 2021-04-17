@@ -5,7 +5,7 @@ import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.users.Habbo;
-import com.eu.habbo.phbplugin.PHBPlugin;
+import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.ImageComposer;
 
 public class RoomImageSocketCommand extends Command {
@@ -31,7 +31,7 @@ public class RoomImageSocketCommand extends Command {
         }
 
         for (Habbo habbo : gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbos()) {
-            PHBPlugin.sendWSForUser(new ImageComposer(imageLink),habbo);
+            PHBWebSocket.sendWSForUser(new ImageComposer(imageLink),habbo);
         }
 
         return true;

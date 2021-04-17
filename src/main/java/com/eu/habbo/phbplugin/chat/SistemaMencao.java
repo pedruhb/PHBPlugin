@@ -2,7 +2,7 @@ package com.eu.habbo.phbplugin.chat;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.users.Habbo;
-import com.eu.habbo.phbplugin.PHBPlugin;
+import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.MencaoComposer;
 
@@ -20,7 +20,7 @@ public class SistemaMencao  {
             Habbo habbo2 = Emulator.getGameEnvironment().getHabboManager().getHabbo(event.habbo.getHabboStats().cache.get("respondermencao").toString());
             if (habbo2 != null) {
                 try {
-                    PHBPlugin.sendWSForUser(new MencaoComposer("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem, fromPlayer, roomid), habbo2);
+                    PHBWebSocket.sendWSForUser(new MencaoComposer("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem, fromPlayer, roomid), habbo2);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
@@ -42,7 +42,7 @@ public class SistemaMencao  {
                 String para = mensagemsplitada[0];
                 OutgoingWebMessage enviar = new MencaoComposer(mensagem, fromPlayer, roomid);
                 if (rank > rankmencaoeveryone && para.toLowerCase().equals("everyone")) {
-                    PHBPlugin.sendWSForAll(enviar);
+                    PHBWebSocket.sendWSForAll(enviar);
                     //// habboair
                     for (Habbo habbo : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().values()) {
                         if (habbo.getHabboStats().cache.get("habboair").equals("true")) {
@@ -54,17 +54,17 @@ public class SistemaMencao  {
                         Integer rankuser = habbo.getHabboInfo().getRank().getId();
                         if (rankuser > rankmencaostaff) {
                             try {
-                                PHBPlugin.sendWSForUser(enviar, habbo);
+                                PHBWebSocket.sendWSForUser(enviar, habbo);
                             } catch (InterruptedException e) {
                                 e.printStackTrace();
                             }
                         }
                     }
                     event.setCancelled(true);
-                } else if (rank > rankmencaostaff && para.toLowerCase().equals("room")) {
+                } else if (rank > rankmencaostaff && para.equalsIgnoreCase("room")) {
                     for (Habbo habbo : event.habbo.getClient().getHabbo().getHabboInfo().getCurrentRoom().getHabbos()) {
                         try {
-                            PHBPlugin.sendWSForUser(enviar, habbo);
+                            PHBWebSocket.sendWSForUser(enviar, habbo);
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
@@ -77,7 +77,7 @@ public class SistemaMencao  {
                         event.habbo.whisper(Emulator.getTexts().getValue("phbplugin.text.mencao.auto"));
                     } else {
                         try {
-                            PHBPlugin.sendWSForUser(enviar, habbo);
+                            PHBWebSocket.sendWSForUser(enviar, habbo);
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }

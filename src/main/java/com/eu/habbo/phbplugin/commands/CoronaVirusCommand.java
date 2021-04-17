@@ -5,6 +5,7 @@ import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;

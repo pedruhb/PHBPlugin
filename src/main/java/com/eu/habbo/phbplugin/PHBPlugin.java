@@ -29,12 +29,14 @@ import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserWhisp
 import com.eu.habbo.phbplugin.room.RoomLoaded;
 import com.eu.habbo.phbplugin.utils.RoomCacheManager;
 import com.eu.habbo.phbplugin.utils.SimpleCacheManager;
+import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.WebSocketManager;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.*;
 import com.eu.habbo.phbplugin.wireds.WiredHandler;
-import com.eu.habbo.phbplugin.wireds.ativadores.*;
+import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerDuploClickDistante;
+import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerHabboExitsRoom;
 import com.eu.habbo.phbplugin.wireds.condicoes.*;
 import com.eu.habbo.phbplugin.wireds.efeitos.*;
 import com.eu.habbo.plugin.EventHandler;
@@ -56,13 +58,12 @@ import java.lang.reflect.Field;
 import java.sql.*;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.Map;
 import java.util.Timer;
 import java.util.TimerTask;
 
 import static com.eu.habbo.phbplugin.chat.SistemaMencao.Mencao;
-import static com.eu.habbo.phbplugin.eventloader.RegisterCommandsPermissions.checkDatabase;
 import static com.eu.habbo.phbplugin.eventloader.PluginDatabaseRegister.checkPluginDB;
+import static com.eu.habbo.phbplugin.eventloader.RegisterCommandsPermissions.checkDatabase;
 import static com.eu.habbo.phbplugin.eventloader.loadAll.loadAll;
 
 public class PHBPlugin extends HabboPlugin implements EventListener {
@@ -201,7 +202,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
                 if (habbo.getHabboInfo().getRank().getId() < Emulator.getConfig().getInt("phbplugin.wordfilter.alert.minrank"))
                     continue;
                 try {
-                    PHBPlugin.sendWSForUser(enviar, habbo);
+                    PHBWebSocket.sendWSForUser(enviar, habbo);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
@@ -268,12 +269,12 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     @EventHandler
     public void onUserCreditsEvent(UserCreditsEvent e) throws InterruptedException {
-        PHBPlugin.sendWSForUser(new UpdateCreditsComposer(e.credits), e.habbo);
+        PHBWebSocket.sendWSForUser(new UpdateCreditsComposer(e.credits), e.habbo);
     }
 
     @EventHandler
     public void UserEnterRoomEvent(UserEnterRoomEvent event) throws InterruptedException {
-        PHBPlugin.sendWSForUser(new EntryRoomComposer(event.room.getId()), event.habbo);
+        PHBWebSocket.sendWSForUser(new EntryRoomComposer(event.room.getId()), event.habbo);
 
         if(event.habbo.getHabboStats().cache.containsKey("invisible")){
             UserInvisible(event.habbo);
@@ -339,7 +340,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         }
 
         if(cancelado == false){
-            PHBPlugin.sendWSForUser(new ExitRoomComposer(), event.habbo);
+            PHBWebSocket.sendWSForUser(new ExitRoomComposer(), event.habbo);
             WiredHandler.handle(WiredTriggerType.EXIT_ROOM, event.habbo.getRoomUnit(), event.habbo.getHabboInfo().getCurrentRoom(), null);
         }
 
@@ -420,66 +421,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_planet", InteractionBotemLegs.class));
     }
 
-    public static void sendWSForAll(OutgoingWebMessage enviar) {
-        for (Map.Entry<Integer, Habbo> set : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().entrySet()) {
-            Habbo habbo2 = set.getValue();
-            if (habbo2.isOnline()) {
-                try {
-                    sendWSForUser(enviar, habbo2);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
-    }
-
-    public static void sendWSForAllEvent(OutgoingWebMessage enviar)  {
-        for (Map.Entry<Integer, Habbo> set : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().entrySet()) {
-            Habbo habbo2 = set.getValue();
-            if (habbo2.isOnline()) {
-                if (habbo2.getHabboStats().cache.get("event_alert").toString().equals("false")) {
-                    habbo2.whisper(Emulator.getTexts().getValue("commands.text.cmd_eventalert.disabledtext"));
-                } else {
-                    try {
-                        sendWSForUser(enviar, habbo2);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                }
-            }
-        }
-    }
-
-    public static void sendWSForUser(OutgoingWebMessage enviar, Habbo user) throws InterruptedException {
-
-        Boolean enviado = false;
-        Integer tentativa = 0;
-        Boolean tentardnv = true;
-
-        while(tentardnv){
-            if(tentativa >= 10) {
-                tentardnv = false;
-                return;
-            }
-            if(enviado == false) {
-                WebSocketClient wsClient = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(user.getHabboInfo().getId());
-                if (wsClient != null) {
-                    wsClient.sendMessage(enviar);
-                    enviado = true;
-                    tentardnv = false;
-                } else {
-                    enviado = false;
-                    tentardnv = true;
-                    tentativa = tentativa + 1;
-                    new Thread().sleep(300);
-                }
-            } else {
-                tentardnv = false;
-                return;
-            }
-        }
-    }
-
     public static void Peak(){
         if(INSTANCE.UsersPeakLastInsert != INSTANCE.UsersPeak) {
             try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
@@ -541,7 +482,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         }
 
         try {
-            PHBPlugin.sendWSForUser(new SessionDataComposer(event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getUsername(), event.habbo.getHabboInfo().getCredits(), event.habbo.getHabboInfo().getLook()), event.habbo);
+            PHBWebSocket.sendWSForUser(new SessionDataComposer(event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getUsername(), event.habbo.getHabboInfo().getCredits(), event.habbo.getHabboInfo().getLook()), event.habbo);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }

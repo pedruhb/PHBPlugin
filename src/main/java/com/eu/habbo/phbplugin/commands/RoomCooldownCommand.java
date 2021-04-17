@@ -7,7 +7,6 @@ import com.eu.habbo.phbplugin.utils.RoomCacheManager;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class RoomCooldownCommand extends Command

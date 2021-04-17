@@ -5,7 +5,7 @@ import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.users.inventory.BadgesComponent;
 import com.eu.habbo.messages.incoming.MessageHandler;
 import com.eu.habbo.messages.outgoing.users.UserBadgesComposer;
-import com.eu.habbo.phbplugin.PHBPlugin;
+import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.UserClickEvent;
 
 public class OverrideRequestWearingBadgesEvent extends MessageHandler {
@@ -24,9 +24,8 @@ public class OverrideRequestWearingBadgesEvent extends MessageHandler {
                 Boolean isme = false;
                 if (this.client.getHabbo().getHabboInfo().getId() == habbo.getHabboInfo().getId())
                     isme = true;
-                PHBPlugin.sendWSForUser(new UserClickEvent(habbo.getHabboInfo().getUsername(), habbo.getHabboInfo().getGender().toString(), isme), this.client.getHabbo());
+                PHBWebSocket.sendWSForUser(new UserClickEvent(habbo.getHabboInfo().getUsername(), habbo.getHabboInfo().getGender().toString(), isme), this.client.getHabbo());
             }
-
         }
     }
 }

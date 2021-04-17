@@ -6,9 +6,9 @@ import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.habbohotel.wired.WiredTriggerType;
 import com.eu.habbo.messages.ICallable;
 import com.eu.habbo.messages.incoming.MessageHandler;
-import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.phbplugin.commands.FurniDataCommand;
 import com.eu.habbo.phbplugin.commands.OndeTaCommand;
+import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.EditarItemComposer;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.MencaoComposer;
@@ -63,7 +63,7 @@ public class FurnitureClickedEvent implements ICallable
 
                 OutgoingWebMessage enviar = new MencaoComposer("Item: " + item.getBaseItem().getFullName() + "\r\nBaseId: "+item.getBaseItem().getId(),":furnidata",0);
                 try {
-                    PHBPlugin.sendWSForUser(enviar,messageHandler.client.getHabbo());
+                    PHBWebSocket.sendWSForUser(enviar,messageHandler.client.getHabbo());
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
@@ -105,11 +105,10 @@ public class FurnitureClickedEvent implements ICallable
                 final int itemId = messageHandler.packet.readInt();
                 final HabboItem item = room.getHabboItem(itemId);
                 try {
-                    PHBPlugin.sendWSForUser(new EditarItemComposer(item.getBaseItem().getId()), messageHandler.client.getHabbo());
+                    PHBWebSocket.sendWSForUser(new EditarItemComposer(item.getBaseItem().getId()), messageHandler.client.getHabbo());
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
-                //messageHandler.client.getHabbo().getHabboStats().cache.remove("editaritem");
             }
         }
     }

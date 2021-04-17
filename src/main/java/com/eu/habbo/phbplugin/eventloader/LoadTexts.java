@@ -326,7 +326,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_youtube", ":youtube - Busca um vídeo do Youtube");
             Emulator.getTexts().register("commands.texts.cmd_youtube.api_error", "Erro com a API do Youtube, tente novamente mais tarde.");
             Emulator.getTexts().register("commands.texts.cmd_youtube.apikey_error", "A API do YouTube não foi configurada, configure em emulator_settings.");
-            Emulator.getTexts().register("commands.texts.cmd_youtube.error", "Você não digitrou o nome do vídeo que gostaria de reproduzir.");
+            Emulator.getTexts().register("commands.texts.cmd_youtube.error", "Você não digitou o nome do vídeo que gostaria de reproduzir.");
             Emulator.getTexts().register("commands.texts.cmd_youtube.success", "Reproduzindo o vídeo %title% no quarto.");
             Emulator.getTexts().register("commands.keys.cmd_covid", "covid;coronavirus");
             Emulator.getTexts().register("commands.description.cmd_covid", ":covid");
@@ -434,6 +434,12 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.keys.cmd_onlines", "onlines;online;userson");
             Emulator.getTexts().register("commands.description.cmd_onlines", ":onlines");
             Emulator.getTexts().register("commands.texts.cmd_onlines", "Temos no momento %users% onlines.");
+            Emulator.getTexts().register("commands.keys.cmd_addvideo", "addvideo");
+            Emulator.getTexts().register("commands.description.cmd_addvideo", ":addvideo");
+            Emulator.getTexts().register("commands.texts.cmd_addvideo.api_error", "Erro com a API do Youtube, tente novamente mais tarde.");
+            Emulator.getTexts().register("commands.texts.cmd_addvideo.apikey_error", "A API do YouTube não foi configurada, configure em emulator_settings > phbplugin.cmd_youtube.apikey.");
+            Emulator.getTexts().register("commands.texts.cmd_addvideo.error", "Você não digitou o nome do vídeo que gostaria de adicionar à sua tv.");
+            Emulator.getTexts().register("commands.texts.cmd_addvideo.success", "O vídeo \"%titulo%\" do canal \"%canal%\" foi adicionado à sua playlist.");
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

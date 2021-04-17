@@ -5,7 +5,7 @@ import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.users.Habbo;
-import com.eu.habbo.phbplugin.PHBPlugin;
+import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.VideoComposer;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -58,7 +58,7 @@ public class YoutubeCommand extends Command {
             } else {
                 gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_youtube.success").replace("%title%", jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("snippet").getAsJsonObject().get("title").toString()));
                 for (Habbo habbo : gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbos()) {
-                    PHBPlugin.sendWSForUser(new VideoComposer("youtube", jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsJsonObject().get("videoId").toString().replace("\"", "")), habbo);
+                    PHBWebSocket.sendWSForUser(new VideoComposer("youtube", jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsJsonObject().get("videoId").toString().replace("\"", "")), habbo);
                 }
             }
         } catch (Exception e) {

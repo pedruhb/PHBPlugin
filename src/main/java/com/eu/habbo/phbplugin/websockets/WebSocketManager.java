@@ -2,7 +2,6 @@ package com.eu.habbo.phbplugin.websockets;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.networking.Server;
-import com.eu.habbo.networking.gameserver.handlers.IdleTimeoutHandler;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClientManager;
 import com.eu.habbo.phbplugin.websockets.incoming.IncomingWebMessage;
 import com.eu.habbo.phbplugin.websockets.incoming.common.*;

@@ -4,7 +4,7 @@ import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.Room;
-import com.eu.habbo.phbplugin.PHBPlugin;
+import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.VideoComposer;
 
@@ -63,7 +63,7 @@ public class HotelVideoSocketCommand extends Command {
             enviar = new VideoComposer("xvideos", VideoXVID);
         }
         if(enviar != null){
-            PHBPlugin.sendWSForAll(enviar);
+            PHBWebSocket.sendWSForAll(enviar);
         } else {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.error"));
         }

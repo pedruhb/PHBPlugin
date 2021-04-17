@@ -6,6 +6,7 @@ com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSetBodyRotation.class
 com\eu\habbo\phbplugin\override_packets\prefixonome\VipUtils.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboOwnsBadge.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideTradeStartEvent.class
+com\eu\habbo\phbplugin\commands\ShowOnlinesCommand.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionNotBattleBanzaiGameActive.class
 com\eu\habbo\phbplugin\commands\RoomCooldownCommand.class
 com\eu\habbo\phbplugin\commands\DjCommand.class
@@ -207,7 +208,6 @@ com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectRollerSpeed.class
 com\eu\habbo\phbplugin\websockets\incoming\common\SSOTicketEvent.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserDuckets.class
 com\eu\habbo\phbplugin\eventloader\LoadPlayerCommands.class
-com\eu\habbo\phbplugin\override_packets\FurnitureClickedEvent.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\ImageComposer.class
 com\eu\habbo\phbplugin\commands\FlagUserCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\EmpurrarCommand$JSONEmpurrarCommand.class
@@ -252,6 +252,7 @@ com\eu\habbo\phbplugin\commands\PrefixoCommand.class
 com\eu\habbo\phbplugin\commands\UsersOnCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectCloseDices$1.class
 com\eu\habbo\phbplugin\commands\ColorADDCommand.class
+com\eu\habbo\phbplugin\websockets\PHBWebSocket.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSendAlert$JsonData.class
 com\eu\habbo\phbplugin\override_packets\prefixonome\OverrideRoomUserWhisperEvent.class
 com\eu\habbo\phbplugin\commands\EventAlertSocketCommand.class

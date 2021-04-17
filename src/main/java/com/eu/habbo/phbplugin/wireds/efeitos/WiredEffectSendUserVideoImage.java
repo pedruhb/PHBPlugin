@@ -12,7 +12,7 @@ import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.wired.WiredEffectType;
 import com.eu.habbo.messages.ClientMessage;
 import com.eu.habbo.messages.ServerMessage;
-import com.eu.habbo.phbplugin.PHBPlugin;
+import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.ImageComposer;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.VideoComposer;
@@ -140,14 +140,14 @@ public class WiredEffectSendUserVideoImage extends InteractionWiredEffect {
 
                         if (enviar != null) {
                             try {
-                                PHBPlugin.sendWSForUser(enviar, habbo);
+                                PHBWebSocket.sendWSForUser(enviar, habbo);
                             } catch (InterruptedException e) {
                                 habbo.whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.error"));
                             }
                         } else {
                             if(videolink.contains("png") || videolink.contains("gif") || videolink.contains("jpg")){
                                 try {
-                                    PHBPlugin.sendWSForUser(new ImageComposer(videolink),habbo);
+                                    PHBWebSocket.sendWSForUser(new ImageComposer(videolink),habbo);
                                 } catch (InterruptedException e) {
                                     habbo.whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.error"));
                                 }

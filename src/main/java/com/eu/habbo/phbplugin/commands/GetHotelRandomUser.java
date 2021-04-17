@@ -1,4 +1,5 @@
 package com.eu.habbo.phbplugin.commands;
+
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
@@ -7,7 +8,6 @@ import com.eu.habbo.messages.ServerMessage;
 import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertComposer;
 import gnu.trove.map.hash.THashMap;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Map;
 

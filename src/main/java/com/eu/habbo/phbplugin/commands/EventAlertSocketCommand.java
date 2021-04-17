@@ -7,10 +7,8 @@ import com.eu.habbo.habbohotel.permissions.PermissionSetting;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.rooms.RoomState;
 import com.eu.habbo.habbohotel.users.Habbo;
-import com.eu.habbo.phbplugin.PHBPlugin;
+import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.EventAlertComposer;
-
-import java.util.logging.Handler;
 
 public class EventAlertSocketCommand extends Command
 {
@@ -67,7 +65,7 @@ public class EventAlertSocketCommand extends Command
         }
 
         /// Envia o alerta
-        PHBPlugin.sendWSForAllEvent(new EventAlertComposer(Emulator.getTexts().getValue("commands.text.cmd_eventalert.titulo"),
+        PHBWebSocket.sendWSForAllEvent(new EventAlertComposer(Emulator.getTexts().getValue("commands.text.cmd_eventalert.titulo"),
                 Emulator.getTexts().getValue("commands.text.cmd_eventalert.subtitulo"),
                 roomName.replace("\"", "'"),
                 usuario,
