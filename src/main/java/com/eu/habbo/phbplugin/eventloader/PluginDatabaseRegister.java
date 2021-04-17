@@ -50,6 +50,7 @@ public class PluginDatabaseRegister {
         CriarTabelaMarketplaceLogs();
         CriarTabelaPayLogs();
         CriarTabelaRoomBlockCMD();
+        CriarTabelaYoutubeTv();
 
     }
 
@@ -206,6 +207,18 @@ public class PluginDatabaseRegister {
             try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `phbplugin_wired_givefurni` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NOT NULL,`room_id` INT(11) NOT NULL,`item_id` INT(11) NOT NULL,`wired_id` INT(11) NOT NULL,`timestamp` VARCHAR(50) NOT NULL COLLATE 'latin1_swedish_ci',PRIMARY KEY (`id`) USING BTREE)COMMENT='Tabela responsável por salvar dados do Wired de dar mobis somente uma vez.'COLLATE='latin1_swedish_ci'ENGINE=InnoDB;")) {
                 statement.execute();
                 LOGGER.info("[PHB Plugin] - Criando tabela 'phbplugin_wired_givefurni'...");
+                return true;
+            }
+        } catch (SQLException e) {
+        }
+        return false;
+    }
+
+    private static boolean CriarTabelaYoutubeTv() {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
+            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `phbplugin_youtubetv` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NULL DEFAULT NULL,`video_id` VARCHAR(100) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`video_titulo` VARCHAR(150) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`video_canal` VARCHAR(100) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',PRIMARY KEY (`id`) USING BTREE)COLLATE='latin1_swedish_ci'ENGINE=InnoDB AUTO_INCREMENT=3;")) {
+                statement.execute();
+                LOGGER.info("[PHB Plugin] - Criando tabela 'phbplugin_youtubetv'...");
                 return true;
             }
         } catch (SQLException e) {

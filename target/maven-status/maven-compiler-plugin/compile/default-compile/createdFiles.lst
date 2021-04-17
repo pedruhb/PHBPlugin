@@ -223,6 +223,7 @@ com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionNotHabboHasDuckets.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserBadge.class
 com\eu\habbo\phbplugin\commands\StaffsOnCommand.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboNotRank.class
+com\eu\habbo\phbplugin\commands\AddVideoYoutubeTvCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserFurni.class
 com\eu\habbo\phbplugin\commands\DisableSexCommand.class
 com\eu\habbo\phbplugin\rconcommands\ResponderMencaoCommand.class

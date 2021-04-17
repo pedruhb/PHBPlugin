@@ -7,10 +7,13 @@ import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.rooms.RoomUnit;
 import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.messages.ServerMessage;
+import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.WebSocketManager;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.YoutubeTVComposer;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
@@ -42,9 +45,27 @@ public class InteractionAlternativeYoutubeTV extends HabboItem {
     @Override
     public void onClick(GameClient client, Room room, Object[] objects) throws Exception {
         super.onClick(client, room, objects);
+
+        String videoData = "";
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT JSON_OBJECT('phbplugin_video_data', JSON_ARRAYAGG(JSON_OBJECT('video_id', video_id, 'video_titulo', video_titulo, 'video_canal', video_canal))) AS json from phbplugin_youtubetv WHERE user_id = ? ORDER BY id DESC;")) {
+            statement.setInt(1, this.getUserId());
+            try (ResultSet set = statement.executeQuery()) {
+                if (set.next()) {
+                    videoData = set.getString("json");
+                    PHBWebSocket.sendWSForUser(new YoutubeTVComposer(this.getId(), videoData), client.getHabbo());
+                } else {
+                    client.getHabbo().whisper("Erro ao obter vídeos.");
+                    return;
+                }
+            }
+        } catch (SQLException e) {
+            Emulator.getLogging().logSQLException(e);
+        }
+
         WebSocketClient wsClient = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(client.getHabbo().getHabboInfo().getId());
         if(wsClient != null) {
-            wsClient.sendMessage(new YoutubeTVComposer(room.hasRights(client.getHabbo()) ? this.getId() : 0, this.getExtradata().equals("0") ? "" : this.getExtradata()));
+            wsClient.sendMessage(new YoutubeTVComposer(this.getId(), this.getExtradata().equals("0") ? "" : this.getExtradata()));
         }
     }
 
