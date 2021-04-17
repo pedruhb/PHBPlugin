@@ -431,6 +431,9 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_randomuser.bubble", "O %gameclient% sorteou o usuário %username%!");
             Emulator.getTexts().register("commands.texts.cmd_randomuser.whisper", "Você sorteou o usuário %username%!");
             Emulator.getTexts().register("phbplugin.deleteroom.permission.error", "Você não pode apagar esse quarto pois não tem as permissões necessárias.");
+            Emulator.getTexts().register("commands.keys.cmd_onlines", "onlines;online;userson");
+            Emulator.getTexts().register("commands.description.cmd_onlines", ":onlines");
+            Emulator.getTexts().register("commands.texts.cmd_onlines", "Temos no momento %users% onlines.");
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

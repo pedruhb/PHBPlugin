@@ -85,6 +85,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new GiveAchievementScore("cmd_giveachievement", Emulator.getTexts().getValue("commands.keys.cmd_giveachievement").split(";")));
             CommandHandler.addCommand(new GetRoomRandomUser("cmd_roomrandomuser", Emulator.getTexts().getValue("commands.keys.cmd_roomrandomuser").split(";")));
             CommandHandler.addCommand(new GetHotelRandomUser("cmd_randomuser", Emulator.getTexts().getValue("commands.keys.cmd_randomuser").split(";")));
+            CommandHandler.addCommand(new ShowOnlinesCommand("cmd_onlines", Emulator.getTexts().getValue("commands.keys.cmd_onlines").split(";")));
 
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");
