@@ -62,11 +62,6 @@ public class InteractionAlternativeYoutubeTV extends HabboItem {
         } catch (SQLException e) {
             Emulator.getLogging().logSQLException(e);
         }
-
-        WebSocketClient wsClient = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(client.getHabbo().getHabboInfo().getId());
-        if(wsClient != null) {
-            wsClient.sendMessage(new YoutubeTVComposer(this.getId(), this.getExtradata().equals("0") ? "" : this.getExtradata()));
-        }
     }
 
     @Override

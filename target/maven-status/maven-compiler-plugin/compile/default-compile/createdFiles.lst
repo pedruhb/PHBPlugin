@@ -198,6 +198,7 @@ com\eu\habbo\phbplugin\commands\DisableEventAlertCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserDiamonds$1.class
 com\eu\habbo\phbplugin\commands\BaterCommand.class
 com\eu\habbo\phbplugin\commands\CloseDiceCommand.class
+com\eu\habbo\phbplugin\commands\YoutubeTVPlaylistManagerCommand.class
 com\eu\habbo\phbplugin\commands\SetRoomAsPublicRoomCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectFreezeUnfreezeUserEffect$1.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSendUserVideoImage$JsonData.class

@@ -87,6 +87,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new GetHotelRandomUser("cmd_randomuser", Emulator.getTexts().getValue("commands.keys.cmd_randomuser").split(";")));
             CommandHandler.addCommand(new ShowOnlinesCommand("cmd_onlines", Emulator.getTexts().getValue("commands.keys.cmd_onlines").split(";")));
             CommandHandler.addCommand(new AddVideoYoutubeTvCommand("cmd_addvideo", Emulator.getTexts().getValue("commands.keys.cmd_addvideo").split(";")));
+            CommandHandler.addCommand(new YoutubeTVPlaylistManagerCommand("cmd_gerenciartv", Emulator.getTexts().getValue("commands.keys.cmd_gerenciartv").split(";")));
 
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");

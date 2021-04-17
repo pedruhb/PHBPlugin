@@ -439,7 +439,15 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_addvideo.api_error", "Erro com a API do Youtube, tente novamente mais tarde.");
             Emulator.getTexts().register("commands.texts.cmd_addvideo.apikey_error", "A API do YouTube não foi configurada, configure em emulator_settings > phbplugin.cmd_youtube.apikey.");
             Emulator.getTexts().register("commands.texts.cmd_addvideo.error", "Você não digitou o nome do vídeo que gostaria de adicionar à sua tv.");
-            Emulator.getTexts().register("commands.texts.cmd_addvideo.success", "O vídeo \"%titulo%\" do canal \"%canal%\" foi adicionado à sua playlist.");
+            Emulator.getTexts().register("commands.texts.cmd_addvideo.success", "O vídeo %titulo% do canal %canal% foi adicionado à sua playlist.");
+            Emulator.getTexts().register("commands.keys.cmd_gerenciartv", "gerenciartv");
+            Emulator.getTexts().register("commands.description.cmd_gerenciartv", ":gerenciartv");
+            Emulator.getTexts().register("commands.options.cmd_gerenciartv.lista", "lista");
+            Emulator.getTexts().register("commands.options.cmd_gerenciartv.remover", "remover");
+            Emulator.getTexts().register("commands.texts.cmd_gerenciartv.error", "Você deve digitar :gerenciartv lista ou :gerenciartv remover id.");
+            Emulator.getTexts().register("commands.texts.cmd_gerenciartv.lista", "Listagem de vídeos em sua playlist:");
+            Emulator.getTexts().register("commands.texts.cmd_gerenciartv.pararemover", "Para remover um vídeo use :gerenciartv remover id");
+            Emulator.getTexts().register("commands.texts.cmd_gerenciartv.removido", "O vídeo foi removido de sua playlist.");
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

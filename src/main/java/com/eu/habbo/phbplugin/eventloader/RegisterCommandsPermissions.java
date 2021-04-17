@@ -91,6 +91,7 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("acc_delete_any_room", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_onlines", "'0', '1'", "1", reloadPermissions);
         reloadPermissions = registerPermission("cmd_addvideo", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_gerenciartv", "'0', '1'", "1", reloadPermissions);
 
         if (reloadPermissions)
         {
