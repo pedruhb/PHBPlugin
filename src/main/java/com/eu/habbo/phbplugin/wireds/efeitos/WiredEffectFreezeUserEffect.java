@@ -92,7 +92,6 @@ public class WiredEffectFreezeUserEffect extends InteractionWiredEffect {
 
     @Override
     public boolean execute(RoomUnit roomUnit, Room room, Object[] stuff) {
-        if (this.message.length() > 0) {
             if (roomUnit != null) {
                 Habbo habbo = room.getHabbo(roomUnit);
                 if (habbo != null) {
@@ -100,7 +99,6 @@ public class WiredEffectFreezeUserEffect extends InteractionWiredEffect {
                     habbo.whisper(Emulator.getTexts().getValue("wired.effect.userfreeze.congelado"), RoomChatMessageBubbles.ALERT);
                 }
             }
-        }
         return false;
     }
 
