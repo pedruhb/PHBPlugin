@@ -433,7 +433,7 @@ public class LoadTexts {
             Emulator.getTexts().register("phbplugin.deleteroom.permission.error", "Você não pode apagar esse quarto pois não tem as permissões necessárias.");
             Emulator.getTexts().register("commands.keys.cmd_onlines", "onlines;online");
             Emulator.getTexts().register("commands.description.cmd_onlines", ":onlines");
-            Emulator.getTexts().register("commands.texts.cmd_onlines", "Temos no momento %users% onlines.");
+            Emulator.getTexts().register("commands.texts.cmd_onlines", "Temos no momento %users% onlines, nosso máximo de onlines hoje é %pico%.");
             Emulator.getTexts().register("commands.keys.cmd_addvideo", "addvideo");
             Emulator.getTexts().register("commands.description.cmd_addvideo", ":addvideo");
             Emulator.getTexts().register("commands.texts.cmd_addvideo.api_error", "Erro com a API do Youtube, tente novamente mais tarde.");
