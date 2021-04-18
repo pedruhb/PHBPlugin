@@ -30,10 +30,10 @@ public class PluginDatabaseRegister {
         registerUserInt("game_level", 0);
         registerUserInt("game_total_level", 0);
         registerUserInt("promo_level", 0);
-        registerUser("prefixo", "");
+        registerUser("prefixo", "off");
         registerUser("prefixo_cor", "");
         registerUser("nome_cor", "");
-        registerUser("texto_cor", "");
+        registerUser("texto_cor", "black");
         registerUserEnum("event_alert", "'true', 'false'", "true");
         registerUserEnum("sex_enabled", "'true', 'false'", "true");
         registerUserEnum("nitro_enabled", "'true', 'false'", "false");
