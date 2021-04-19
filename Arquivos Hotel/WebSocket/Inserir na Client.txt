@@ -1,13 +1,17 @@
-<link rel="stylesheet" type="text/css" href="\templates\habbografx\app\assets\css\box.css?time=<?= time();?>">
+/// Inserir no HEAD
+<script src="https://code.jquery.com/jquery-1.12.4.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js" type="text/javascript"></script>
+<link rel="stylesheet" type="text/css" href="/box.css">
 <!-- WebSocket -->
 <script language="javascript" type="text/javascript">
 	var ssoticket = "<?= $_SESSION['sso-galaxy']; ?>";
 </script>
-<script src="/templates/habbografx/client/js/ws.php"></script>
+<script src="/ws.php"></script>
 
 
 
 
+/// Inserir no final da client, depois do fechamento do <html> de preferência.
 <div id="youtube-player" style="z-index:9999999"></div>
 <div id="twitch-player" style="z-index:9999999"></div>
 <div id="img-container" style="z-index:9999999"></div>
