@@ -74,8 +74,10 @@ com\eu\habbo\phbplugin\commands\BeijarCommand.class
 com\eu\habbo\phbplugin\commands\GiveCreditsCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectOpenHabboPages.class
 com\eu\habbo\phbplugin\websockets\incoming\common\PuxarCommand.class
+com\eu\habbo\phbplugin\rconcommands\DesligarEmuladorCommand$JsonRecebido.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\HelloWorldComposer.class
 com\eu\habbo\phbplugin\commands\SitCommand.class
+com\eu\habbo\phbplugin\rconcommands\ReiniciarEmuladorCommand$JsonRecebido.class
 com\eu\habbo\phbplugin\wireds\WiredHandler.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectFreezeUserEffect.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserEffect$1.class
@@ -102,6 +104,7 @@ com\eu\habbo\phbplugin\websockets\incoming\common\EditarItemEvent.class
 com\eu\habbo\phbplugin\wireds\efeitos\PHBWiredEffectWhisper$1.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboIsNotAFK.class
 com\eu\habbo\phbplugin\websockets\security\SSLCertificateLoader.class
+com\eu\habbo\phbplugin\rconcommands\ObtemInformacoesCommand.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionNotFreezeGameActive.class
 com\eu\habbo\phbplugin\websockets\incoming\common\ResponderUser$JSONResponderUser.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserDance.class
@@ -173,6 +176,7 @@ com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserDiamonds.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboNotOwnsFurni.class
 com\eu\habbo\phbplugin\websockets\incoming\common\BeijarCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\PHBWiredEffectWhisper.class
+com\eu\habbo\phbplugin\rconcommands\ObtemInformacoesCommand$JsonRecebido.class
 com\eu\habbo\phbplugin\PHBPlugin.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSendUserToRoom$1.class
 com\eu\habbo\phbplugin\websockets\incoming\common\AbracarCommand.class
@@ -213,6 +217,7 @@ com\eu\habbo\phbplugin\websockets\outgoing\common\ImageComposer.class
 com\eu\habbo\phbplugin\commands\FlagUserCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\EmpurrarCommand$JSONEmpurrarCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectCloseDices$JsonData.class
+com\eu\habbo\phbplugin\rconcommands\DesligarEmuladorCommand.class
 com\eu\habbo\phbplugin\commands\RankAlertCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectRollerSpeed$1.class
 com\eu\habbo\phbplugin\websockets\incoming\common\AbracarCommand$JSONAbracarCommand.class
@@ -257,6 +262,7 @@ com\eu\habbo\phbplugin\commands\ColorADDCommand.class
 com\eu\habbo\phbplugin\websockets\PHBWebSocket.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSendAlert$JsonData.class
 com\eu\habbo\phbplugin\override_packets\prefixonome\OverrideRoomUserWhisperEvent.class
+com\eu\habbo\phbplugin\rconcommands\ReiniciarEmuladorCommand.class
 com\eu\habbo\phbplugin\commands\EventAlertSocketCommand.class
 com\eu\habbo\phbplugin\room\RoomLoaded.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboHasCredits.class

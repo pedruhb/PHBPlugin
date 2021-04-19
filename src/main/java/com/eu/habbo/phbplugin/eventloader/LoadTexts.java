@@ -105,7 +105,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_givepoints", ":givepoints user point amount");
             Emulator.getTexts().register("commands.text.cmd_givepoints", "Você enviou %amount% %pointname% para o usuário %username%!");
             Emulator.getTexts().register("commands.keys.cmd_roompublic", "roompublic");
-            Emulator.getTexts().register("commands.description.cmd_roompublic", ":roompublic <roomid>");
+            Emulator.getTexts().register("commands.description.cmd_roompublic", ":roompublic");
             Emulator.getTexts().register("commands.error.cmd_roompublic.positive", "Room ID must be a positive number above 0");
             Emulator.getTexts().register("commands.error.cmd_roompublic.no_roomid", "No Room ID provided");
             Emulator.getTexts().register("commands.error.cmd_roompublic.room_not_found", "Room ID: %id% not found!");

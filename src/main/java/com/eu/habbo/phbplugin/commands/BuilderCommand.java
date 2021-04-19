@@ -16,11 +16,6 @@ public class BuilderCommand extends Command {
 
         final Room room = gameClient.getHabbo().getHabboInfo().getCurrentRoom();
 
-        if(!room.isOwner(gameClient.getHabbo())) {
-            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_builder.room"));
-            return false;
-        }
-
         if (gameClient.getHabbo().getHabboInfo().getRiding() == null)
             if (gameClient.getHabbo().getRoomUnit().cmdTeleport) {
                 gameClient.getHabbo().getRoomUnit().cmdTeleport = false;

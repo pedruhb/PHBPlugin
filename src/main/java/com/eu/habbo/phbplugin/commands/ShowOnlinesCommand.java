@@ -11,7 +11,13 @@ public class ShowOnlinesCommand extends Command {
     }
     @Override
     public boolean handle(GameClient gameClient, String[] strings) throws Exception {
-            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_onlines").replace("%users%", Emulator.getGameEnvironment().getHabboManager().getOnlineCount()+"").replace("%pico%", PHBPlugin.INSTANCE.MaxUsersOn +""));
-            return true;
+
+        String s = Emulator.getTexts().getValue("commands.texts.cmd_onlines")
+                .replace("%users%", String.valueOf(Emulator.getGameEnvironment().getHabboManager().getOnlineCount()))
+                .replace("%pico%", String.valueOf(PHBPlugin.INSTANCE.MaxUsersOn));
+
+        gameClient.getHabbo().whisper(s);
+        return true;
+
     }
 }

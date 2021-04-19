@@ -7,7 +7,7 @@ import com.google.gson.Gson;
 
 public class ResponderMencaoCommand extends RCONMessage<ResponderMencaoCommand.JSONResponderMencao> {
 
-    public  ResponderMencaoCommand() {
+    public ResponderMencaoCommand() {
         super(JSONResponderMencao.class);
     }
 

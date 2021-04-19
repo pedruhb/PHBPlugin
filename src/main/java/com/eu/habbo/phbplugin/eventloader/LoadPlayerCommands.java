@@ -4,6 +4,9 @@ import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.CommandHandler;
 import com.eu.habbo.phbplugin.PHBPlugin;
 import com.eu.habbo.phbplugin.commands.*;
+import com.eu.habbo.phbplugin.rconcommands.DesligarEmuladorCommand;
+import com.eu.habbo.phbplugin.rconcommands.ObtemInformacoesCommand;
+import com.eu.habbo.phbplugin.rconcommands.ReiniciarEmuladorCommand;
 import com.eu.habbo.phbplugin.rconcommands.ResponderMencaoCommand;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -92,6 +95,10 @@ public class LoadPlayerCommands {
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");
             Emulator.getRconServer().addRCONMessage("respondermencao", (Class)ResponderMencaoCommand.class);
+            Emulator.getRconServer().addRCONMessage("desligar", (Class) DesligarEmuladorCommand.class);
+            Emulator.getRconServer().addRCONMessage("reiniciar", (Class) ReiniciarEmuladorCommand.class);
+            Emulator.getRconServer().addRCONMessage("serverinfo", (Class) ObtemInformacoesCommand.class);
+
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
