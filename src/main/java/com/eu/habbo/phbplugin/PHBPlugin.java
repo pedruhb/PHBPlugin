@@ -358,6 +358,9 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("prefixname", InteractionPrefixo.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("televisao", InteractionAlternativeYoutubeTV.class));
 
+        /// Websocket
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("websocket", InteractionWebsocket.class));
+
         /// Efeitos Wired
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_moveusertofurni_phb", WiredEffectUserWalkToFurni.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_sendusertoroom_phb", WiredEffectSendUserToRoom.class));
@@ -386,6 +389,10 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_give_achievement_points", WiredEffectGiveUserAchievement.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_set_body_rotation", WiredEffectSetBodyRotation.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_send_alert", WiredEffectSendAlert.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_roller_speed", WiredEffectRollerSpeed.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_show_message_room", WiredEffectWhisperRoom.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_fastwalk", WiredEffectUserFastwalk.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_give_respects", WiredEffectGiveRespects.class));
 
         /// Condições Wireds
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habboisafk", WiredConditionHabboIsAFK.class));

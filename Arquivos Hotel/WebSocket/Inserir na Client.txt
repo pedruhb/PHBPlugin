@@ -12,6 +12,7 @@
 
 
 /// Inserir no final da client, depois do fechamento do <html> de preferência.
+<div id="editar-item" style="z-index:9999999"></div>
 <div id="youtube-player" style="z-index:9999999"></div>
 <div id="twitch-player" style="z-index:9999999"></div>
 <div id="img-container" style="z-index:9999999"></div>

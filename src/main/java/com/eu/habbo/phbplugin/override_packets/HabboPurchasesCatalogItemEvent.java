@@ -10,10 +10,9 @@ import com.eu.habbo.habbohotel.users.inventory.BadgesComponent;
 import com.eu.habbo.messages.outgoing.inventory.InventoryBadgesComposer;
 import com.eu.habbo.messages.outgoing.inventory.InventoryRefreshComposer;
 import com.eu.habbo.messages.outgoing.users.UserBadgesComposer;
-import com.eu.habbo.phbplugin.interactiontypes.InteractionCorNome;
-import com.eu.habbo.phbplugin.interactiontypes.InteractionCorPrefixo;
-import com.eu.habbo.phbplugin.interactiontypes.InteractionLoteria;
-import com.eu.habbo.phbplugin.interactiontypes.InteractionPrefixo;
+import com.eu.habbo.phbplugin.interactiontypes.*;
+import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
+import com.eu.habbo.phbplugin.websockets.outgoing.common.CatalogWebsocketComposer;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
@@ -66,8 +65,13 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                     event.habbo.whisper("Cor do prefixo alterada!");
                 }
 
+                // Websocket
+                if(itembuy.getInteractionType().getType() == InteractionWebsocket.class){
+                    PHBWebSocket.sendWSForUser(new CatalogWebsocketComposer(itembuy.getId(), itembuy.getName(), itembuy.getFullName(), itembuy.getCustomParams(), event.habbo.getHabboInfo().getId()), event.habbo);
+                }
+
                 /// Remove emblema da compra de cores.
-                if(itembuy.getInteractionType().getType() == InteractionCorPrefixo.class || itembuy.getInteractionType().getType() == InteractionCorNome.class){
+                if(itembuy.getInteractionType().getType() == InteractionCorPrefixo.class || itembuy.getInteractionType().getType() == InteractionCorNome.class || itembuy.getInteractionType().getType() == InteractionWebsocket.class){
                     RemoveBadge(itembuy.getName(), event.habbo);
                 }
 
@@ -151,6 +155,13 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                 }
                 event.habbo.whisper(Emulator.getTexts().getValue("commands.text.cmd_prefixo.ok"));
             }
+
+            // Websocket
+            if(habboItem.getBaseItem().getInteractionType().getType() == InteractionWebsocket.class){
+                RemoveFurni(habboItem.getId(), event.habbo); /// Remove o mobi
+                PHBWebSocket.sendWSForUser(new CatalogWebsocketComposer(habboItem.getBaseItem().getId(), habboItem.getBaseItem().getName(), habboItem.getBaseItem().getFullName(), habboItem.getBaseItem().getCustomParams(), event.habbo.getHabboInfo().getId()), event.habbo);
+            }
+
         }
     }
 
@@ -158,20 +169,18 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
         Emulator.getThreading().run(new Runnable() {
             @Override
             public void run() {
-                if(habbo.getInventory().getBadgesComponent().hasBadge(badge) == true){
-                    if (habbo != null) {
-                        HabboBadge b = habbo.getInventory().getBadgesComponent().removeBadge(badge);
+                String username = habbo.getHabboInfo().getUsername();
+                Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(username);
+                if (habbo != null) {
+                    HabboBadge b = habbo.getInventory().getBadgesComponent().removeBadge(badge);
+                    if (b != null) {
                         habbo.getClient().sendResponse(new InventoryBadgesComposer(habbo));
                         if (habbo.getHabboInfo().getCurrentRoom() != null) {
                             habbo.getHabboInfo().getCurrentRoom().sendComposer(new UserBadgesComposer(habbo.getInventory().getBadgesComponent().getWearingBadges(), habbo.getHabboInfo().getId()).compose());
                         }
                     }
-                    BadgesComponent.deleteBadge(habbo.getHabboInfo().getUsername(), badge);
-                    Emulator.getThreading().run(this).cancel(true);
-                    return;
-                } else {
-                    Emulator.getThreading().run(this, 2 * 1000);
                 }
+                BadgesComponent.deleteBadge(username, badge);
             }});
     }
 

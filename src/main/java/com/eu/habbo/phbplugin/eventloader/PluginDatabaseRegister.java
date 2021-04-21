@@ -51,6 +51,7 @@ public class PluginDatabaseRegister {
         CriarTabelaPayLogs();
         CriarTabelaRoomBlockCMD();
         CriarTabelaYoutubeTv();
+        CriarTabelaloteria();
 
     }
 
@@ -225,5 +226,18 @@ public class PluginDatabaseRegister {
         }
         return false;
     }
+
+    private static boolean CriarTabelaloteria() {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
+            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `users_loteria` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NULL DEFAULT NULL,`timestamp` INT(11) NULL DEFAULT NULL,PRIMARY KEY (`id`) USING BTREE) COMMENT='PHB PLUGIN'COLLATE='latin1_swedish_ci' ENGINE=InnoDB AUTO_INCREMENT=0;")) {
+                statement.execute();
+                LOGGER.info("[PHB Plugin] - Criando tabela 'users_loteria'...");
+                return true;
+            }
+        } catch (SQLException e) {
+        }
+        return false;
+    }
+
 
 }

@@ -86,7 +86,7 @@ public class LoteriaCommand extends Command
         }
         else if(opcao.contains(Emulator.getConfig().getValue("commands.option.cmd_loteria.lista"))) {
 
-            StringBuilder message = new StringBuilder(Emulator.getTexts().getValue("commands.text.cmd_loteria.list"));
+            StringBuilder message = new StringBuilder(Emulator.getTexts().getValue("commands.text.cmd_loteria.list")).append("\r");
 
             try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
                  PreparedStatement statement = connection.prepareStatement("SELECT user_id FROM users_loteria ORDER BY id DESC")) {
