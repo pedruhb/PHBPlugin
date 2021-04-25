@@ -48,7 +48,7 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                     } catch (SQLException e) {
                         Emulator.getLogging().logSQLException(e);
                     }
-                    event.habbo.whisper("A cor do nome foi alterada!");
+                    event.habbo.whisper(Emulator.getTexts().getValue("catalogo.interacoes.textos.nomecor"));
                 }
 
                 // Cor prefixo.
@@ -62,7 +62,7 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                     } catch (SQLException e) {
                         Emulator.getLogging().logSQLException(e);
                     }
-                    event.habbo.whisper("Cor do prefixo alterada!");
+                    event.habbo.whisper(Emulator.getTexts().getValue("catalogo.interacoes.textos.prefixo"));
                 }
 
                 // Websocket
@@ -70,13 +70,77 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                     PHBWebSocket.sendWSForUser(new CatalogWebsocketComposer(itembuy.getId(), itembuy.getName(), itembuy.getFullName(), itembuy.getCustomParams(), event.habbo.getHabboInfo().getId()), event.habbo);
                 }
 
+                // VIP Rank
+                if(itembuy.getInteractionType().getType() == InteractionVipRank.class){
+
+                    Integer rankId = Integer.valueOf(itembuy.getCustomParams().split(";")[0]);
+                    Integer segundosDuracao = Integer.valueOf(itembuy.getCustomParams().split(";")[1]);
+                    Integer desativarAutomaticamente = Integer.valueOf(itembuy.getCustomParams().split(";")[2]);
+                    Integer timestamp_fim = Emulator.getIntUnixTimestamp()+segundosDuracao;
+                    Integer timestamp_inicio = Emulator.getIntUnixTimestamp();
+
+                    /// Verifica se o usuário já tem vip
+                    Integer total_count = 0;
+                    try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                         PreparedStatement statement = connection.prepareStatement("SELECT COUNT(id) AS total FROM phb_hk_vips WHERE user_id = ?")) {
+                        statement.setInt(1, event.habbo.getHabboInfo().getId());
+                        try (ResultSet set = statement.executeQuery()) {
+                            if (set.next()) {
+                                total_count = set.getInt("total");
+                            }
+                        }
+                    } catch (SQLException e) {
+                        Emulator.getLogging().logSQLException(e);
+                    }
+
+                    if(event.habbo.getHabboInfo().getRank().getId() > rankId){
+                        event.habbo.alert(Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.rankmenor"));
+                        return;
+                    }
+                    else if(total_count > 0 || event.habbo.getHabboInfo().getRank().getId() == rankId){
+                        event.habbo.alert(Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.jatem"));
+                        return;
+                    } else {
+
+                        /// Insere VIP
+                        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                             PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phb_hk_vips` (`user_id`, `user_rank_antigo`, `expira_time`, `adicionado_time`, `emblema`, `observacoes`, `desativar_automaticamente`) VALUES (?, ?, ?, ?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                            pstmt.setInt(1, event.habbo.getHabboInfo().getId());
+                            pstmt.setInt(2, event.habbo.getHabboInfo().getRank().getId());
+                            pstmt.setInt(3, timestamp_fim);
+                            pstmt.setInt(4, timestamp_inicio);
+                            pstmt.setString(5, "");
+                            pstmt.setString(6, Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.db.obs"));
+                            pstmt.setString(7, desativarAutomaticamente.toString());
+                            pstmt.execute();
+
+                            /// Insere Log VIP
+                            try (Connection connection2 = Emulator.getDatabase().getDataSource().getConnection();
+                                 PreparedStatement pstmt2 = connection.prepareStatement("INSERT INTO `phb_hk_vips_logs` (`staff_id`, `user_id`, `log`, `time`) VALUES ('0', ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                                pstmt2.setInt(1, event.habbo.getHabboInfo().getId());
+                                pstmt2.setString(2, Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.logs.texto"));
+                                pstmt2.setInt(3, Emulator.getIntUnixTimestamp());
+                                pstmt2.execute();
+                            } catch (SQLException e) {
+                                Emulator.getLogging().logSQLException(e);
+                            }
+
+                            /// Dá rank ao usuário
+                            Emulator.getGameEnvironment().getHabboManager().setRank(event.habbo.getHabboInfo().getId(), rankId);
+                            return;
+                        } catch (SQLException e) {
+                            Emulator.getLogging().logSQLException(e);
+                        }
+                    }
+                }
+
                 /// Remove emblema da compra de cores.
-                if(itembuy.getInteractionType().getType() == InteractionCorPrefixo.class || itembuy.getInteractionType().getType() == InteractionCorNome.class || itembuy.getInteractionType().getType() == InteractionWebsocket.class){
+                if(itembuy.getInteractionType().getType() == InteractionCorPrefixo.class || itembuy.getInteractionType().getType() == InteractionCorNome.class || itembuy.getInteractionType().getType() == InteractionWebsocket.class || itembuy.getInteractionType().getType() == InteractionVipRank.class){
                     RemoveBadge(itembuy.getName(), event.habbo);
                 }
 
             } else {
-                LOGGER.error("Erro ao obter item comprado.");
+                LOGGER.error(Emulator.getTexts().getValue("catalogo.interacoes.erro"));
             }
         }
 
@@ -162,6 +226,74 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                 PHBWebSocket.sendWSForUser(new CatalogWebsocketComposer(habboItem.getBaseItem().getId(), habboItem.getBaseItem().getName(), habboItem.getBaseItem().getFullName(), habboItem.getBaseItem().getCustomParams(), event.habbo.getHabboInfo().getId()), event.habbo);
             }
 
+            // VIP Rank
+            if(habboItem.getBaseItem().getInteractionType().getType() == InteractionVipRank.class){
+
+                RemoveFurni(habboItem.getId(), event.habbo); /// Remove o mobi
+
+                Integer rankId = Integer.valueOf(habboItem.getBaseItem().getCustomParams().split(";")[0]);
+                Integer segundosDuracao = Integer.valueOf(habboItem.getBaseItem().getCustomParams().split(";")[1]);
+                Integer desativarAutomaticamente = Integer.valueOf(habboItem.getBaseItem().getCustomParams().split(";")[2]);
+
+                Integer timestamp_fim = Emulator.getIntUnixTimestamp()+segundosDuracao;
+                Integer timestamp_inicio = Emulator.getIntUnixTimestamp();
+
+                /// Verifica se o usuário já tem vip
+                Integer total_count = 0;
+                try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                     PreparedStatement statement = connection.prepareStatement("SELECT COUNT(id) AS total FROM phb_hk_vips WHERE user_id = ?")) {
+                    statement.setInt(1, event.habbo.getHabboInfo().getId());
+                    try (ResultSet set = statement.executeQuery()) {
+                        if (set.next()) {
+                            total_count = set.getInt("total");
+                        }
+                    }
+                } catch (SQLException e) {
+                    Emulator.getLogging().logSQLException(e);
+                }
+
+                if(event.habbo.getHabboInfo().getRank().getId() > rankId){
+                    event.habbo.alert(Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.rankmenor"));
+                    return;
+                }
+                else if(total_count > 0 || event.habbo.getHabboInfo().getRank().getId() == rankId){
+                    event.habbo.alert(Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.jatem"));
+                    return;
+                } else {
+
+                    /// Insere VIP
+                    try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                         PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phb_hk_vips` (`user_id`, `user_rank_antigo`, `expira_time`, `adicionado_time`, `emblema`, `observacoes`, `desativar_automaticamente`) VALUES (?, ?, ?, ?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                        pstmt.setInt(1, event.habbo.getHabboInfo().getId());
+                        pstmt.setInt(2, event.habbo.getHabboInfo().getRank().getId());
+                        pstmt.setInt(3, timestamp_fim);
+                        pstmt.setInt(4, timestamp_inicio);
+                        pstmt.setString(5, "");
+                        pstmt.setString(6, Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.db.obs"));
+                        pstmt.setString(7, desativarAutomaticamente.toString());
+                        pstmt.execute();
+
+                        /// Insere Log VIP
+                        try (Connection connection2 = Emulator.getDatabase().getDataSource().getConnection();
+                             PreparedStatement pstmt2 = connection.prepareStatement("INSERT INTO `phb_hk_vips_logs` (`staff_id`, `user_id`, `log`, `time`) VALUES ('0', ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                            pstmt2.setInt(1, event.habbo.getHabboInfo().getId());
+                            pstmt2.setString(2, Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.logs.texto"));
+                            pstmt2.setInt(3, Emulator.getIntUnixTimestamp());
+                            pstmt2.execute();
+                        } catch (SQLException e) {
+                            Emulator.getLogging().logSQLException(e);
+                        }
+
+                        /// Dá rank ao usuário
+                        Emulator.getGameEnvironment().getHabboManager().setRank(event.habbo.getHabboInfo().getId(), rankId);
+                        return;
+                    } catch (SQLException e) {
+                        Emulator.getLogging().logSQLException(e);
+                    }
+                }
+            }
+
+
         }
     }
 
@@ -169,18 +301,22 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
         Emulator.getThreading().run(new Runnable() {
             @Override
             public void run() {
-                String username = habbo.getHabboInfo().getUsername();
-                Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(username);
-                if (habbo != null) {
-                    HabboBadge b = habbo.getInventory().getBadgesComponent().removeBadge(badge);
-                    if (b != null) {
-                        habbo.getClient().sendResponse(new InventoryBadgesComposer(habbo));
-                        if (habbo.getHabboInfo().getCurrentRoom() != null) {
-                            habbo.getHabboInfo().getCurrentRoom().sendComposer(new UserBadgesComposer(habbo.getInventory().getBadgesComponent().getWearingBadges(), habbo.getHabboInfo().getId()).compose());
+                Integer repeat = 0;
+                while(repeat < 5) {
+                    repeat++;
+                    String username = habbo.getHabboInfo().getUsername();
+                    Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(username);
+                    if (habbo != null) {
+                        HabboBadge b = habbo.getInventory().getBadgesComponent().removeBadge(badge);
+                        if (b != null) {
+                            habbo.getClient().sendResponse(new InventoryBadgesComposer(habbo));
+                            if (habbo.getHabboInfo().getCurrentRoom() != null) {
+                                habbo.getHabboInfo().getCurrentRoom().sendComposer(new UserBadgesComposer(habbo.getInventory().getBadgesComponent().getWearingBadges(), habbo.getHabboInfo().getId()).compose());
+                            }
                         }
                     }
+                    BadgesComponent.deleteBadge(username, badge);
                 }
-                BadgesComponent.deleteBadge(username, badge);
             }});
     }
 
@@ -192,10 +328,12 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                     if (habbo != null) {
                         Emulator.getThreading().run(this).cancel(true);
                         HabboItem itemm = habbo.getInventory().getItemsComponent().getHabboItem(item);
-                        Emulator.getGameEnvironment().getItemManager().deleteItem(itemm);
-                        habbo.getInventory().getItemsComponent().removeHabboItem(itemm);
-                        habbo.getInventory().getItemsComponent().getItems().remove(item);
-                        habbo.getClient().sendResponse(new InventoryRefreshComposer());
+                        if(itemm != null) {
+                            Emulator.getGameEnvironment().getItemManager().deleteItem(itemm);
+                            habbo.getInventory().getItemsComponent().removeHabboItem(itemm);
+                            habbo.getInventory().getItemsComponent().getItems().remove(item);
+                            habbo.getClient().sendResponse(new InventoryRefreshComposer());
+                        }
                     }
                 } else {
                     Emulator.getThreading().run(this, 500);

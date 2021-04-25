@@ -449,6 +449,14 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_gerenciartv.pararemover", "Para remover um vídeo use :gerenciartv remover id");
             Emulator.getTexts().register("commands.texts.cmd_gerenciartv.removido", "O vídeo foi removido de sua playlist.");
 
+            Emulator.getTexts().register("catalogo.interacoes.textos.prefixo", "A cor do prefixo foi alterada!");
+            Emulator.getTexts().register("catalogo.interacoes.textos.nomecor", "A cor do nome foi alterada!");
+            Emulator.getTexts().register("catalogo.interacoes.textos.vip.rankmenor", "O seu rank atual é maior do que o rank que você quer comprar.");
+            Emulator.getTexts().register("catalogo.interacoes.textos.vip.jatem", "Você já tem VIP.");
+            Emulator.getTexts().register("catalogo.interacoes.textos.vip.db.obs", "Compra realizada pelo catálogo.");
+            Emulator.getTexts().register("catalogo.interacoes.textos.vip.logs.texto", "Comprou o VIP pelo catálogo.");
+            Emulator.getTexts().register("catalogo.interacoes.erro", "Erro ao obter item comprado.");
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

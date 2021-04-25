@@ -57,6 +57,13 @@
 :youtube [nome do video] - Pega o vídeo com o titulo correspondente, por meio da API v3 do Youtube. (configure sua api_key em emulator_settings).
 :roomcooldown [segundos] - Ativa o cooldown de mensagens da sala. (há uma permissão para override).
 :covid - Informações sobre o Coronavírus no Brasil, F.
+:pontopromo - Dá um ponto de promoção ao usuário.
+:giveachievement - Dá pontos de conquistas ao usuário.
+:roomrandomuser - Sorteia um usuário aleatório no quarto.
+:randomuser - Sorteia um usuário aleatório.
+:onlines - Sussurra a quantidade de onlines e o pico.
+:addvideo - Adiciona um vídeo à sua Playlist da Youtube TV.
+:gerenciartv - Gerencia os vídeos de sua playlist da Youtube TV.
 ```
 
 # Comandos divertidos
@@ -99,9 +106,12 @@ WiredEffectRemoveBadge - Remove um emblema.
 WiredEffectRemoveInventoryFurni - Remove um item do inventário.
 WiredEffectShowBubbleAlert - Exibe um alerta em bolha.
 WiredEffectToggleMoodlight - Acende ou apaga a luz do quarto.
+WiredEffectGiveUserAchievement - Dá pontos de conquista ao usuário.
+WiredEffectSetBodyRotation - Muda a rotação do usuário. (BETA)
+WiredEffectSendAlert - Envia um alerta para o usuário.
 
 Ativadores:
-WiredTriggerDuploClickDistante - Executa os efeitos quando um dos mobis selecionados é clicado duas vezes, independente da distância.
+WiredTriggerDuploClickDistante - Executa os efeitos quando um dos mobis selecionados é clicado duas vezes, independente da distância. (BETA)
 WiredTriggerHabboExitsRoom - Executa os efeitos quando um usuário sai do quarto.
 
 Condições:
@@ -160,8 +170,18 @@ Bloqueio na utilização da feira livre para quem está com tradeban.
 Sistema anti-flop de comandos, caso o comando digitado não exista, ele retorna um sussurro e não mostra o comando que você digitou. (configurável através do emulator_settings).
 Sistema de log de comandos staffs com informações do quarto.
 Sistema de logs de feira livre.
+Sistema de logs de remoção de mobis por staffs.
+Sistema de bloqueio de comando no quarto.
+Sistema de cooldown de mensagens em um quarto.
+Sistema de logs de transações do comando pay.
+A YoutubeTV está fixada, via websockets.
+Uma nova permissão para proibir usuários staffs de apagarem qualquer quarto mesmo tendo a permissão de dono do quarto.
 ```
 
+# Requisitos
+```
+MariaDB/MySQL 10.5.9+
+```
 
 # Créditos
 Contém partes de códigos dos plugins abaixo
