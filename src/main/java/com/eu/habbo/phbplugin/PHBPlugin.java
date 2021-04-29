@@ -363,6 +363,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
         /// Rank
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("phbplugin_vip", InteractionVipRank.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("phbplugin_vip_remover", InteractionVipRankRemover.class));
 
         /// Efeitos Wired
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_act_moveusertofurni_phb", WiredEffectUserWalkToFurni.class));

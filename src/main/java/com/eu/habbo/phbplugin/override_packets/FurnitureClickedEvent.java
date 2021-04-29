@@ -3,6 +3,7 @@ package com.eu.habbo.phbplugin.override_packets;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.users.HabboItem;
+import com.eu.habbo.habbohotel.wired.WiredHandler;
 import com.eu.habbo.habbohotel.wired.WiredTriggerType;
 import com.eu.habbo.messages.ICallable;
 import com.eu.habbo.messages.incoming.MessageHandler;
@@ -12,7 +13,6 @@ import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.EditarItemComposer;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.MencaoComposer;
-import com.eu.habbo.phbplugin.wireds.WiredHandler;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -22,14 +22,17 @@ import java.sql.SQLException;
 public class FurnitureClickedEvent implements ICallable
 {
     public void call(final MessageHandler messageHandler) {
+
+        final int itemId = messageHandler.packet.readInt();
+        final int state = messageHandler.packet.readInt();
+        final Room room = messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom();
+        final HabboItem item = room.getHabboItem(itemId);
+
+
         /// Furnidata
         if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey(FurniDataCommand.FURNIDATA_KEY)) {
             messageHandler.isCancelled = true;
-            final Room room = messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom();
             if (room != null) {
-                final int itemId = messageHandler.packet.readInt();
-                final int state = messageHandler.packet.readInt();
-                final HabboItem item = room.getHabboItem(itemId);
                 String message = "Item: " + item.getBaseItem().getFullName() + "\r\n" +
                         "<b>items_base table</b>\r\n" +
                         "- id: " + item.getBaseItem().getId() + "\r" +
@@ -73,11 +76,7 @@ public class FurnitureClickedEvent implements ICallable
         /// Ondeta
         if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey(OndeTaCommand.FURNIDATA_KEY)) {
             messageHandler.isCancelled = true;
-            final Room room = messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom();
             if (room != null) {
-                final int itemId = messageHandler.packet.readInt();
-                final HabboItem item = room.getHabboItem(itemId);
-
                 try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
                      PreparedStatement statement = connection.prepareStatement("SELECT page_id,item_ids,(SELECT caption FROM catalog_pages WHERE id = page_id) as pagename FROM catalog_items WHERE item_ids = ?")) {
                      statement.setInt(1, item.getBaseItem().getId());
@@ -95,7 +94,8 @@ public class FurnitureClickedEvent implements ICallable
         }
 
         /// Wired
-        WiredHandler.handle(WiredTriggerType.STATE_CHANGED_DISTANTE, messageHandler.client.getHabbo().getRoomUnit(), messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom(), null);
+        WiredHandler.handle(WiredTriggerType.STATE_CHANGED_DISTANTE, messageHandler.client.getHabbo().getRoomUnit(), room, new Object[]{this});
+
 
         /// Editar Item
         if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey("editaritem")) {

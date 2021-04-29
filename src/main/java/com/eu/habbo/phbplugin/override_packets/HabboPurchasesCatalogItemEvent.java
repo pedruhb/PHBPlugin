@@ -134,8 +134,64 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                     }
                 }
 
-                /// Remove emblema da compra de cores.
-                if(itembuy.getInteractionType().getType() == InteractionCorPrefixo.class || itembuy.getInteractionType().getType() == InteractionCorNome.class || itembuy.getInteractionType().getType() == InteractionWebsocket.class || itembuy.getInteractionType().getType() == InteractionVipRank.class){
+                // VIP Rank Remover
+                if(itembuy.getInteractionType().getType() == InteractionVipRankRemover.class){
+
+                    /// Verifica se o usuário já tem vip
+                    Integer total_count = 0;
+                    Integer rank_antigo = 0;
+                    String emblema = "";
+
+                    try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                         PreparedStatement statement = connection.prepareStatement("SELECT *, COUNT(id) AS total FROM phb_hk_vips WHERE user_id = ?")) {
+                        statement.setInt(1, event.habbo.getHabboInfo().getId());
+                        try (ResultSet set = statement.executeQuery()) {
+                            if (set.next()) {
+                                total_count = set.getInt("total");
+                                rank_antigo = set.getInt("user_rank_antigo");
+                                emblema = set.getString("emblema");
+                            }
+                        }
+                    } catch (SQLException e) {
+                        Emulator.getLogging().logSQLException(e);
+                    }
+                     if(total_count != 1){
+                        event.habbo.alert(Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.naotem"));
+                        return;
+                    } else {
+                         /// Remove da tabela de VIP's
+                         try (Connection connection2 = Emulator.getDatabase().getDataSource().getConnection();
+                              PreparedStatement pstmt2 = connection2.prepareStatement("DELETE FROM `phb_hk_vips_logs` WHERE `user_id` = ?;", Statement.RETURN_GENERATED_KEYS)) {
+                             pstmt2.setInt(1, event.habbo.getHabboInfo().getId());
+                             pstmt2.execute();
+                         } catch (SQLException e) {
+                             Emulator.getLogging().logSQLException(e);
+                         }
+                         /// Insere Log VIP
+                         try (Connection connection2 = Emulator.getDatabase().getDataSource().getConnection();
+                                 PreparedStatement pstmt2 = connection2.prepareStatement("INSERT INTO `phb_hk_vips_logs` (`staff_id`, `user_id`, `log`, `time`) VALUES ('0', ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                                pstmt2.setInt(1, event.habbo.getHabboInfo().getId());
+                                pstmt2.setString(2, Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.remover.logs.texto"));
+                                pstmt2.setInt(3, Emulator.getIntUnixTimestamp());
+                                pstmt2.execute();
+                            } catch (SQLException e) {
+                                Emulator.getLogging().logSQLException(e);
+                            }
+                            /// Dá rank antigo ao usuário
+                            Emulator.getGameEnvironment().getHabboManager().setRank(event.habbo.getHabboInfo().getId(), rank_antigo);
+
+                            /// Remove emblema
+                            if(emblema != "" && emblema != null){
+                                RemoveBadge(emblema, event.habbo);
+                            }
+                            return;
+                    }
+                }
+
+                /// Remove emblema.
+                if(itembuy.getInteractionType().getType() == InteractionCorPrefixo.class || itembuy.getInteractionType().getType() == InteractionCorNome.class ||
+                        itembuy.getInteractionType().getType() == InteractionWebsocket.class || itembuy.getInteractionType().getType() == InteractionVipRank.class ||
+                        itembuy.getInteractionType().getType() == InteractionVipRankRemover.class){
                     RemoveBadge(itembuy.getName(), event.habbo);
                 }
 
@@ -256,6 +312,7 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                     event.habbo.alert(Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.rankmenor"));
                     return;
                 }
+
                 else if(total_count > 0 || event.habbo.getHabboInfo().getRank().getId() == rankId){
                     event.habbo.alert(Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.jatem"));
                     return;
@@ -293,6 +350,61 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                 }
             }
 
+            // VIP Rank Remover
+            if(habboItem.getBaseItem().getInteractionType().getType() == InteractionVipRankRemover.class){
+
+                RemoveFurni(habboItem.getId(), event.habbo); /// Remove o mobi
+
+                /// Verifica se o usuário já tem vip
+                Integer total_count = 0;
+                Integer rank_antigo = 0;
+                String emblema = "";
+
+                try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                     PreparedStatement statement = connection.prepareStatement("SELECT *, COUNT(id) AS total FROM phb_hk_vips WHERE user_id = ?")) {
+                    statement.setInt(1, event.habbo.getHabboInfo().getId());
+                    try (ResultSet set = statement.executeQuery()) {
+                        if (set.next()) {
+                            total_count = set.getInt("total");
+                            rank_antigo = set.getInt("user_rank_antigo");
+                            emblema = set.getString("emblema");
+                        }
+                    }
+                } catch (SQLException e) {
+                    Emulator.getLogging().logSQLException(e);
+                }
+                if(total_count != 1){
+                    event.habbo.alert(Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.naotem"));
+                    return;
+                } else {
+                    /// Remove da tabela de VIP's
+                    try (Connection connection2 = Emulator.getDatabase().getDataSource().getConnection();
+                         PreparedStatement pstmt2 = connection2.prepareStatement("DELETE FROM `phb_hk_vips_logs` WHERE `user_id` = ?;", Statement.RETURN_GENERATED_KEYS)) {
+                        pstmt2.setInt(1, event.habbo.getHabboInfo().getId());
+                        pstmt2.execute();
+                    } catch (SQLException e) {
+                        Emulator.getLogging().logSQLException(e);
+                    }
+                    /// Insere Log VIP
+                    try (Connection connection2 = Emulator.getDatabase().getDataSource().getConnection();
+                         PreparedStatement pstmt2 = connection2.prepareStatement("INSERT INTO `phb_hk_vips_logs` (`staff_id`, `user_id`, `log`, `time`) VALUES ('0', ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                        pstmt2.setInt(1, event.habbo.getHabboInfo().getId());
+                        pstmt2.setString(2, Emulator.getTexts().getValue("catalogo.interacoes.textos.vip.remover.logs.texto"));
+                        pstmt2.setInt(3, Emulator.getIntUnixTimestamp());
+                        pstmt2.execute();
+                    } catch (SQLException e) {
+                        Emulator.getLogging().logSQLException(e);
+                    }
+                    /// Dá rank antigo ao usuário
+                    Emulator.getGameEnvironment().getHabboManager().setRank(event.habbo.getHabboInfo().getId(), rank_antigo);
+
+                    /// Remove emblema
+                    if(emblema != "" && emblema != null){
+                        RemoveBadge(emblema, event.habbo);
+                    }
+                    return;
+                }
+            }
 
         }
     }

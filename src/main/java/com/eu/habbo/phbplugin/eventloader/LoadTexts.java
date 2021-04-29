@@ -456,6 +456,9 @@ public class LoadTexts {
             Emulator.getTexts().register("catalogo.interacoes.textos.vip.db.obs", "Compra realizada pelo catálogo.");
             Emulator.getTexts().register("catalogo.interacoes.textos.vip.logs.texto", "Comprou o VIP pelo catálogo.");
             Emulator.getTexts().register("catalogo.interacoes.erro", "Erro ao obter item comprado.");
+            Emulator.getTexts().register("catalogo.interacoes.textos.vip.naotem", "Você não é VIP.");
+            Emulator.getTexts().register("catalogo.interacoes.textos.vip.remover.logs.texto", "Cancelou o VIP pelo catálogo.");
+
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
