@@ -98,6 +98,7 @@ public class LoadPlayerCommands {
             Emulator.getRconServer().addRCONMessage("desligar", (Class) DesligarEmuladorCommand.class);
             Emulator.getRconServer().addRCONMessage("reiniciar", (Class) ReiniciarEmuladorCommand.class);
             Emulator.getRconServer().addRCONMessage("serverinfo", (Class) ObtemInformacoesCommand.class);
+            Emulator.getRconServer().addRCONMessage("cataltd", (Class) com.eu.habbo.phbplugin.rconcommands.CataLTDCommand.class);
 
 
         } catch (Exception ex) {
