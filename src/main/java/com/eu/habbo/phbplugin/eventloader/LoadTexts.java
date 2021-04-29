@@ -328,14 +328,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_youtube.apikey_error", "A API do YouTube não foi configurada, configure em emulator_settings.");
             Emulator.getTexts().register("commands.texts.cmd_youtube.error", "Você não digitou o nome do vídeo que gostaria de reproduzir.");
             Emulator.getTexts().register("commands.texts.cmd_youtube.success", "Reproduzindo o vídeo %title% no quarto.");
-            Emulator.getTexts().register("commands.keys.cmd_covid", "covid;coronavirus");
-            Emulator.getTexts().register("commands.description.cmd_covid", ":covid");
-            Emulator.getTexts().register("commands.texts.cmd_covid.api_error", "Houve um erro com a API, tente novamente mais tarde.");
-            Emulator.getTexts().register("commands.texts.cmd_covid.title", "Boletim Coronavírus Brasil");
-            Emulator.getTexts().register("commands.texts.cmd_covid.casos", "Casos confirmados: %valor%");
-            Emulator.getTexts().register("commands.texts.cmd_covid.recuperados", "Casos Recuperados: %valor%");
-            Emulator.getTexts().register("commands.texts.cmd_covid.mortes", "Mortes confirmadas: %valor%");
-            Emulator.getTexts().register("commands.texts.cmd_covid.fim", "#FiqueEmCasa");
+
             /// SexCommand
             Emulator.getTexts().register("fun.cmd_sexo.keys", "sexo;transar;sex");
             Emulator.getTexts().register("commands.description.cmd_sexo", ":sexo <user> Faz sexo com um usuário");

@@ -52,6 +52,7 @@ com\eu\habbo\phbplugin\commands\OpenRoomCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectFreezeUserEffect$JsonData.class
 com\eu\habbo\phbplugin\commands\EmptyInventoryPHBCommand$1.class
 com\eu\habbo\phbplugin\rconcommands\CataLTDCommand$JsonRecebido.class
+com\eu\habbo\phbplugin\interactiontypes\InteractionVipRankRemover.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectShowBubbleAlert$1.class
 com\eu\habbo\phbplugin\interactiontypes\InteractionCorNome.class
 com\eu\habbo\phbplugin\override_packets\incoming\marketplace\OverrideBuyItemEvent.class
