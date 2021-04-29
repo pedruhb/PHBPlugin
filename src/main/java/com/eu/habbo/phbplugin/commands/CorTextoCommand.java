@@ -20,25 +20,25 @@ public class CorTextoCommand extends Command
         boolean result = false;
         boolean finished = false;
         if (strings.length < 2) {
-            gameClient.getHabbo().whisper("Você deve digitar :cortexto cor");
-            gameClient.getHabbo().whisper("Escolha entre as cores: preto, verde, vermelho, azul, ciano ou roxo.");
+            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_cortexto.erro"));
+            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_cortexto.exemplos"));
         } else {
-            String Cor = strings[1].toLowerCase();
+            String Cor = strings[1];
             String CorCodigo = "";
-            if (Cor.equals("preto") || Cor.equals("off") || Cor.equals("black")) {
+            if (Cor.equalsIgnoreCase(Emulator.getTexts().getValue("phbplugin.generico.preto")) || Cor.equalsIgnoreCase("off") || Cor.equalsIgnoreCase("black")) {
                 CorCodigo = "black";
-            } else if (Cor.equals("verde") || Cor.equals("green")) {
+            } else if (Cor.equalsIgnoreCase(Emulator.getTexts().getValue("phbplugin.generico.verde")) || Cor.equals("green")) {
                 CorCodigo = "green";
-            } else if (Cor.equals("vermelho") || Cor.equals("red")) {
+            } else if (Cor.equalsIgnoreCase(Emulator.getTexts().getValue("phbplugin.generico.vermelho")) || Cor.equals("red")) {
                 CorCodigo = "red";
-            } else if (Cor.equals("azul") || Cor.equals("blue")) {
+            } else if (Cor.equalsIgnoreCase(Emulator.getTexts().getValue("phbplugin.generico.azul")) || Cor.equals("blue")) {
                 CorCodigo = "blue";
-            } else if (Cor.equals("ciano") || Cor.equals("cyan")) {
+            } else if (Cor.equalsIgnoreCase(Emulator.getTexts().getValue("phbplugin.generico.ciano")) || Cor.equals("cyan")) {
                 CorCodigo = "cyan";
-            } else if (Cor.equals("roxo") || Cor.equals("purple")) {
+            } else if (Cor.equalsIgnoreCase(Emulator.getTexts().getValue("phbplugin.generico.roxo")) || Cor.equals("purple")) {
                 CorCodigo = "purple";
             } else {
-                gameClient.getHabbo().whisper("Escolha entre as cores: preto, verde, vermelho, azul, ciano ou roxo.");
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_cortexto.cores"));
                 finished = true;
             }
             if (!finished) {
@@ -51,7 +51,7 @@ public class CorTextoCommand extends Command
                 } catch (SQLException e) {
                     Emulator.getLogging().logSQLException(e);
                 }
-                gameClient.getHabbo().whisper("Cor alterada!");
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_cortexto.ok"));
                 result = true;
             }
         }

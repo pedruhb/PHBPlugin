@@ -10,7 +10,7 @@ public class PHBPluginCommand extends Command {
     public boolean handle(GameClient gameClient, String[] params) {
         String message = "<b>PHBPlugin "+PHBPlugin.INSTANCE.PHBPluginVersion+"</b>\r\n";
         message += "\r" +
-                "Obrigado por usar o PHBPlugin. \r" +
+                "Thank you for using PHBPlugin\n. \r" +
                 "    - WhatsApp:  +55 21 99814-9241" + "\r" +
                 "    - Email:  pedrohenriquebottoni@gmail.com" + "\r" +
                 "    - Discord:  PedroHB#9569" + "\r" +

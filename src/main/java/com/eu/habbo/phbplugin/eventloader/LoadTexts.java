@@ -72,10 +72,16 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_prefixo.maxlengtherror", "O prefixo deve ter no máximo 11 caracteres.");
             Emulator.getTexts().register("commands.text.cmd_prefixo.adminprefix", "Seu prefixo não pode ser administrativo.");
             Emulator.getTexts().register("commands.text.cmd_prefixo.ok", "Prefixo alterado!");
-            Emulator.getTexts().register("fun.cmd_prefixocor.keys", "prefixocor");
+            Emulator.getTexts().register("fun.cmd_prefixocor.keys", "prefixocor;corprefixo");
             Emulator.getTexts().register("commands.description.cmd_prefixocor", ":prefixocor [cor]");
-            Emulator.getTexts().register("fun.cmd_nomecor.keys", "nomecor");
+            Emulator.getTexts().register("phbplugin.cmd_prefixocor.example", "Você deve digitar :prefixocor cor");
+            Emulator.getTexts().register("phbplugin.cmd_prefixocor.cores", "Escolha entre as cores: preto, verde, vermelho, amarelo, azul, marrom ou roxo, rainbow ou aleatorio. Você também pode ver mais cores na loja.");
+            Emulator.getTexts().register("phbplugin.cmd_prefixocor.sucesso", "Cor alterada!");
+            Emulator.getTexts().register("phbplugin.cmd_nomecor.sucesso", "Cor alterada!");
+            Emulator.getTexts().register("fun.cmd_nomecor.keys", "nomecor;cornome");
             Emulator.getTexts().register("commands.description.cmd_nomecor", ":nomecor [cor]");
+            Emulator.getTexts().register("phbplugin.cmd_nomecor.example", "Você deve digitar :cornome cor");
+            Emulator.getTexts().register("phbplugin.cmd_nomecor.cores", "Escolha entre as cores: preto, verde, vermelho, amarelo, azul, marrom ou roxo, rainbow ou aleatorio. Você também pode ver mais cores na loja.");
             Emulator.getTexts().register("fun.cmd_loteriacomprar.keys", "loteriacomprar");
             Emulator.getTexts().register("commands.description.cmd_loteriacomprar", ":loteriacomprar Compra um bilhete da loteria");
             Emulator.getTexts().register("commands.text.cmd_loteriacomprar.errorcredits", "Você não tem diamantes necessários para comprar um bilhete, a loteria custa %valor% diamantes!");
@@ -167,6 +173,10 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_coloradd", ":coloradd comando de assistência para daltônicos.");
             Emulator.getTexts().register("commands.keys.cmd_cortexto", "cortexto;textocor");
             Emulator.getTexts().register("commands.description.cmd_cortexto", ":cortexto muda a cor da sua fala.");
+            Emulator.getTexts().register("commands.texts.cmd_cortexto.erro", "Você deve digitar :cortexto cor");
+            Emulator.getTexts().register("commands.texts.cmd_cortexto.exemplos", "Escolha entre as cores: preto, verde, vermelho, azul, ciano ou roxo.");
+            Emulator.getTexts().register("commands.texts.cmd_cortexto.cores", "Escolha entre as cores: preto, verde, vermelho, azul, ciano ou roxo.");
+            Emulator.getTexts().register("commands.texts.cmd_cortexto.ok", "Cor alterada!");
             Emulator.getTexts().register("phbplugin.wireds.givebadge.error", "Um wired tentou te dar um emblema, porém você já possui.");
             Emulator.getTexts().register("phbplugin.wireds.givebadge.success", "Um wired te deu um emblema!");
             Emulator.getTexts().register("phbplugin.wireds.givefurni.error", "O item %itemid% não existe!");
@@ -409,6 +419,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_pontopromo.usererror", "O usuário não existe!");
             Emulator.getTexts().register("commands.texts.cmd_pontopromo.autopremio", "Você não pode se premiar.");
             Emulator.getTexts().register("commands.texts.cmd_pontopromo.params", "Você deve especificar um usuário.");
+            Emulator.getTexts().register("commands.texts.cmd_pontopromo.whisper", "Você premiou o usuário %username%.");
             Emulator.getTexts().register("commands.keys.cmd_giveachievement", "giveachievement;giveconquistas");
             Emulator.getTexts().register("commands.description.cmd_giveachievement", ":giveachievement");
             Emulator.getTexts().register("commands.error.cmd_giveachievement.invalid_amount", "O valor é inválido.");
@@ -453,6 +464,17 @@ public class LoadTexts {
             Emulator.getTexts().register("catalogo.interacoes.textos.vip.remover.logs.texto", "Cancelou o VIP pelo catálogo.");
 
 
+            /// Nome de cores cornome e prefixo
+            Emulator.getTexts().register("phbplugin.generico.preto", "preto");
+            Emulator.getTexts().register("phbplugin.generico.verde", "verde");
+            Emulator.getTexts().register("phbplugin.generico.vermelho", "vermelho");
+            Emulator.getTexts().register("phbplugin.generico.amarelo", "amarelo");
+            Emulator.getTexts().register("phbplugin.generico.azul", "azul");
+            Emulator.getTexts().register("phbplugin.generico.ciano", "ciano");
+            Emulator.getTexts().register("phbplugin.generico.marrom", "marrom");
+            Emulator.getTexts().register("phbplugin.generico.roxo", "roxo");
+            Emulator.getTexts().register("phbplugin.generico.rainbow", "rainbow");
+            Emulator.getTexts().register("phbplugin.generico.aleatorio", "aleatorio");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }
