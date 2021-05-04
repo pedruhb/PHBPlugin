@@ -42,7 +42,7 @@ public class BuyRoomCommand extends Command {
             } else if (strings.length == 2 && strings[1].equalsIgnoreCase(Emulator.getTexts().getValue("phbplugin.rosie.sellroom.confirmkey"))) {
                 Habbo owner = Emulator.getGameEnvironment().getHabboManager().getHabbo(room.getOwnerId());
 
-                if(!owner.getHabboStats().allowTrade()){
+                if(!owner.getHabboStats().allowTrade() && owner.getHabboStats() != null){
                     gameClient.getHabbo().whisper(Emulator.getTexts().getValue("phbplugin.rosie.owner.tradebanned"));
                     return false;
                 }

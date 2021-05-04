@@ -359,7 +359,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("televisao", InteractionAlternativeYoutubeTV.class));
 
         /// Websocket
-        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("websocket", InteractionWebsocket.class));/// Websocket
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("websocket", InteractionWebsocket.class));
 
         /// Rank
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("phbplugin_vip", InteractionVipRank.class));
@@ -423,7 +423,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habboownsbadge", WiredConditionHabboOwnsBadge.class));
 
         /// Ativadores Wired
-        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_duplocliquenomobi", WiredTriggerDuploClickDistante.class));
+        //Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_duplocliquenomobi", WiredTriggerDuploClickDistante.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_habbosaidoquarto", WiredTriggerHabboExitsRoom.class));
 
         /// Botem

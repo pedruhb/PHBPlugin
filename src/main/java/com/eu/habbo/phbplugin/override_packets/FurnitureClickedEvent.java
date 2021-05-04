@@ -28,7 +28,6 @@ public class FurnitureClickedEvent implements ICallable
         final Room room = messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom();
         final HabboItem item = room.getHabboItem(itemId);
 
-
         /// Furnidata
         if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey(FurniDataCommand.FURNIDATA_KEY)) {
             messageHandler.isCancelled = true;
@@ -100,10 +99,7 @@ public class FurnitureClickedEvent implements ICallable
         /// Editar Item
         if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey("editaritem")) {
             messageHandler.isCancelled = true;
-            final Room room = messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom();
             if (room != null) {
-                final int itemId = messageHandler.packet.readInt();
-                final HabboItem item = room.getHabboItem(itemId);
                 try {
                     PHBWebSocket.sendWSForUser(new EditarItemComposer(item.getBaseItem().getId()), messageHandler.client.getHabbo());
                 } catch (InterruptedException e) {
