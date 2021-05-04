@@ -183,6 +183,14 @@ Uma nova permissão para proibir usuários staffs de apagarem qualquer quarto me
 MariaDB/MySQL 10.5.9+
 ```
 
+# Compilando
+``` 
+Para compilar esse plugin, você deve usar a IDE IntelLij.
+O seu emulador precisa ter o código do arquivo WiredTriggerType.java alterado para que você consiga compilar.
+Baixe o código fonte do arcturus mais recente, substitua o arquivo WiredTriggerType.java pelo arquivo que está na pasta "Arquivos Hotel".
+Compile ele e instale, use ele em seu hotel para que os Wireds Ativadores funcionem.
+```
+
 # Créditos
 Contém partes de códigos dos plugins abaixo
 
