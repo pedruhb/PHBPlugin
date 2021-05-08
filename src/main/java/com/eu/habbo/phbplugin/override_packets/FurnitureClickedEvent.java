@@ -93,7 +93,7 @@ public class FurnitureClickedEvent implements ICallable
         }
 
         /// Wired
-        WiredHandler.handle(WiredTriggerType.STATE_CHANGED_DISTANTE, messageHandler.client.getHabbo().getRoomUnit(), room, new Object[]{this});
+       /// WiredHandler.handle(WiredTriggerType.STATE_CHANGED_DISTANTE, messageHandler.client.getHabbo().getRoomUnit(), room, new Object[]{this});
 
 
         /// Editar Item
