@@ -82,7 +82,7 @@ public class SistemaMencao  {
                         if(user.getOnline() == 0)
                             continue;
 
-                        Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(para);
+                        Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(user.getUsername());
                         if(habbo == null)
                             continue;
 
