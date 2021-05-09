@@ -30,7 +30,7 @@ public class RollDiceCommand extends Command
         }
         for (RoomTile tile : gameClient.getHabbo().getHabboInfo().getCurrentRoom().getLayout().getTilesAround(gameClient.getHabbo().getRoomUnit().getCurrentLocation())) {
             for (localTObjectHashIterator = gameClient.getHabbo().getHabboInfo().getCurrentRoom().getItemsAt(tile).iterator(); localTObjectHashIterator.hasNext();) {
-                HabboItem item = (HabboItem)localTObjectHashIterator.next();
+                HabboItem item = localTObjectHashIterator.next();
                 if (((item instanceof InteractionDice)) && ((max == 0) || (count < max))) {
                     item.onClick(gameClient, gameClient.getHabbo().getHabboInfo().getCurrentRoom(), new Object[0]);
                     count++;

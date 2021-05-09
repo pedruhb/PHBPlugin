@@ -7,8 +7,8 @@ import java.util.Map;
 public class RoomCacheManager {
 
     private static RoomCacheManager instance;
-    private static Object monitor = new Object();
-    private Map<String, Object> cache = Collections.synchronizedMap(new HashMap<String, Object>());
+    private static final Object monitor = new Object();
+    private final Map<String, Object> cache = Collections.synchronizedMap(new HashMap<String, Object>());
 
     private RoomCacheManager() {
     }

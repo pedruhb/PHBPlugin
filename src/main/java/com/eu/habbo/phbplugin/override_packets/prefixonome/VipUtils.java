@@ -35,7 +35,7 @@ import java.util.NoSuchElementException;
 
 public class VipUtils
 {
-    private Room room;
+    private final Room room;
 
     VipUtils(final Room room) {
         this.room = room;

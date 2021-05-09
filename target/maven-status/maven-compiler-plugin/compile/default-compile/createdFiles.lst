@@ -64,6 +64,7 @@ com\eu\habbo\phbplugin\websockets\incoming\common\PongEvent$JSONPongEvent.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\EntryRoomComposer.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionNotHabboOwnsBadge.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectSendUserVideoImage$1.class
+com\eu\habbo\phbplugin\websockets\clients\WebSocketClient.class
 com\eu\habbo\phbplugin\utils\RoomCacheManager.class
 com\eu\habbo\phbplugin\commands\AfkCommand.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboHasDiamonds.class
@@ -122,7 +123,6 @@ com\eu\habbo\phbplugin\commands\UserInfoCommand$1.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectRemoveBadge.class
 com\eu\habbo\phbplugin\websockets\incoming\common\SSOTicketEvent$JSONSSOTicketEvent.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideRoomPickupItemEvent.class
-com\eu\habbo\phbplugin\wireds\ativadores\WiredTriggerDuploClickDistante.class
 com\eu\habbo\phbplugin\commands\MudarDonoDoQuartoCommand.class
 com\eu\habbo\phbplugin\commands\RoomImageSocketCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserDance$JsonData.class
@@ -141,7 +141,6 @@ com\eu\habbo\phbplugin\websockets\outgoing\common\PingComposer.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveRespects$1.class
 com\eu\habbo\phbplugin\commands\AmarrarCommand.class
 com\eu\habbo\phbplugin\eventloader\LoadTexts.class
-com\eu\habbo\phbplugin\wireds\ativadores\WiredTriggerDuploClickDistante$JsonData.class
 com\eu\habbo\phbplugin\websockets\incoming\common\SexCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserAchievement$JsonData.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\EditarItemComposer.class
@@ -227,6 +226,7 @@ com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectRollerSpeed.class
 com\eu\habbo\phbplugin\websockets\incoming\common\SSOTicketEvent.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserDuckets.class
 com\eu\habbo\phbplugin\eventloader\LoadPlayerCommands.class
+com\eu\habbo\phbplugin\override_packets\FurnitureClickedEvent.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\ImageComposer.class
 com\eu\habbo\phbplugin\commands\FlagUserCommand.class
 com\eu\habbo\phbplugin\websockets\incoming\common\EmpurrarCommand$JSONEmpurrarCommand.class

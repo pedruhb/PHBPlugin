@@ -35,7 +35,6 @@ import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.*;
 import com.eu.habbo.phbplugin.wireds.WiredHandler;
-import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerDuploClickDistante;
 import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerHabboExitsRoom;
 import com.eu.habbo.phbplugin.wireds.condicoes.*;
 import com.eu.habbo.phbplugin.wireds.efeitos.*;
@@ -70,7 +69,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     public static PHBPlugin INSTANCE = null;
     private static final Logger LOGGER = LoggerFactory.getLogger(PHBPlugin.class);
 
-    public String PHBPluginVersion = "1.3";
+    public String PHBPluginVersion = "1.4";
 
     public Integer UsersPeak = 0;
     public Integer UsersPeakLastInsert = 0;
@@ -81,17 +80,12 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     public void onEnable() {
         INSTANCE = this;
         Emulator.getPluginManager().registerEvents(this, this);
-        Emulator.getPluginManager().registerEvents(this.INSTANCE, new HabboPurchasesCatalogItemEvent());
-        Emulator.getPluginManager().registerEvents(this.INSTANCE, new RoomLoaded());
+        Emulator.getPluginManager().registerEvents(INSTANCE, new HabboPurchasesCatalogItemEvent());
+        Emulator.getPluginManager().registerEvents(INSTANCE, new RoomLoaded());
 
         if (Emulator.isReady) {
             checkDatabase();
             checkPluginDB();
-
-            /// Furnidata command
-            final ICallable callable1 = (ICallable)new FurnitureClickedEvent();
-            Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(99), callable1);
-            Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(210), callable1);
         }
     }
 
@@ -162,7 +156,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     @EventHandler
     public void RoomLoadedEvent(RoomLoadedEvent e){
-        /// Room Cooldown - Armazena cooldown em cachê ao carregar sala.
         Integer roomid = e.room.getId();
         try ( Connection connection = Emulator.getDatabase().getDataSource().getConnection();
               PreparedStatement statement = connection.prepareStatement("SELECT phbplugin_cooldown FROM rooms WHERE id = ?")) {
@@ -175,7 +168,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         } catch (SQLException error) {
             LOGGER.error(error.toString());
         }
-        ///
     }
 
     @EventHandler
@@ -201,11 +193,8 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             for (Habbo habbo : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().values()) {
                 if (habbo.getHabboInfo().getRank().getId() < Emulator.getConfig().getInt("phbplugin.wordfilter.alert.minrank"))
                     continue;
-                try {
-                    PHBWebSocket.sendWSForUser(enviar, habbo);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
+
+                PHBWebSocket.sendWSForUser(enviar, habbo);
             }
         }
     }
@@ -223,7 +212,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         IncomingReplaces();
         LOGGER.info("[PHB Plugin] - O plugin foi iniciado!");
 
-        /// Furnidata command
+        // Furnidata command
         final ICallable callable1 = (ICallable)new FurnitureClickedEvent();
         Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(99), callable1);
         Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(210), callable1);
@@ -492,11 +481,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             event.habbo.getHabboStats().cache.put("habboair", "false");
         }
 
-        try {
-            PHBWebSocket.sendWSForUser(new SessionDataComposer(event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getUsername(), event.habbo.getHabboInfo().getCredits(), event.habbo.getHabboInfo().getLook()), event.habbo);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        PHBWebSocket.sendWSForUser(new SessionDataComposer(event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getUsername(), event.habbo.getHabboInfo().getCredits(), event.habbo.getHabboInfo().getLook()), event.habbo);
 
         /// Carrega variáveis em cachê
        try ( Connection connection = Emulator.getDatabase().getDataSource().getConnection();

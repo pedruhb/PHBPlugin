@@ -13,7 +13,7 @@ public class CholaMaisCommand extends Command {
 
     @Override
     public boolean handle(GameClient gameClient, String[] params) throws Exception {
-        String videosId[] = {"peA6xbaBMBk","sAVzp24d-w8", "iqhJWX72Y5U"};
+        String[] videosId = {"peA6xbaBMBk","sAVzp24d-w8", "iqhJWX72Y5U"};
         int randomIndex = (int)(Math.random()*videosId.length);
         String randomElement = videosId[randomIndex];
         PHBWebSocket.sendWSForUser(new VideoComposer("youtube", randomElement), gameClient.getHabbo());

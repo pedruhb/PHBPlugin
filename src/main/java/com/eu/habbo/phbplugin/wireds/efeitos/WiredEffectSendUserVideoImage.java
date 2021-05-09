@@ -138,19 +138,12 @@ public class WiredEffectSendUserVideoImage extends InteractionWiredEffect {
                         enviar = new VideoComposer("xvideos", VideoXVID);
                     }
 
+
                         if (enviar != null) {
-                            try {
-                                PHBWebSocket.sendWSForUser(enviar, habbo);
-                            } catch (InterruptedException e) {
-                                habbo.whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.error"));
-                            }
+                            PHBWebSocket.sendWSForUser(enviar, habbo);
                         } else {
                             if(videolink.contains("png") || videolink.contains("gif") || videolink.contains("jpg")){
-                                try {
-                                    PHBWebSocket.sendWSForUser(new ImageComposer(videolink),habbo);
-                                } catch (InterruptedException e) {
-                                    habbo.whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.error"));
-                                }
+                                PHBWebSocket.sendWSForUser(new ImageComposer(videolink),habbo);
                             }
                             else
                             habbo.whisper(Emulator.getTexts().getValue("commands.description.cmd_roomvideo.error"));

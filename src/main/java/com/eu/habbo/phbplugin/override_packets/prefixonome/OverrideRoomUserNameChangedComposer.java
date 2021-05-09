@@ -9,7 +9,7 @@ import java.util.Random;
 
 public class OverrideRoomUserNameChangedComposer extends MessageComposer {
     private final Habbo habbo;
-    private boolean includeChanges;
+    private final boolean includeChanges;
     private final String name;
 
     public OverrideRoomUserNameChangedComposer(final Habbo habbo) {

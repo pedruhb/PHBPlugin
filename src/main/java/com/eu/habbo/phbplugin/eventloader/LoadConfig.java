@@ -35,12 +35,10 @@ public class LoadConfig {
             Emulator.getConfig().register("commands.cooldown.time.lay", "5");
             Emulator.getConfig().register("commands.cooldown.time.sit", "5");
             Emulator.getConfig().register("commands.coloradd.imagelink", "https://i.imgur.com/8XdXPZ8.png");
-            Emulator.getConfig().register("phbplugin.mencao.staff.minrank", "10");
-            Emulator.getConfig().register("phbplugin.mencao.everyone.minrank", "10");
             Emulator.getConfig().register("phbplugin.eventalert.fecharquarto.tempo", "12");
             Emulator.getConfig().register("phbplugin.eventalert.abrirquarto.enabled", "1");
             Emulator.getConfig().register("phbplugin.eventalert.fecharquarto.enabled", "1");
-            Emulator.getConfig().register("phbplugin.habboair.alertaincompativel.enabled", "1");
+            Emulator.getConfig().register("phbplugin.habboair.alertaincompativel.enabled", "0");
             Emulator.getConfig().register("phbplugin.habboair.prefixsso", "SSO");
             Emulator.getConfig().register("phbplugin.comprasltd.alert.enabled", "1");
             Emulator.getConfig().register("phbplugin.peak.enabled", "1");

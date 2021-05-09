@@ -26,7 +26,7 @@ public class OverrideUserProfileComposer extends MessageComposer {
 
     private final HabboInfo habboInfo;
     private Habbo habbo;
-    private GameClient viewer;
+    private final GameClient viewer;
 
     public OverrideUserProfileComposer(HabboInfo habboInfo, GameClient viewer) {
         this.habboInfo = habboInfo;

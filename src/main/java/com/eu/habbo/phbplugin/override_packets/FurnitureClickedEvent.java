@@ -21,15 +21,15 @@ import java.sql.SQLException;
 
 public class FurnitureClickedEvent implements ICallable
 {
+
     public void call(final MessageHandler messageHandler) {
 
-        final int itemId = messageHandler.packet.readInt();
-        final int state = messageHandler.packet.readInt();
-        final Room room = messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom();
-        final HabboItem item = room.getHabboItem(itemId);
-
         /// Furnidata
-        if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey(FurniDataCommand.FURNIDATA_KEY)) {
+        if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey("furnidata_cmd")) {
+            final int itemId = messageHandler.packet.readInt();
+            final int state = messageHandler.packet.readInt();
+            final Room room = messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom();
+            final HabboItem item = room.getHabboItem(itemId);
             messageHandler.isCancelled = true;
             if (room != null) {
                 String message = "Item: " + item.getBaseItem().getFullName() + "\r\n" +
@@ -63,17 +63,15 @@ public class FurnitureClickedEvent implements ICallable
                 message = message + "\r\n<b>items/room</b>\r\n- item id: " + item.getId() + "\r- user id: " + item.getUserId() + "\r- x:  " + item.getX() + "\r- y:  " + item.getY() + "\r- z:  " + item.getZ() + "\r- State:  " + state + "\r";
                 messageHandler.client.getHabbo().alert(message);
 
-                OutgoingWebMessage enviar = new MencaoComposer("Item: " + item.getBaseItem().getFullName() + "\r\nBaseId: "+item.getBaseItem().getId(),":furnidata",0);
-                try {
-                    PHBWebSocket.sendWSForUser(enviar,messageHandler.client.getHabbo());
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
+                PHBWebSocket.sendWSForUser(new MencaoComposer("Item: " + item.getBaseItem().getFullName() + "\r\nBaseId: "+item.getBaseItem().getId(),":furnidata",0),messageHandler.client.getHabbo());
             }
         }
 
         /// Ondeta
-        if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey(OndeTaCommand.FURNIDATA_KEY)) {
+        if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey("ondeta_cmd")) {
+            final int itemId = messageHandler.packet.readInt();
+            final Room room = messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom();
+            final HabboItem item = room.getHabboItem(itemId);
             messageHandler.isCancelled = true;
             if (room != null) {
                 try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
@@ -92,22 +90,21 @@ public class FurnitureClickedEvent implements ICallable
             }
         }
 
-        /// Wired
-       /// WiredHandler.handle(WiredTriggerType.STATE_CHANGED_DISTANTE, messageHandler.client.getHabbo().getRoomUnit(), room, new Object[]{this});
-
-
         /// Editar Item
         if (messageHandler.client.getHabbo().getHabboStats().cache.containsKey("editaritem")) {
+            final int itemId = messageHandler.packet.readInt();
+            final Room room = messageHandler.client.getHabbo().getHabboInfo().getCurrentRoom();
+            final HabboItem item = room.getHabboItem(itemId);
             messageHandler.isCancelled = true;
             if (room != null) {
-                try {
-                    PHBWebSocket.sendWSForUser(new EditarItemComposer(item.getBaseItem().getId()), messageHandler.client.getHabbo());
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
+                OutgoingWebMessage socket = new EditarItemComposer(item.getBaseItem().getId());
+                PHBWebSocket.sendWSForUser(socket, messageHandler.client.getHabbo());
             }
         }
+
     }
+
+
 }
 
 

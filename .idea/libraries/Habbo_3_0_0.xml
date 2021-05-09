@@ -1,9 +1,11 @@
 <component name="libraryTable">
   <library name="Habbo-3.0.0">
     <CLASSES>
-      <root url="jar://$USER_HOME$/Desktop/Arcturus-Community-master/target/Habbo-3.0.0.jar!/" />
+      <root url="file://$PROJECT_DIR$/../Arcturus-Community" />
     </CLASSES>
     <JAVADOC />
-    <SOURCES />
+    <SOURCES>
+      <root url="file://$PROJECT_DIR$/../Arcturus-Community/src/main/java" />
+    </SOURCES>
   </library>
 </component>

@@ -38,6 +38,7 @@ public class EventAlertSocketCommand extends Command
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_abrirquarto.ok"));
         }
 
+        /*
         /// Nitro Command
         Integer users_nitro = 0;
         for (Habbo habbo : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().values()) {
@@ -63,6 +64,7 @@ public class EventAlertSocketCommand extends Command
         if(users_nitro > 0){
             gameClient.getHabbo().whisper(users_nitro+" usuários neste quarto estão usando o nitro.");
         }
+        */
 
         /// Envia o alerta
         PHBWebSocket.sendWSForAllEvent(new EventAlertComposer(Emulator.getTexts().getValue("commands.text.cmd_eventalert.titulo"),
@@ -70,7 +72,7 @@ public class EventAlertSocketCommand extends Command
                 roomName.replace("\"", "'"),
                 usuario,
                 roomid,
-                gameClient.getHabbo().getHabboInfo().getLook()));
+                gameClient.getHabbo().getHabboInfo().getLook()), roomid);
 
         //// habboair
         for (Habbo habbo : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().values()) {

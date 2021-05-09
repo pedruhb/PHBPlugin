@@ -1,6 +1,7 @@
 package com.eu.habbo.phbplugin.websockets;
 
 import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.permissions.PermissionSetting;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
@@ -13,35 +14,29 @@ public class PHBWebSocket {
         for (Map.Entry<Integer, Habbo> set : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().entrySet()) {
             Habbo habbo2 = set.getValue();
             if (habbo2.isOnline()) {
-                try {
-                    sendWSForUser(enviar, habbo2);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
+                sendWSForUser(enviar, habbo2);
             }
         }
     }
 
-    public static void sendWSForAllEvent(OutgoingWebMessage enviar)  {
+    public static void sendWSForAllEvent(OutgoingWebMessage enviar, Integer roomId)  {
         for (Map.Entry<Integer, Habbo> set : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().entrySet()) {
             Habbo habbo2 = set.getValue();
             if (habbo2.isOnline()) {
                 if (habbo2.getHabboStats().cache.get("event_alert").toString().equals("false")) {
                     habbo2.whisper(Emulator.getTexts().getValue("commands.text.cmd_eventalert.disabledtext"));
+                } else if (habbo2.getHabboInfo().getRank().getPermissions().get("cmd_nitro").setting == PermissionSetting.ALLOWED && habbo2.getHabboStats().cache.get("nitro_enabled").toString().equalsIgnoreCase("true")) {
+                    habbo2.goToRoom(roomId);
                 } else {
-                    try {
-                        sendWSForUser(enviar, habbo2);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
+                    sendWSForUser(enviar, habbo2);
                 }
             }
         }
     }
 
-    public static void sendWSForUser(OutgoingWebMessage enviar, Habbo user) throws InterruptedException {
+    public static void sendWSForUser(OutgoingWebMessage enviar, Habbo user) {
 
-        Boolean enviado = false;
+       /* Boolean enviado = false;
         Integer tentativa = 0;
         Boolean tentardnv = true;
 
@@ -51,12 +46,15 @@ public class PHBWebSocket {
                 return;
             }
             if(enviado == false) {
+             */
                 WebSocketClient wsClient = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(user.getHabboInfo().getId());
                 if (wsClient != null) {
                     wsClient.sendMessage(enviar);
-                    enviado = true;
-                    tentardnv = false;
-                } else {
+                    //enviado = true;
+                    //tentardnv = false;
+                }
+
+                /*else {
                     enviado = false;
                     tentardnv = true;
                     tentativa = tentativa + 1;
@@ -66,7 +64,7 @@ public class PHBWebSocket {
                 tentardnv = false;
                 return;
             }
-        }
+        }*/
     }
 
 }
