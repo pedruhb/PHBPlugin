@@ -47,7 +47,7 @@ public class RoomYoutubeMusicSocketCommand extends Command {
         }
         HttpURLConnection con = null;
         try {
-            URL url = new URL("https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=1&q="+VideoName+"&regionCode=US&type=video&videoCategoryId=10&fields=items(id(channelId%2CvideoId)%2Csnippet(channelId%2CchannelTitle%2Cdescription%2Ctitle))%2CnextPageToken%2CpageInfo%2CprevPageToken%2CregionCode&key=&type=video&videoSyndicated=true&key="+Emulator.getConfig().getValue("phbplugin.cmd_youtube.apikey")+"");
+            URL url = new URL("https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=1&q="+VideoName+"&regionCode=US&type=video&videoCategoryId=10&fields=items(id(channelId%2CvideoId)%2Csnippet(channelId%2CchannelTitle%2Cdescription%2Ctitle))%2CnextPageToken%2CpageInfo%2CprevPageToken%2CregionCode&key="+Emulator.getConfig().getValue("phbplugin.cmd_youtube.apikey")+"&type=video&videoSyndicated=true");
             //URL url = new URL("https://www.googleapis.com/youtube/v3/search?part=snippet&contentdetails&q="+VideoName+"&type=video&videoSyndicated=true&key="+Emulator.getConfig().getValue("phbplugin.cmd_youtube.apikey")+"&maxResults=1");
             con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");
@@ -60,7 +60,7 @@ public class RoomYoutubeMusicSocketCommand extends Command {
             } else {
                 gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_youtubemusic.success").replace("%title%", jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("snippet").getAsJsonObject().get("title").toString()));
                 for (Habbo habbo : gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbos()) {
-                    PHBWebSocket.sendWSForUser(new YoutubeMusicComposer(jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("snippet").getAsJsonObject().get("title").toString(), jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsJsonObject().get("videoId").toString().replace("\"", "")), habbo);
+                    PHBWebSocket.sendWSForUser(new YoutubeMusicComposer(jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("snippet").getAsJsonObject().get("title").toString().replace("\"", ""), jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsJsonObject().get("videoId").toString().replace("\"", "")), habbo);
                 }
             }
         } catch (Exception e) {
