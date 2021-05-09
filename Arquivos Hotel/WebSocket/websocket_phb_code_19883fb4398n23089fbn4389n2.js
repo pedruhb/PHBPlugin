@@ -109,14 +109,16 @@ function onMessage(evt) {
 		playlist = JSON.parse(obj.data.playlist).phbplugin_video_data;
 		var listaVideos = "";
 
-		for(var i = 0; i < playlist.length; i++) {
+		for (var i = 0; i < playlist.length; i++) {
 			var video = playlist[i];
-			listaVideos += '<div class="box_musica" style="cursor:pointer" title="Assistir vídeo" onclick="abreVideoTV(\''+video.video_id+'\')"><p class="txt_1" style="margin-top: 0px;font-family: verdana; font-size: smaller; "><b>'+doTruncarStr(video.video_titulo, 30)+'</b><br><t class="txt_2">'+doTruncarStr(video.video_canal,30)+'</t></p></div>';
+			listaVideos += '<div class="box_musica" style="cursor:pointer" title="Assistir vídeo" onclick="abreVideoTV(\'' + video.video_id + '\')"><p class="txt_1" style="margin-top: 0px;font-family: verdana; font-size: smaller; "><b>' + doTruncarStr(video.video_titulo, 30) + '</b><br><t class="txt_2">' + doTruncarStr(video.video_canal, 30) + '</t></p></div>';
 		}
 
 		abretv();
 		document.getElementById("lista_videos").innerHTML = listaVideos;
 
+	} else if (obj.header == "youtube_music") {
+		AbrirYoutubeMusica(obj.data.video_id, obj.data.titulo);
 	}
 }
 function onError(evt) {
@@ -129,16 +131,16 @@ function doSend(message) {
 window.addEventListener("load", init, false);
 
 /// Funções úteis 
-function doTruncarStr(str, size){
-    if (str==undefined || str=='undefined' || str =='' || size==undefined || size=='undefined' || size ==''){
-        return str;
-    }
-    var shortText = str;
-    if(str.length >= size+3){
-        shortText = str.substring(0, size).concat('...');
-    }
-    return shortText;
-}   
+function doTruncarStr(str, size) {
+	if (str == undefined || str == 'undefined' || str == '' || size == undefined || size == 'undefined' || size == '') {
+		return str;
+	}
+	var shortText = str;
+	if (str.length >= size + 3) {
+		shortText = str.substring(0, size).concat('...');
+	}
+	return shortText;
+}
 
 /// Botões user
 function SendWSUserBeijar() {
@@ -574,4 +576,9 @@ function responder(username, notif) {
 }
 function ir(roomid) {
 	doSend(JSON.stringify({ header: "ir_quarto", data: { "roomid": roomid } }));
+}
+function AbrirYoutubeMusica(videoId, titulo) {
+	if (debug) console.log("Abrindo vídeo " + titulo + " como música");
+	document.getElementById("youtube-player").innerHTML = '<div class="illumina-box center ui-draggable ui-draggable-handle" style="z-index: 999; left: 631px; top: 304px;" id="youtubeplayer"><div class="illumina-box-title">&nbsp;</div><div id="removePlayer" onclick="removerplayer()" class="illumina-button-close"></div><embed src="http://www.youtube.com/v/'+videoId+'?autoplay=1" type="application/x-shockwave-flash" allowscriptaccess="always" allowfullscreen="false" width="350" height="100">></embed></div>';
+	$("#youtubeplayer").draggable({ containment: "window" });
 }

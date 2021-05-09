@@ -5,7 +5,7 @@ import com.google.gson.JsonPrimitive;
 
 public class YoutubeMusicComposer extends OutgoingWebMessage {
     public YoutubeMusicComposer(String titulo, String id) {
-        super("video_phb");
+        super("youtube_music");
         this.data.add("titulo", new JsonPrimitive(titulo));
         this.data.add("video_id", new JsonPrimitive(id));
     }
