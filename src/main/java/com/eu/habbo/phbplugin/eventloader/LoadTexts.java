@@ -462,8 +462,6 @@ public class LoadTexts {
             Emulator.getTexts().register("catalogo.interacoes.erro", "Erro ao obter item comprado.");
             Emulator.getTexts().register("catalogo.interacoes.textos.vip.naotem", "Você não é VIP.");
             Emulator.getTexts().register("catalogo.interacoes.textos.vip.remover.logs.texto", "Cancelou o VIP pelo catálogo.");
-
-
             /// Nome de cores cornome e prefixo
             Emulator.getTexts().register("phbplugin.generico.preto", "preto");
             Emulator.getTexts().register("phbplugin.generico.verde", "verde");
@@ -475,6 +473,12 @@ public class LoadTexts {
             Emulator.getTexts().register("phbplugin.generico.roxo", "roxo");
             Emulator.getTexts().register("phbplugin.generico.rainbow", "rainbow");
             Emulator.getTexts().register("phbplugin.generico.aleatorio", "aleatorio");
+
+            Emulator.getTexts().register("commands.keys.cmd_youtubemusic", "roommusic;musica;music;youtubemusic;musicayoutube");
+            Emulator.getTexts().register("commands.description.cmd_youtubemusic", ":roommusic");
+            Emulator.getTexts().register("commands.texts.cmd_youtubemusic.success", "Abrindo a música %title% no quarto.");
+
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

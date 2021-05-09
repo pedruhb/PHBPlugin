@@ -8,6 +8,7 @@ import com.eu.habbo.phbplugin.rconcommands.DesligarEmuladorCommand;
 import com.eu.habbo.phbplugin.rconcommands.ObtemInformacoesCommand;
 import com.eu.habbo.phbplugin.rconcommands.ReiniciarEmuladorCommand;
 import com.eu.habbo.phbplugin.rconcommands.ResponderMencaoCommand;
+import com.eu.habbo.phbplugin.websockets.outgoing.common.YoutubeMusicComposer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -90,6 +91,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new ShowOnlinesCommand("cmd_onlines", Emulator.getTexts().getValue("commands.keys.cmd_onlines").split(";")));
             CommandHandler.addCommand(new AddVideoYoutubeTvCommand("cmd_addvideo", Emulator.getTexts().getValue("commands.keys.cmd_addvideo").split(";")));
             CommandHandler.addCommand(new YoutubeTVPlaylistManagerCommand("cmd_gerenciartv", Emulator.getTexts().getValue("commands.keys.cmd_gerenciartv").split(";")));
+            CommandHandler.addCommand(new RoomYoutubeMusicSocketCommand("cmd_youtubemusic", Emulator.getTexts().getValue("commands.keys.cmd_youtubemusic").split(";")));
 
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");

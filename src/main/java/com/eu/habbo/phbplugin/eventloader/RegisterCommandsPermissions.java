@@ -96,6 +96,8 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("acc_mencao_room", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("acc_mencao_friends", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("acc_mencao_user", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_youtubemusic", "'0', '1', '2'", "2", reloadPermissions);
+
 
         if (reloadPermissions)
         {
