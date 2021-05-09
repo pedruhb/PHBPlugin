@@ -81,7 +81,12 @@ public class SistemaMencao  {
                     for (MessengerBuddy user : event.habbo.getClient().getHabbo().getMessenger().getFriends().values()) {
                         if(user.getOnline() == 0)
                             continue;
-                        PHBWebSocket.sendWSForUser(enviar, Emulator.getGameEnvironment().getHabboManager().getHabbo(user.getId()));
+
+                        Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(para);
+                        if(habbo == null)
+                            continue;
+
+                        PHBWebSocket.sendWSForUser(enviar, habbo);
                     }
                 }
 
