@@ -389,6 +389,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk7", "*Retirando a jeba da prexeca da %f%*");
             Emulator.getTexts().register("commands.texts.cmd_sexo.f_m.talk8", "*Que gostoso seu pirocudo, fode mais, vai*");
             Emulator.getTexts().register("commands.keys.cmd_roomcooldown", "roomcooldown;cooldown");
+            Emulator.getTexts().register("commands.description.cmd_roomcooldown", ":roomcooldown");
             Emulator.getTexts().register("commands.text.cmd_roomcooldown.sucesso", "Cooldown definido para a sala de %cooldown% segundos.");
             Emulator.getTexts().register("commands.text.cmd_roomcooldown.error", "Você deve usar :cooldown %segundos%.");
             Emulator.getTexts().register("commands.text.cmd_roomcooldown.whisper", "O Cooldown está ativo, aguarde %cooldown% segundos para enviar uma nova mensagem.");
