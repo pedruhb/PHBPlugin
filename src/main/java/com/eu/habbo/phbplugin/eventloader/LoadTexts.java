@@ -484,6 +484,10 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_roomiframe.error", "Você deve usar :roomiframe link");
             Emulator.getTexts().register("commands.description.cmd_roomiframe.errodireitos", "Você não tem permissão para usar o comando nesse quarto.");
 
+            Emulator.getTexts().register("commands.keys.cmd_hoteliframe", "hoteliframe");
+            Emulator.getTexts().register("commands.description.cmd_hoteliframe", ":hoteliframe");
+            Emulator.getTexts().register("commands.description.cmd_hoteliframe.error", "Você deve usar :hoteliframe link");
+
 
 
         } catch (Exception ex) {
