@@ -35,36 +35,10 @@ public class PHBWebSocket {
     }
 
     public static void sendWSForUser(OutgoingWebMessage enviar, Habbo user) {
-
-       /* Boolean enviado = false;
-        Integer tentativa = 0;
-        Boolean tentardnv = true;
-
-        while(tentardnv){
-            if(tentativa >= 10) {
-                tentardnv = false;
-                return;
-            }
-            if(enviado == false) {
-             */
-                WebSocketClient wsClient = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(user.getHabboInfo().getId());
-                if (wsClient != null) {
-                    wsClient.sendMessage(enviar);
-                    //enviado = true;
-                    //tentardnv = false;
-                }
-
-                /*else {
-                    enviado = false;
-                    tentardnv = true;
-                    tentativa = tentativa + 1;
-                    new Thread().sleep(300);
-                }
-            } else {
-                tentardnv = false;
-                return;
-            }
-        }*/
+        WebSocketClient wsClient = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(user.getHabboInfo().getId());
+        if (wsClient != null) {
+            wsClient.sendMessage(enviar);
+        }
     }
 
 }

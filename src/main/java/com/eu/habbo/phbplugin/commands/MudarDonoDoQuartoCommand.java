@@ -60,7 +60,6 @@ public class MudarDonoDoQuartoCommand extends Command {
             statement.setString(6, "yes");
             statement.executeUpdate();
         } catch (SQLException e) {
-            //LOGGER.error("Caught SQL exception", e);
         }
 
         synchronized (room) {

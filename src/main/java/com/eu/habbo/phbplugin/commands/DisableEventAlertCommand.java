@@ -41,15 +41,6 @@ public class DisableEventAlertCommand extends Command
             Emulator.getLogging().logSQLException(e);
         }
 
-        /*
-        /// Envia json eventalert
-        JsonObject CreateJson = new JsonObject();
-        CreateJson.addProperty("tipo", "event_alert");
-        CreateJson.addProperty("valor", gameClient.getHabbo().getHabboStats().cache.get("event_alert").toString());
-        String json = CreateJson.toString();
-        PHBPlugin.sendJsonForUser(json, gameClient.getHabbo().getHabboInfo().getId());
-        */
-
         return true;
     }
 }

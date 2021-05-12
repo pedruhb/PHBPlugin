@@ -23,7 +23,7 @@ public class ViewInventoryCommand extends Command
     {
         super(permission, keys);
     }
-    private static final Logger LOGGER = LoggerFactory.getLogger(PHBPlugin.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(ViewInventoryCommand.class);
 
     @Override
     public boolean handle(GameClient gameClient, String[] strings) throws Exception {

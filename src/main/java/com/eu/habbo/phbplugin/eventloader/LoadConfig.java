@@ -74,6 +74,8 @@ public class LoadConfig {
             Emulator.getConfig().register("phbplugin.cmd_dj.image_url", "${image.library.url}notifications/fig/%look%.png");
             Emulator.getConfig().register("phbplugin.wired.showbubble.image_url", "${image.library.url}notifications/furni_placement_error.png");
             Emulator.getConfig().register("phbplugin.about.serverinfo.minrank", "10");
+            Emulator.getConfig().register("commands.premiar.naokikar.minrank", "10");
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

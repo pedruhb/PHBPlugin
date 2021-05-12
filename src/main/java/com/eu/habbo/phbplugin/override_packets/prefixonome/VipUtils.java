@@ -273,9 +273,6 @@ public class VipUtils
             ServerMessage message = new RoomUserShoutComposer(roomChatMessage).compose();
 
             for (Habbo h : this.room.getHabbos()) {
-                // Show the message
-                // If the receiving Habbo has not ignored the sending Habbo
-                // AND the sending Habbo is NOT in a tent OR the receiving Habbo is in the same tent as the sending Habbo
                 if (!h.getHabboStats().userIgnored(habbo.getHabboInfo().getId()) && (tentRectangle == null || RoomLayout.tileInSquare(tentRectangle, h.getRoomUnit().getCurrentLocation()))) {
                     if (prefixMessage != null && !h.getHabboStats().preferOldChat) {
                         h.getClient().sendResponse(prefixMessage);
@@ -286,8 +283,6 @@ public class VipUtils
                     }
                     continue;
                 }
-                // Staff should be able to see the tent chat anyhow, even when not in the same tent
-                //showTentChatMessageOutsideTentIfPermitted(h, roomChatMessage, tentRectangle);
             }
         }
 

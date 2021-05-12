@@ -41,7 +41,6 @@ public class CataLTDCommand extends Command
         keys.put("display", "BUBBLE");
         keys.put("image", "${image.library.url}notifications/fig/"+ gameClient.getHabbo().getHabboInfo().getLook()+".png");
         keys.put("message", Emulator.getTexts().getValue("commands.description.cmd_cataltd.bubble").replace("%username%", gameClient.getHabbo().getHabboInfo().getUsername()));
-        //ServerMessage message = new BubbleAlertComposer(BubbleAlertKeys.RECEIVED_BADGE.key, keys).compose();
         Emulator.getGameServer().getGameClientManager().sendBroadcastResponse(new BubbleAlertComposer(BubbleAlertKeys.RECEIVED_BADGE.key, keys));
 
         return true;

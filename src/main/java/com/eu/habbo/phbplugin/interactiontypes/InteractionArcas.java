@@ -125,8 +125,6 @@ public class InteractionArcas extends HabboItem {
 
             if (premio_tipo.equals("moedas")) {
                 /// Premio de moedas
-                //habbo.whisper("Dar moedas: "+premio_valor);
-
                 if (premio_valor > 0) {
 
                     /// Dá o prêmio

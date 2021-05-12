@@ -51,21 +51,9 @@ public class PremiarCommand extends Command {
             Integer conquistas = 0;
             String prefixoemblema = Emulator.getConfig().getValue("commands.cmd_premiar.badge.prefix");
             Integer rank = habbo.getHabboInfo().getRank().getId();
-            //Integer game_level = 0;
 
             /// Pega o nível do usuário
             Integer game_level = Integer.valueOf(habbo.getHabboStats().cache.get("game_level").toString());
-            /*try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-                 PreparedStatement statement = connection.prepareStatement("SELECT game_level FROM users WHERE id = ?")) {
-                statement.setInt(1, userid);
-                try (ResultSet set = statement.executeQuery()) {
-                    if (set.next()) {
-                        game_level = set.getInt("game_level");
-                    }
-                }
-            } catch (SQLException e) {
-                Emulator.getLogging().logSQLException(e);
-            }*/
 
             /// Pega a quantidade de moedas que o usuário irá receber
             try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
@@ -100,7 +88,7 @@ public class PremiarCommand extends Command {
 
             /// Dá moedas para o usuário
             habbo.giveCredits(creditos); /// Créditos
-            habbo.givePoints(Integer.parseInt(Emulator.getConfig().getValue("commands.cmd_premiar.seasonal.id")),gotw); /// Gotw
+            habbo.givePoints(Integer.parseInt(Emulator.getConfig().getValue("commands.cmd_premiar.seasonal.id")), gotw); /// Gotw
             habbo.givePoints(5, diamantes); /// Diamantes
             habbo.givePoints(0,duckets); // Duckets
 
@@ -119,16 +107,9 @@ public class PremiarCommand extends Command {
                 Emulator.getLogging().logSQLException(e);
             }
 
-
-            /// Manda susurro com informações
-            //gameClient.getHabbo().whisper(habbo.getHabboInfo().getUsername()+" ganhou o emblema "+NovoEmblema+", "+creditos+" créditos, "+duckets+" duckets, "+diamantes+" diamantes e "+gotw+" gotw.");
-
-            /// Alerta o usuário
-            //habbo.getClient().getHabbo().alert("Parabéns, você  ganhou o emblema "+NovoEmblema+", "+creditos+" créditos, "+duckets+" duckets, "+diamantes+" diamantes e "+gotw+" gotw.");
-
             /// Kika usuário
-            if(rank < 10) {
-                UserKickEvent event = new UserKickEvent(gameClient.getHabbo(), habbo);
+            if(rank < Emulator.getConfig().getInt("commands.premiar.naokikar.minrank")) {
+                new UserKickEvent(gameClient.getHabbo(), habbo);
                 Room room = gameClient.getHabbo().getHabboInfo().getCurrentRoom();
                 room.kickHabbo(habbo, true);
                 AchievementManager.progressAchievement(gameClient.getHabbo(), Emulator.getGameEnvironment().getAchievementManager().getAchievement("SelfModKickSeen"));
