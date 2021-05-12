@@ -178,6 +178,9 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         } catch (SQLException error) {
             LOGGER.error(error.toString());
         }
+
+        WiredHandler.handle(WiredTriggerType.ROOM_LOADED, event.habbo.getRoomUnit(), event.habbo.getHabboInfo().getCurrentRoom(), null);
+
     }
 
     @EventHandler
