@@ -35,9 +35,7 @@ import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.*;
 import com.eu.habbo.phbplugin.wireds.WiredHandler;
-import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerHabboExitsRoom;
-import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerUserRoomVote;
-import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerUserTalk;
+import com.eu.habbo.phbplugin.wireds.ativadores.*;
 import com.eu.habbo.phbplugin.wireds.condicoes.*;
 import com.eu.habbo.phbplugin.wireds.efeitos.*;
 import com.eu.habbo.plugin.EventHandler;
@@ -45,10 +43,12 @@ import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
+import com.eu.habbo.plugin.events.furniture.FurnitureDiceRolledEvent;
 import com.eu.habbo.plugin.events.furniture.FurniturePlacedEvent;
 import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
 import com.eu.habbo.plugin.events.navigator.NavigatorRoomDeletedEvent;
 import com.eu.habbo.plugin.events.rooms.RoomLoadedEvent;
+import com.eu.habbo.plugin.events.rooms.UserVoteRoomEvent;
 import com.eu.habbo.plugin.events.users.*;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
 import gnu.trove.map.hash.THashMap;
@@ -132,7 +132,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     @EventHandler
     public void UserVoteRoomEvent(UserVoteRoomEvent evento){
-        WiredHandler.handle(WiredTriggerType.USER_ROOMVOTE, event.habbo.getRoomUnit(), event.habbo.getHabboInfo().getCurrentRoom(), null);
+        WiredHandler.handle(WiredTriggerType.USER_ROOMVOTE, evento.habbo.getRoomUnit(), evento.habbo.getHabboInfo().getCurrentRoom(), null);
     }
 
     @EventHandler
@@ -179,7 +179,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             LOGGER.error(error.toString());
         }
 
-        WiredHandler.handle(WiredTriggerType.ROOM_LOADED, event.habbo.getRoomUnit(), event.habbo.getHabboInfo().getCurrentRoom(), null);
+        WiredHandler.handle(WiredTriggerType.ROOM_LOADED, null, e.room, null);
 
     }
 
@@ -433,8 +433,10 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
         /// Ativadores Wired
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_habbosaidoquarto", WiredTriggerHabboExitsRoom.class));
-        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_usertalk", WiredTriggerUserTalk.class));
-        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_roomvote", WiredTriggerUserRoomVote.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_usertalk", WiredTriggerUserTalk.class)); /// NOT TESTED
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_roomvote", WiredTriggerUserRoomVote.class)); /// NOT TESTED
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_roomloaded", WiredTriggerRoomLoaded.class)); /// NOT TESTED
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_dicerolled", WiredTriggerDiceRolled.class)); /// NOT TESTED
 
         /// Botem
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_leg", InteractionBotemPlanet.class));
