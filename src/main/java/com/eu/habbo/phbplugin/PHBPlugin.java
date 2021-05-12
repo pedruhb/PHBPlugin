@@ -152,6 +152,9 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Mencao(event);
 
         event.habbo.getHabboStats().cache.put("ultima_mensagem", Emulator.getIntUnixTimestamp());
+
+        WiredHandler.handle(WiredTriggerType.USER_TALK, event.habbo.getRoomUnit(), event.habbo.getHabboInfo().getCurrentRoom(), null);
+
     }
 
     @EventHandler
@@ -414,7 +417,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habboownsbadge", WiredConditionHabboOwnsBadge.class));
 
         /// Ativadores Wired
-        //Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_duplocliquenomobi", WiredTriggerDuploClickDistante.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_habbosaidoquarto", WiredTriggerHabboExitsRoom.class));
 
         /// Botem
