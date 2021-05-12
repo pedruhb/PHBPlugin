@@ -36,6 +36,8 @@ import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.*;
 import com.eu.habbo.phbplugin.wireds.WiredHandler;
 import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerHabboExitsRoom;
+import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerUserRoomVote;
+import com.eu.habbo.phbplugin.wireds.ativadores.WiredTriggerUserTalk;
 import com.eu.habbo.phbplugin.wireds.condicoes.*;
 import com.eu.habbo.phbplugin.wireds.efeitos.*;
 import com.eu.habbo.plugin.EventHandler;
@@ -126,6 +128,11 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    @EventHandler
+    public void UserVoteRoomEvent(UserVoteRoomEvent evento){
+        WiredHandler.handle(WiredTriggerType.USER_ROOMVOTE, event.habbo.getRoomUnit(), event.habbo.getHabboInfo().getCurrentRoom(), null);
     }
 
     @EventHandler
@@ -418,6 +425,8 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
         /// Ativadores Wired
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_habbosaidoquarto", WiredTriggerHabboExitsRoom.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_usertalk", WiredTriggerUserTalk.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_roomvote", WiredTriggerUserRoomVote.class));
 
         /// Botem
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_leg", InteractionBotemPlanet.class));
