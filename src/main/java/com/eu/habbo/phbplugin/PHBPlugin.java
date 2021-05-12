@@ -521,6 +521,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
                     event.habbo.getHabboStats().cache.put("game_level", set.getString("game_level"));
                     event.habbo.getHabboStats().cache.put("game_total_level", set.getString("game_total_level"));
                     event.habbo.getHabboStats().cache.put("nitro_enabled", set.getString("nitro_enabled"));
+                    event.habbo.getHabboStats().cache.put("loginstaff_pin", set.getString("loginstaff_pin"));
                 }
             }
         } catch (SQLException e) {

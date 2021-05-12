@@ -8,9 +8,12 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\w
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\eventloader\loadAll.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\prefixonome\OverrideRoomUserWhisperEvent.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\EditarItemComposer.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\LoginStaffCommand.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\ativadores\WiredTriggerUserRoomVote.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\GiveCreditsCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\ShowOnlinesCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionNotBattleBanzaiGameActive.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\RoomYoutubeMusicSocketCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\CorNomeCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\GetHotelRandomUser.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\CataLTDCommand.java
@@ -19,7 +22,6 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\w
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\incoming\IncomingWebMessage.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\interactiontypes\botem\InteractionBotemPlanet.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectRaiseFurni.java
-C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\ativadores\WiredTriggerDuploClickDistante.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\ativadores\WiredTriggerHabboExitsRoom.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\AboutCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboIsNotAFK.java
@@ -34,6 +36,8 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\e
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\LoteriaComprarCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\BaterCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\chat\SistemaMencao.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\ativadores\WiredTriggerRoomLoaded.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectOpenNewTab.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboOwnsFurni.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\interactiontypes\InteractionArcas.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\rconcommands\ObtemInformacoesCommand.java
@@ -44,6 +48,7 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\w
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectToggleMoodlight.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\SuperPullCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserPoints.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\ativadores\WiredTriggerUserTalk.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\DisableEventAlertCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\incoming\common\EnableCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\PingComposer.java
@@ -99,6 +104,7 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\c
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserDiamonds.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionNotHabboHasDuckets.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\interactiontypes\InteractionCorNome.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectOpenIframe.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\PayCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\PrefixoCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\UserClickEvent.java
@@ -154,9 +160,12 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\c
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboHasDiamonds.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\incoming\common\ResponderUser.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\incoming\OverrideRequestWearingBadgesEvent.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\ativadores\WiredTriggerDiceRolled.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\HotelOpenIframePopUpCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\rconcommands\DesligarEmuladorCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\TeleportToMeCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\rconcommands\ResponderMencaoCommand.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\YoutubeMusicComposer.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\HotelImageSocketCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\prefixonome\OverrideRoomUserShoutEvent.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\PHBPlugin.java
@@ -176,6 +185,7 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\c
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\HugCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionMottoContains.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\UserInfoCommand.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\RoomOpenIframePopUpCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\override_packets\incoming\OverrideTradeStartEvent.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\HelloWorldComposer.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionFreezeGameActive.java
@@ -189,6 +199,7 @@ C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\i
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectWhisperRoom.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\rconcommands\ReiniciarEmuladorCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectUserFastwalk.java
+C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\websockets\outgoing\common\OpenUrlComposer.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\commands\ViewInventoryCommand.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserAchievement.java
 C:\Users\pedro\Documents\GitHub\PHBPlugin\src\main\java\com\eu\habbo\phbplugin\wireds\WiredHandler.java

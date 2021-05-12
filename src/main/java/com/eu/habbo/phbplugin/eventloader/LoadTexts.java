@@ -488,7 +488,12 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_hoteliframe", ":hoteliframe");
             Emulator.getTexts().register("commands.description.cmd_hoteliframe.error", "Você deve usar :hoteliframe link");
 
-
+            Emulator.getTexts().register("commands.keys.cmd_loginstaff", "loginstaff;pin;stafflogin");
+            Emulator.getTexts().register("commands.description.cmd_loginstaff", ":stafflogin");
+            Emulator.getTexts().register("commands.texts.cmd_loginstaff.error", "Você só pode usar comandos após realizar o login staff.");
+            Emulator.getTexts().register("commands.texts.cmd_loginstaff.bubble", "%username% fez o login staff!");
+            Emulator.getTexts().register("commands.texts.cmd_loginstaff.bubbleErro", "%username% errou a senha do login staff!");
+            Emulator.getTexts().register("commands.texts.cmd_loginstaff.erroComando", "Use :loginstaff pin.");
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

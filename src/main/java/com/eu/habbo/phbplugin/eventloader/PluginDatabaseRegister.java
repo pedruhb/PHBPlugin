@@ -37,6 +37,7 @@ public class PluginDatabaseRegister {
         registerUserEnum("event_alert", "'true', 'false'", "true");
         registerUserEnum("sex_enabled", "'true', 'false'", "true");
         registerUserEnum("nitro_enabled", "'true', 'false'", "false");
+        registerUser("loginstaff_pin", "123");
 
         /// Rooms
         registerRoomInt("phbplugin_cooldown", 0);
@@ -78,6 +79,7 @@ public class PluginDatabaseRegister {
         }
         return false;
     }
+
 
     private static boolean registerUserInt(String name, Integer defaultValue) {
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {

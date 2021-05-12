@@ -94,6 +94,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new RoomYoutubeMusicSocketCommand("cmd_youtubemusic", Emulator.getTexts().getValue("commands.keys.cmd_youtubemusic").split(";")));
             CommandHandler.addCommand(new RoomOpenIframePopUpCommand("cmd_roomiframe", Emulator.getTexts().getValue("commands.keys.cmd_roomiframe").split(";")));
             CommandHandler.addCommand(new HotelOpenIframePopUpCommand("cmd_hoteliframe", Emulator.getTexts().getValue("commands.keys.cmd_hoteliframe").split(";")));
+            CommandHandler.addCommand(new LoginStaffCommand("cmd_loginstaff", Emulator.getTexts().getValue("commands.keys.cmd_loginstaff").split(";")));
 
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");

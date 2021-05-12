@@ -3,6 +3,7 @@ package com.eu.habbo.phbplugin.chat;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.messenger.MessengerBuddy;
 import com.eu.habbo.habbohotel.permissions.PermissionSetting;
+import com.eu.habbo.habbohotel.rooms.RoomChatType;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.outgoing.OutgoingWebMessage;
@@ -110,8 +111,19 @@ public class SistemaMencao  {
         /// Nome cor
         if(Emulator.getConfig().getInt("phbplugin.nomecor.enabled") == 1)
         if (!mensagem.startsWith(":")) {
-            if(!event.habbo.getHabboStats().cache.get("texto_cor").equals("black") && !event.habbo.getHabboStats().cache.get("texto_cor").equals("off"))
-                event.chatMessage.setMessage("@" + event.habbo.getHabboStats().cache.get("texto_cor") + "@" + mensagem);
+            if(event.chatType != RoomChatType.WHISPER) {
+                if (!event.habbo.getHabboStats().cache.get("texto_cor").equals("black") && !event.habbo.getHabboStats().cache.get("texto_cor").equals("off"))
+                    event.chatMessage.setMessage("@" + event.habbo.getHabboStats().cache.get("texto_cor") + "@" + mensagem);
+            }
+        }
+
+        /// Login Staff
+        if (mensagem.startsWith(":") && event.habbo.getHabboInfo().getRank().getPermissions().get("cmd_loginstaff").setting == PermissionSetting.ALLOWED) {
+            if(mensagem.startsWith(":loginstaff") || mensagem.startsWith(":pin") || mensagem.startsWith(":stafflogin")) {
+            } else if(!event.habbo.getHabboStats().cache.containsKey("loginstaff")) {
+                event.habbo.whisper(Emulator.getTexts().getValue("commands.texts.cmd_loginstaff.error"));
+                event.setCancelled(true);
+            }
         }
 
     }
