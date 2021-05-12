@@ -10,6 +10,7 @@ public enum WiredTriggerType {
     PERIODICALLY(6),
     ENTER_ROOM(7),
     EXIT_ROOM(7),
+    DICE_ROLLED(7),
     ROOM_LOADED(7),
     USER_ROOMVOTE(7),
     USER_TALK(7),

@@ -191,6 +191,11 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         }
     }
 
+    @EventHandler
+    public void FurnitureDiceRolledEvent(FurnitureDiceRolledEvent event){
+        WiredHandler.handle(WiredTriggerType.DICE_ROLLED, event.habbo.getRoomUnit(), event.habbo.getHabboInfo().getCurrentRoom(), null);
+    }
+
     @Override
     public void onDisable() {
         Emulator.getGameServer().getPacketManager().unregisterCallables(Integer.valueOf(99));
