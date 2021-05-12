@@ -19,22 +19,11 @@ public class HotelOpenIframePopUpCommand extends Command {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_hoteliframe.error"));
             return false;
         }
-
-        final Room room = gameClient.getHabbo().getHabboInfo().getCurrentRoom();
-
-        if(!room.hasRights(gameClient.getHabbo())) {
-            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_hoteliframe.errodireitos"));
-            return false;
-        }
-
         if (strings[1].contains("https://") || strings[1].contains("https://")) {
-            for (Habbo habbo : gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbos()) {
-                PHBWebSocket.sendWSForUser(new OpenUrlComposer(strings[1], "popup"), habbo);
-            }
+            PHBWebSocket.sendWSForAll(new OpenUrlComposer(strings[1], "popup"));
         } else {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_hoteliframe.error"));
         }
         return true;
-
     }
 }
