@@ -479,6 +479,12 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_youtubemusic", ":roommusic");
             Emulator.getTexts().register("commands.texts.cmd_youtubemusic.success", "Abrindo a música %title% no quarto.");
 
+            Emulator.getTexts().register("commands.keys.cmd_roomiframe", "roomiframe");
+            Emulator.getTexts().register("commands.description.cmd_roomiframe", ":roomiframe");
+            Emulator.getTexts().register("commands.description.cmd_roomiframe.error", "Você deve usar :roomiframe link");
+            Emulator.getTexts().register("commands.description.cmd_roomiframe.errodireitos", "Você não tem permissão para usar o comando nesse quarto.");
+
+
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

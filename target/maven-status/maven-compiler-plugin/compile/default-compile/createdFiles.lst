@@ -9,12 +9,14 @@ com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboOwnsBadge.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideTradeStartEvent.class
 com\eu\habbo\phbplugin\commands\ShowOnlinesCommand.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionNotBattleBanzaiGameActive.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectOpenIframe.class
 com\eu\habbo\phbplugin\commands\RoomCooldownCommand.class
 com\eu\habbo\phbplugin\commands\DjCommand.class
 com\eu\habbo\phbplugin\interactiontypes\botem\InteractionBotemHead.class
 com\eu\habbo\phbplugin\commands\InvisibleCommand.class
 com\eu\habbo\phbplugin\commands\LayCommand.class
 com\eu\habbo\phbplugin\interactiontypes\botem\InteractionBotemPlanet.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectOpenNewTab.class
 com\eu\habbo\phbplugin\override_packets\HabboPurchasesCatalogItemEvent$2.class
 com\eu\habbo\phbplugin\interactiontypes\InteractionLoteria.class
 com\eu\habbo\phbplugin\commands\EmptyInventoryPHBCommand.class
@@ -46,8 +48,10 @@ com\eu\habbo\phbplugin\override_packets\HabboPurchasesCatalogItemEvent.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectUserFastwalk$1.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserFurniOneTime.class
 com\eu\habbo\phbplugin\websockets\WebSocketChannelReadRunnable.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectOpenNewTab$1.class
 com\eu\habbo\phbplugin\chat\SistemaMencao.class
 com\eu\habbo\phbplugin\commands\NukeCommand.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectOpenNewTab$JsonData.class
 com\eu\habbo\phbplugin\commands\OpenRoomCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectFreezeUserEffect$JsonData.class
 com\eu\habbo\phbplugin\commands\EmptyInventoryPHBCommand$1.class
@@ -108,6 +112,7 @@ com\eu\habbo\phbplugin\eventloader\loadAll.class
 com\eu\habbo\phbplugin\override_packets\incoming\OverrideRequestWearingBadgesEvent.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectShowBubbleAlert.class
 com\eu\habbo\phbplugin\websockets\incoming\common\EditarItemEvent.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectOpenIframe$1.class
 com\eu\habbo\phbplugin\wireds\efeitos\PHBWiredEffectWhisper$1.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionHabboIsNotAFK.class
 com\eu\habbo\phbplugin\websockets\security\SSLCertificateLoader.class
@@ -134,6 +139,7 @@ com\eu\habbo\phbplugin\interactiontypes\InteractionWebsocket.class
 com\eu\habbo\phbplugin\override_packets\HabboPurchasesCatalogItemEvent$1.class
 com\eu\habbo\phbplugin\commands\RollDiceCommand.class
 com\eu\habbo\phbplugin\websockets\clients\WebSocketClientManager.class
+com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectOpenIframe$JsonData.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserPoints$1.class
 com\eu\habbo\phbplugin\wireds\condicoes\WiredConditionBattleBanzaiGameActive.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectUserFastwalk$JsonData.class
@@ -192,6 +198,7 @@ com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectWhisperRoom$1.class
 com\eu\habbo\phbplugin\websockets\incoming\common\AbracarCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectGiveUserBadge$1.class
 com\eu\habbo\phbplugin\commands\AboutCommand.class
+com\eu\habbo\phbplugin\websockets\outgoing\common\OpenUrlComposer.class
 com\eu\habbo\phbplugin\commands\CholaMaisCommand.class
 com\eu\habbo\phbplugin\commands\ViewFakesCommand.class
 com\eu\habbo\phbplugin\interactiontypes\botem\InteractionBotemLegs.class
@@ -264,6 +271,7 @@ com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectRaiseFurni.class
 com\eu\habbo\phbplugin\websockets\incoming\common\SexCommand$JSONSexCommand.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\MencaoComposer.class
 com\eu\habbo\phbplugin\commands\PrefixoCorCommand.class
+com\eu\habbo\phbplugin\commands\RoomOpenIframePopUpCommand.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectFreezeUnfreezeUserEffect$JsonData.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectRemoveInventoryFurni.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\VideoComposer.class

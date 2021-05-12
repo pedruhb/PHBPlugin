@@ -92,6 +92,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new AddVideoYoutubeTvCommand("cmd_addvideo", Emulator.getTexts().getValue("commands.keys.cmd_addvideo").split(";")));
             CommandHandler.addCommand(new YoutubeTVPlaylistManagerCommand("cmd_gerenciartv", Emulator.getTexts().getValue("commands.keys.cmd_gerenciartv").split(";")));
             CommandHandler.addCommand(new RoomYoutubeMusicSocketCommand("cmd_youtubemusic", Emulator.getTexts().getValue("commands.keys.cmd_youtubemusic").split(";")));
+            CommandHandler.addCommand(new RoomOpenIframePopUpCommand("cmd_roomiframe", Emulator.getTexts().getValue("commands.keys.cmd_roomiframe").split(";")));
 
             /// Rcon Commands
             LOGGER.info("[PHB Plugin] - Carregando comandos rcon...");
