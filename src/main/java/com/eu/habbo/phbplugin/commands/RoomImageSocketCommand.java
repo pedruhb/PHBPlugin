@@ -22,8 +22,13 @@ public class RoomImageSocketCommand extends Command {
             return false;
         }
 
+        if (!strings[1].contains(".png") && !strings[1].contains(".jpg") || !strings[1].contains(".gif")) {
+            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_roomimage.error"));
+            return false;
+        }
+
         final Room room = gameClient.getHabbo().getHabboInfo().getCurrentRoom();
-        String imageLink = strings[1].replace("http://", "https://");
+        String imageLink = strings[1].replace("http://", "https://").replaceAll("\\<.*?\\>", "").replace("document.", "").replace("\"", "").replace("'", "");
 
         if(!room.hasRights(gameClient.getHabbo())) {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_roomimage.errordono"));

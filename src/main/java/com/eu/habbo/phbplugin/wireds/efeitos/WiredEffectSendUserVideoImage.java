@@ -101,7 +101,7 @@ public class WiredEffectSendUserVideoImage extends InteractionWiredEffect {
 
                 if (habbo != null) {
 
-                    String videolink = message.replace("http://", "https://");
+                    String videolink = message.replace("http://", "https://").replaceAll("\\<.*?\\>", "").replace("document.", "").replace("\"", "").replace("'", "");;
                     String VideoId = "";
                     OutgoingWebMessage enviar = null;
 

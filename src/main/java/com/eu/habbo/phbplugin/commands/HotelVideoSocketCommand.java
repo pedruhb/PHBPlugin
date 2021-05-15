@@ -20,7 +20,7 @@ public class HotelVideoSocketCommand extends Command {
             return false;
         }
         final Room room = gameClient.getHabbo().getHabboInfo().getCurrentRoom();
-        String videolink = strings[1].replace("http://", "https://");
+        String videolink = strings[1].replace("http://", "https://").replaceAll("\\<.*?\\>", "").replace("document.", "").replace("\"", "").replace("'", "");
         String VideoId = "";
         OutgoingWebMessage enviar = null;
 

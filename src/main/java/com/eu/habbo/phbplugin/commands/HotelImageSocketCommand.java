@@ -17,7 +17,11 @@ public class HotelImageSocketCommand extends Command {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_roomimage.error"));
             return false;
         }
-        String imageLink = strings[1].replace("http://", "https://");
+        if (!strings[1].contains(".png") && !strings[1].contains(".jpg") || !strings[1].contains(".gif")) {
+            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_roomimage.error"));
+            return false;
+        }
+        String imageLink = strings[1].replace("http://", "https://").replaceAll("\\<.*?\\>", "").replace("document.", "").replace("\"", "").replace("'", "");
         PHBWebSocket.sendWSForAll(new ImageComposer(imageLink));
         return true;
     }
