@@ -11,13 +11,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class InteractionPrefixo extends HabboItem {
-    private static final Logger LOGGER = LoggerFactory.getLogger(InteractionLoteria.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(InteractionPrefixo.class);
 
-    public InteractionLoteria(ResultSet set, Item baseItem) throws SQLException {
+    public InteractionPrefixo(ResultSet set, Item baseItem) throws SQLException {
         super(set, baseItem);
     }
 
-    public InteractionLoteria(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
+    public InteractionPrefixo(int id, int userId, Item item, String extradata, int limitedStack, int limitedSells) {
         super(id, userId, item, extradata, limitedStack, limitedSells);
     }
 
