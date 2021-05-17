@@ -68,69 +68,69 @@ INSERT INTO `catalog_items` ( `item_ids`, `page_id`, `catalog_name`, `cost_credi
 	('1346781562', 7857847, 'a532ee', 3, 0, 0, 1, 0, 0, 0, 1346781562, 0, '', '1', '0');
 
 
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525275, 0, '5E68FF', '5E68FF', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525276, 0, '000000', '000000', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525277, 0, '2C2C2C', '2C2C2C', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525278, 0, '5E9EFF', '5E9EFF', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525279, 0, '5ECCFF', '5ECCFF', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525280, 0, '5EFFA5', '5EFFA5', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525281, 0, '5EFFE7', '5EFFE7', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525282, 0, '9E1C25', '9E1C25', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525283, 0, '75FF5E', '75FF5E', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525284, 0, '745EFF', '745EFF', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525285, 0, '373737', '373737', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525286, 0, '525252', '525252', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525287, 0, '777777', '777777', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525288, 0, 'A15EFF', 'A15EFF', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525289, 0, 'B5FF5E', 'B5FF5E', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525290, 0, 'C15EFF', 'C15EFF', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525291, 0, 'E0FF5E', 'E0FF5E', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525292, 0, 'F79A28', 'F79A28', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525293, 0, 'FF5E6D', 'FF5E6D', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525294, 0, 'FF5E9E', 'FF5E9E', 's', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525295, 0, 'FF6F5E', 'FF6F5E', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(525296, 0, 'FFBF5E', 'FFBF5E', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(1346781556, 0, '02cdc6', '02cdc6', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(1346781557, 0, '6e1ed1', '6e1ed1', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(1346781558, 0, '07c93d', '07c93d', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(1346781559, 0, '87bed7', '87bed7', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(1346781560, 0, '370ee7', '370ee7', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(1346781561, 0, 'a9f011', 'a9f011', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(1346781562, 0, 'a532ee', 'a532ee', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(1346781563, 0, 'dcae10', 'dcae10', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(1346781564, 0, 'ee8f32', 'ee8f32', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(1346781565, 0, 'ff00de', 'ff00de', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
-INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_stack`, `allow_sit`, `allow_lay`, `allow_walk`, `allow_gift`, `allow_trade`, `allow_recycle`, `allow_marketplace_sell`, `allow_inventory_stack`, `interaction_type`, `interaction_modes_count`, `vending_ids`, `multiheight`, `customparams`, `effect_id_male`, `effect_id_female`, `clothing_on_walk`) VALUES
-	(1346781566, 0, '000000', '000000', 'b', 1, 1, 0.00, 1, 0, 0, 0, 1, 1, 1, 1, 1, 'prefixcolor', 1, '0', '0', '', 0, 0, '');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525275, 0, '5E68FF', '5E68FF', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525276, 0, '000000', '000000', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525277, 0, '2C2C2C', '2C2C2C', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525278, 0, '5E9EFF', '5E9EFF', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525279, 0, '5ECCFF', '5ECCFF', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525280, 0, '5EFFA5', '5EFFA5', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525281, 0, '5EFFE7', '5EFFE7', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525282, 0, '9E1C25', '9E1C25', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525283, 0, '75FF5E', '75FF5E', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525284, 0, '745EFF', '745EFF', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525285, 0, '373737', '373737', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525286, 0, '525252', '525252', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525287, 0, '777777', '777777', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525288, 0, 'A15EFF', 'A15EFF', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525289, 0, 'B5FF5E', 'B5FF5E', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525290, 0, 'C15EFF', 'C15EFF', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525291, 0, 'E0FF5E', 'E0FF5E', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525292, 0, 'F79A28', 'F79A28', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525293, 0, 'FF5E6D', 'FF5E6D', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525294, 0, 'FF5E9E', 'FF5E9E', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525295, 0, 'FF6F5E', 'FF6F5E', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(525296, 0, 'FFBF5E', 'FFBF5E', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(1346781556, 0, '02cdc6', '02cdc6', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(1346781557, 0, '6e1ed1', '6e1ed1', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(1346781558, 0, '07c93d', '07c93d', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(1346781559, 0, '87bed7', '87bed7', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(1346781560, 0, '370ee7', '370ee7', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(1346781561, 0, 'a9f011', 'a9f011', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(1346781562, 0, 'a532ee', 'a532ee', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(1346781563, 0, 'dcae10', 'dcae10', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(1346781564, 0, 'ee8f32', 'ee8f32', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(1346781565, 0, 'ff00de', 'ff00de', 'b', 'prefixcolor');
+INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `interaction_type`) VALUES
+	(1346781566, 0, '000000', '000000', 'b', 'prefixcolor');
