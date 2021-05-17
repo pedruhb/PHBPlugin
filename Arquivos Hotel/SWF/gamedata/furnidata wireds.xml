@@ -1,0 +1,168 @@
+<furnitype id="917573" classname="irinc_highscore_remove">
+<partcolors></partcolors>
+<name>irinc_highscore_remove name</name>
+<description>irinc_highscore_remove desc</description>
+<adurl/>
+<offerid>917573</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="98422" classname="irinc_highscore_team_remove">
+<partcolors></partcolors>
+<name>irinc_highscore_team_remove name</name>
+<description>irinc_highscore_team_remove desc</description>
+<adurl/>
+<offerid>98422</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="96481" classname="irinc_w_farclick">
+<partcolors></partcolors>
+<name>irinc_w_farclick name</name>
+<description>irinc_w_farclick desc</description>
+<adurl/>
+<offerid>96481</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="917337" classname="irinc_w_freeze_unfreeze">
+<partcolors></partcolors>
+<name>irinc_w_freeze_unfreeze name</name>
+<description>irinc_w_freeze_unfreeze desc</description>
+<adurl/>
+<offerid>917337</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="919676" classname="irinc_w_givebadge">
+<partcolors></partcolors>
+<name>irinc_w_givebadge name</name>
+<description>irinc_w_givebadge desc</description>
+<adurl/>
+<offerid>919676</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="92157" classname="wf_act_closes_dices">
+<partcolors></partcolors>
+<name>wf_act_closes_dices name</name>
+<description>wf_act_closes_dices desc</description>
+<adurl/>
+<offerid>92157</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="911155" classname="wf_act_forwa">
+<partcolors></partcolors>
+<name>wf_act_forwa name</name>
+<description>wf_act_forwa desc</description>
+<adurl/>
+<offerid>911155</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="93836" classname="wf_act_tiles">
+<partcolors></partcolors>
+<name>wf_act_tiles name</name>
+<description>wf_act_tiles desc</description>
+<adurl/>
+<offerid>93836</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="96954" classname="wf_act_toggle_moodlight">
+<partcolors></partcolors>
+<name>wf_act_toggle_moodlight name</name>
+<description>wf_act_toggle_moodlight desc</description>
+<adurl/>
+<offerid>96954</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="917498" classname="wf_cnd_habbo_has_diamondz">
+<partcolors></partcolors>
+<name>wf_cnd_habbo_has_diamondz name</name>
+<description>wf_cnd_habbo_has_diamondz desc</description>
+<adurl/>
+<offerid>917498</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="918389" classname="wf_cnd_habbo_not_danc">
+<partcolors></partcolors>
+<name>wf_cnd_habbo_not_danc name</name>
+<description>wf_cnd_habbo_not_danc desc</description>
+<adurl/>
+<offerid>918389</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="917690" classname="wf_cstm_dancee">
+<partcolors></partcolors>
+<name>wf_cstm_dancee name</name>
+<description>wf_cstm_dancee desc</description>
+<adurl/>
+<offerid>917690</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="918691" classname="wf_cstm_enable">
+<partcolors></partcolors>
+<name>wf_cstm_enable name</name>
+<description>wf_cstm_enable desc</description>
+<adurl/>
+<offerid>918691</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="915102" classname="wf_cstm_freeze">
+<partcolors></partcolors>
+<name>wf_cstm_freeze name</name>
+<description>wf_cstm_freeze desc</description>
+<adurl/>
+<offerid>915102</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="915334" classname="wf_cstm_fswalk">
+<partcolors></partcolors>
+<name>wf_cstm_fswalk name</name>
+<description>wf_cstm_fswalk desc</description>
+<adurl/>
+<offerid>915334</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="93813" classname="wf_cstm_hnitem">
+<partcolors></partcolors>
+<name>wf_cstm_hnitem name</name>
+<description>wf_cstm_hnitem desc</description>
+<adurl/>
+<offerid>93813</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="918860" classname="wf_give_coins1">
+<partcolors></partcolors>
+<name>wf_give_coins1 name</name>
+<description>wf_give_coins1 desc</description>
+<adurl/>
+<offerid>918860</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="910276" classname="wf_give_diamod">
+<partcolors></partcolors>
+<name>wf_give_diamod name</name>
+<description>wf_give_diamod desc</description>
+<adurl/>
+<offerid>910276</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="93329" classname="wf_give_ducket">
+<partcolors></partcolors>
+<name>wf_give_ducket name</name>
+<description>wf_give_ducket desc</description>
+<adurl/>
+<offerid>93329</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="913195" classname="wf_give_furni1">
+<partcolors></partcolors>
+<name>wf_give_furni1 name</name>
+<description>wf_give_furni1 desc</description>
+<adurl/>
+<offerid>913195</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="93062" classname="wf_trg_afkkkdormeur">
+<partcolors></partcolors>
+<name>wf_trg_afkkkdormeur name</name>
+<description>wf_trg_afkkkdormeur desc</description>
+<adurl/>
+<offerid>93062</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="912082" classname="wf_trg_cls_user6">
+<partcolors></partcolors>
+<name>wf_trg_cls_user6 name</name>
+<description>wf_trg_cls_user6 desc</description>
+<adurl/>
+<offerid>912082</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="917651" classname="wf_trg_leave_room">
+<partcolors></partcolors>
+<name>wf_trg_leave_room name</name>
+<description>wf_trg_leave_room desc</description>
+<adurl/>
+<offerid>917651</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
+<furnitype id="93444" classname="wf_userr_youtb">
+<partcolors></partcolors>
+<name>wf_userr_youtb name</name>
+<description>wf_userr_youtb desc</description>
+<adurl/>
+<offerid>93444</offerid><rentofferid>-1</rentofferid><rentbuyout>0</rentbuyout>
+</furnitype>
