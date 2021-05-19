@@ -19,7 +19,7 @@ public class AmarrarCommand extends Command
         if (strings.length >= 2) {
             Habbo habbo = gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbo(strings[1]);
             if (habbo != null) {
-                if (habbo != gameClient.getHabbo()) {
+                //if (habbo != gameClient.getHabbo()) {
 
                         if(habbo.getRoomUnit().canWalk() == true) {
                             habbo.getRoomUnit().setCanWalk(false);
@@ -39,7 +39,7 @@ public class AmarrarCommand extends Command
                             room.giveEffect(habbo, 0, -1);
                             gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_amarrar.desamarrando").replace("%username%", habbo.getHabboInfo().getUsername()));
                         }
-                }
+                //}
             }
         }
         return true;
