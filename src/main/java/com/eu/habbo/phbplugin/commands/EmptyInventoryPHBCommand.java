@@ -94,7 +94,39 @@ public class EmptyInventoryPHBCommand extends Command {
                 final String[] message = {Emulator.getTexts().getValue("generic.redeemed")};
                 message[0] += Emulator.getTexts().getValue("generic.credits");
                 message[0] += ": " + credits;
+
+                if(credits > 0){
+                    /// Add Reedem Log
+                    try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                         PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phbplugin_redeem_logs` (`user_id`, `item_id`, `base_item_id`, `type`, `amount`, `date`) VALUES (?, ?, ?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                        pstmt.setInt(1, gameClient.getHabbo().getHabboInfo().getId());
+                        pstmt.setInt(2, 0);
+                        pstmt.setInt(3, 0);
+                        pstmt.setInt(4, -1);
+                        pstmt.setInt(5, credits);
+                        pstmt.setInt(6, Emulator.getIntUnixTimestamp());
+                        pstmt.execute();
+                    } catch (SQLException e) {
+                        Emulator.getLogging().logSQLException(e);
+                    }
+                }
+
                 if (pixels > 0) {
+
+                    /// Add Reedem Log
+                    try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                         PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phbplugin_redeem_logs` (`user_id`, `item_id`, `base_item_id`, `type`, `amount`, `date`) VALUES (?, ?, ?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                        pstmt.setInt(1, gameClient.getHabbo().getHabboInfo().getId());
+                        pstmt.setInt(2, 0);
+                        pstmt.setInt(3, 0);
+                        pstmt.setInt(4, 0);
+                        pstmt.setInt(5, pixels);
+                        pstmt.setInt(6, Emulator.getIntUnixTimestamp());
+                        pstmt.execute();
+                    } catch (SQLException e) {
+                        Emulator.getLogging().logSQLException(e);
+                    }
+
                     message[0] += ", " + Emulator.getTexts().getValue("generic.pixels");
                     message[0] += ": " + pixels + "";
                 }
@@ -102,12 +134,29 @@ public class EmptyInventoryPHBCommand extends Command {
                     points.forEachEntry(new TIntIntProcedure() {
                         @Override
                         public boolean execute(int a, int b) {
+
+                            /// Add Reedem Log
+                            try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                                 PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phbplugin_redeem_logs` (`user_id`, `item_id`, `base_item_id`, `type`, `amount`, `date`) VALUES (?, ?, ?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                                pstmt.setInt(1, gameClient.getHabbo().getHabboInfo().getId());
+                                pstmt.setInt(2, 0);
+                                pstmt.setInt(3, 0);
+                                pstmt.setInt(4, a);
+                                pstmt.setInt(5, b);
+                                pstmt.setInt(6, Emulator.getIntUnixTimestamp());
+                                pstmt.execute();
+                            } catch (SQLException e) {
+                                Emulator.getLogging().logSQLException(e);
+                            }
+
+
                             gameClient.getHabbo().givePoints(a, b);
                             message[0] += " ," + Emulator.getTexts().getValue("seasonal.name." + a) + ": " + b;
                             return true;
                         }
                     });
                 }
+
                 gameClient.getHabbo().whisper(message[0], RoomChatMessageBubbles.ALERT);
 
                 /// Limpa o inventário

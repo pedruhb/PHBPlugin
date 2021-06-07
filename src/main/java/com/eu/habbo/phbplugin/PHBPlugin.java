@@ -108,7 +108,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             incoming.remove(Incoming.RoomUserWhisperEvent);
             Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RoomUserWhisperEvent, (Class) OverrideRoomUserWhisperEvent.class);
             incoming.remove(Incoming.RoomPickupItemEvent);
-
             Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RoomPickupItemEvent, (Class) OverrideRoomPickupItemEvent.class);
             incoming.remove(Incoming.TriggerColorWheelEvent);
             Emulator.getGameServer().getPacketManager().registerHandler(Incoming.TriggerColorWheelEvent, (Class) TriggerColorWheelEventOverride.class);
@@ -124,6 +123,8 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             Emulator.getGameServer().getPacketManager().registerHandler(Incoming.SellItemEvent, (Class) OverrideSellItemEvent.class);
             incoming.remove(Incoming.TradeStartEvent);
             Emulator.getGameServer().getPacketManager().registerHandler(Incoming.TradeStartEvent, (Class) OverrideTradeStartEvent.class);
+            incoming.remove(Incoming.RedeemItemEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RedeemItemEvent, (Class) OverrideRedeemItemEvent.class);
         }
         catch (Exception e) {
             e.printStackTrace();
@@ -288,40 +289,30 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         }
 
 
-
-        if(event.room.getName().toLowerCase().contains("cassino") || event.room.getName().toLowerCase().contains("cartel") ||
+    if(Emulator.getConfig().getInt("phbplugin.cassinos.alert") == 1) {
+        if (event.room.getName().toLowerCase().contains("cassino") || event.room.getName().toLowerCase().contains("casino") || event.room.getName().toLowerCase().contains("cartel") ||
                 event.room.getName().toLowerCase().contains("aposta") || event.room.getName().toLowerCase().contains("dices") ||
-                event.room.getName().toLowerCase().contains("roleta")){
-            
-            if (event.room == null) 
+                event.room.getName().toLowerCase().contains("roleta")) {
+            if (event.room == null)
                 return;
-            
-            if(!event.room.isPublicRoom()){
-                event.habbo.alert("Você está em um cassino não oficial!\nNós não nos responsabilizamos por roubos cometidos aqui!");
+            if (!event.room.isPublicRoom()) {
+                event.habbo.alert(Emulator.getTexts().getValue("phbplugin.cassinos.alerta"));
             }
-
         }
-
-
+    }
 
     }
 
     @EventHandler
     public void MarketPlaceItemSoldEvent(MarketPlaceItemSoldEvent event){
-        Integer item_id = event.item.getId();
-        Integer limited_sells = event.item.getLimitedSells();
-        Integer limited_stack = event.item.getLimitedSells();
-        Integer base_item_id = event.item.getBaseItem().getId();
-        Integer dono_novo = event.purchaser.getHabboInfo().getId();
-        Integer dono_antigo = event.seller.getHabboInfo().getId();
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
              PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phbplugin_marketplace_logs` (`item_id`, `base_item_id`, `vendedor`, `comprador`, `limited_sells`, `limited_stack`, `time`) VALUES (?, ?, ?, ?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
-            pstmt.setInt(1, item_id);
-            pstmt.setInt(2, base_item_id);
-            pstmt.setInt(3, dono_antigo);
-            pstmt.setInt(4, dono_novo);
-            pstmt.setInt(5, limited_sells);
-            pstmt.setInt(6, limited_stack);
+            pstmt.setInt(1, event.item.getId());
+            pstmt.setInt(2, event.item.getBaseItem().getId());
+            pstmt.setInt(3, event.seller.getHabboInfo().getId());
+            pstmt.setInt(4, event.purchaser.getHabboInfo().getId());
+            pstmt.setInt(5, event.item.getLimitedSells());
+            pstmt.setInt(6, event.item.getLimitedSells());
             pstmt.setInt(7, Emulator.getIntUnixTimestamp());
             pstmt.execute();
         } catch (SQLException e) {
@@ -385,7 +376,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
         /// Websocket
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("websocket", InteractionWebsocket.class));
-
 
         /// Rank
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("phbplugin_vip", InteractionVipRank.class));

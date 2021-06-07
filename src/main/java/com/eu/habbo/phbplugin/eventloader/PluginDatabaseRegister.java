@@ -53,6 +53,7 @@ public class PluginDatabaseRegister {
         CriarTabelaRoomBlockCMD();
         CriarTabelaYoutubeTv();
         CriarTabelaloteria();
+        CriarTabelaRedeemLogs();
 
     }
 
@@ -123,7 +124,7 @@ public class PluginDatabaseRegister {
 
     private static boolean CriarTabelaGraficos() {
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
-            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `graficos_phbplugin` (`id` INT(11) NOT NULL AUTO_INCREMENT,`onlines` INT(11) NULL DEFAULT NULL,`timestamp` INT(11) NULL DEFAULT NULL,PRIMARY KEY (`id`) USING BTREE,UNIQUE INDEX `timestamp` (`timestamp`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB ROW_FORMAT=COMPACT AUTO_INCREMENT=2889;")) {
+            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `graficos_phbplugin` (`id` INT(11) NOT NULL AUTO_INCREMENT,`onlines` INT(11) NULL DEFAULT NULL,`timestamp` INT(11) NULL DEFAULT NULL,PRIMARY KEY (`id`) USING BTREE,UNIQUE INDEX `timestamp` (`timestamp`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB ROW_FORMAT=COMPACT AUTO_INCREMENT=0;")) {
                 statement.execute();
                 LOGGER.info("[PHB Plugin] - Criando tabela 'graficos_phbplugin'...");
                 return true;
@@ -159,7 +160,7 @@ public class PluginDatabaseRegister {
 
     private static boolean CriarTabelaMarketplaceLogs() {
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
-            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `phbplugin_marketplace_logs` (`id` INT(11) NOT NULL AUTO_INCREMENT,`item_id` INT(11) NULL DEFAULT NULL,`base_item_id` INT(11) NULL DEFAULT NULL,`vendedor` INT(11) NULL DEFAULT NULL,`comprador` INT(11) NULL DEFAULT NULL,`limited_sells` INT(11) NULL DEFAULT '0',`limited_stack` INT(11) NULL DEFAULT '0',`time` INT(11) NULL DEFAULT NULL,PRIMARY KEY (`id`) USING BTREE)COLLATE='latin1_swedish_ci'ENGINE=InnoDB AUTO_INCREMENT=2;")) {
+            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `phbplugin_marketplace_logs` (`id` INT(11) NOT NULL AUTO_INCREMENT,`item_id` INT(11) NULL DEFAULT NULL,`base_item_id` INT(11) NULL DEFAULT NULL,`vendedor` INT(11) NULL DEFAULT NULL,`comprador` INT(11) NULL DEFAULT NULL,`limited_sells` INT(11) NULL DEFAULT '0',`limited_stack` INT(11) NULL DEFAULT '0',`time` INT(11) NULL DEFAULT NULL,PRIMARY KEY (`id`) USING BTREE)COLLATE='latin1_swedish_ci'ENGINE=InnoDB AUTO_INCREMENT=0;")) {
                 statement.execute();
                 LOGGER.info("[PHB Plugin] - Criando tabela 'phbplugin_marketplace_logs'...");
                 return true;
@@ -219,7 +220,7 @@ public class PluginDatabaseRegister {
 
     private static boolean CriarTabelaYoutubeTv() {
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
-            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `phbplugin_youtubetv` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NULL DEFAULT NULL,`video_id` VARCHAR(100) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`video_titulo` VARCHAR(150) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`video_canal` VARCHAR(100) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',PRIMARY KEY (`id`) USING BTREE)COLLATE='latin1_swedish_ci'ENGINE=InnoDB AUTO_INCREMENT=3;")) {
+            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `phbplugin_youtubetv` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NULL DEFAULT NULL,`video_id` VARCHAR(100) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`video_titulo` VARCHAR(150) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`video_canal` VARCHAR(100) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',PRIMARY KEY (`id`) USING BTREE)COLLATE='latin1_swedish_ci'ENGINE=InnoDB AUTO_INCREMENT=0;")) {
                 statement.execute();
                 LOGGER.info("[PHB Plugin] - Criando tabela 'phbplugin_youtubetv'...");
                 return true;
@@ -241,5 +242,16 @@ public class PluginDatabaseRegister {
         return false;
     }
 
+    private static boolean CriarTabelaRedeemLogs() {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
+            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `phbplugin_redeem_logs` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NULL DEFAULT NULL,`item_id` INT(11) NULL DEFAULT NULL,`base_item_id` INT(11) NULL DEFAULT NULL,`type` INT(11) NULL DEFAULT NULL,`amount` INT(11) NULL DEFAULT NULL,`date` INT(11) NULL DEFAULT NULL,INDEX `id` (`id`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB AUTO_INCREMENT=0;")) {
+                statement.execute();
+                LOGGER.info("[PHB Plugin] - Criando tabela 'phbplugin_redeem_logs'...");
+                return true;
+            }
+        } catch (SQLException e) {
+        }
+        return false;
+    }
 
 }

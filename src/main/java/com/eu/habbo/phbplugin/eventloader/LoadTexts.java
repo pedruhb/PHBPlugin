@@ -496,6 +496,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_loginstaff.erroComando", "Use :loginstaff pin.");
 
             Emulator.getTexts().register("catalogo.interacoes.textos.trocanome", "Você comprou a troca de nome! clique em você para trocar o nome.");
+            Emulator.getTexts().register("phbplugin.cassinos.alerta", "Você está em um cassino não oficial!\nNós não nos responsabilizamos por roubos cometidos aqui!");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }
