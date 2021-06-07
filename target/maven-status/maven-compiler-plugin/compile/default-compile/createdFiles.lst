@@ -89,6 +89,7 @@ com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectWhisperRoom.class
 com\eu\habbo\phbplugin\rconcommands\DesligarEmuladorCommand$JsonRecebido.class
 com\eu\habbo\phbplugin\websockets\outgoing\common\HelloWorldComposer.class
 com\eu\habbo\phbplugin\commands\SitCommand.class
+com\eu\habbo\phbplugin\interactiontypes\InteractionTrocaDeNome.class
 com\eu\habbo\phbplugin\rconcommands\ReiniciarEmuladorCommand$JsonRecebido.class
 com\eu\habbo\phbplugin\wireds\WiredHandler.class
 com\eu\habbo\phbplugin\wireds\efeitos\WiredEffectFreezeUserEffect.class

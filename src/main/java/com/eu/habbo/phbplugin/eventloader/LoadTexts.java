@@ -495,6 +495,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.texts.cmd_loginstaff.bubbleErro", "%username% errou a senha do login staff!");
             Emulator.getTexts().register("commands.texts.cmd_loginstaff.erroComando", "Use :loginstaff pin.");
 
+            Emulator.getTexts().register("catalogo.interacoes.textos.trocanome", "Você comprou a troca de nome! clique em você para trocar o nome.");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

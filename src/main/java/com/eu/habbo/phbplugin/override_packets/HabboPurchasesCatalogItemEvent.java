@@ -10,6 +10,7 @@ import com.eu.habbo.habbohotel.users.inventory.BadgesComponent;
 import com.eu.habbo.messages.outgoing.inventory.InventoryBadgesComposer;
 import com.eu.habbo.messages.outgoing.inventory.InventoryRefreshComposer;
 import com.eu.habbo.messages.outgoing.users.UserBadgesComposer;
+import com.eu.habbo.messages.outgoing.users.UserDataComposer;
 import com.eu.habbo.phbplugin.interactiontypes.*;
 import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.outgoing.common.CatalogWebsocketComposer;
@@ -188,10 +189,18 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                     }
                 }
 
+                // Troca de nome.
+                if(itembuy.getInteractionType().getType() == InteractionTrocaDeNome.class){
+                    event.habbo.getHabboStats().allowNameChange = true;
+                    event.habbo.getClient().sendResponse(new UserDataComposer(event.habbo));
+                    event.habbo.whisper(Emulator.getTexts().getValue("catalogo.interacoes.textos.trocanome"));
+                }
+
                 /// Remove emblema.
                 if(itembuy.getInteractionType().getType() == InteractionCorPrefixo.class || itembuy.getInteractionType().getType() == InteractionCorNome.class ||
                         itembuy.getInteractionType().getType() == InteractionWebsocket.class || itembuy.getInteractionType().getType() == InteractionVipRank.class ||
-                        itembuy.getInteractionType().getType() == InteractionVipRankRemover.class){
+                        itembuy.getInteractionType().getType() == InteractionVipRankRemover.class ||
+                        itembuy.getInteractionType().getType() == InteractionTrocaDeNome.class){
                     RemoveBadge(itembuy.getName(), event.habbo);
                 }
 
@@ -208,7 +217,6 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
             {
                 RemoveFurni(habboItem.getId(), event.habbo); /// Remove o mobi
 
-                Integer valorloteria = Integer.valueOf(Emulator.getConfig().getValue("commands.option.loteria_valor_diamantes")); // valor em diamantes
                 /// Verifica se usuário já comprou um bilhete
                 Integer total = 1;
                 try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
@@ -222,12 +230,7 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                 } catch (SQLException e) {
                     Emulator.getLogging().logSQLException(e);
                 }
-                Integer meusdiamantes = event.habbo.getHabboInfo().getCurrencies().get(5);
-                if(meusdiamantes < valorloteria){
-                    event.habbo.whisper(Emulator.getTexts().getValue("commands.text.cmd_loteriacomprar.errorcredits").replace("%valor%", String.valueOf(valorloteria)));
-                    return;
-                } else if(total == 0){
-                    event.habbo.givePoints(5, -valorloteria); /// tira os pontos do user
+                if(total == 0){
                     /// Adiciona na DB
                     try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
                          PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `users_loteria` (`user_id`, `timestamp`) VALUES (?, ?);", Statement.RETURN_GENERATED_KEYS)) {
@@ -238,7 +241,6 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                         Emulator.getLogging().logSQLException(e);
                     }
                     event.habbo.whisper(Emulator.getTexts().getValue("commands.text.cmd_loteriacomprar.buyed"));
-
                 } else {
                     event.habbo.whisper(Emulator.getTexts().getValue("commands.text.cmd_loteriacomprar.error"));
                 }
@@ -406,7 +408,18 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                 }
             }
 
+            // Troca de nome.
+            if(habboItem.getBaseItem().getInteractionType().getType() == InteractionTrocaDeNome.class){
+
+                RemoveFurni(habboItem.getId(), event.habbo); /// Remove o mobi
+
+                event.habbo.getHabboStats().allowNameChange = true;
+                event.habbo.getClient().sendResponse(new UserDataComposer(event.habbo));
+                event.habbo.whisper(Emulator.getTexts().getValue("catalogo.interacoes.textos.trocanome"));
+            }
+
         }
+
     }
 
     public static void RemoveBadge(String badge, Habbo habbo) throws InterruptedException {

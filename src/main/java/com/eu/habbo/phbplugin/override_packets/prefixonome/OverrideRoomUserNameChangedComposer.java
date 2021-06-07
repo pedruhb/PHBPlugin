@@ -26,6 +26,14 @@ public class OverrideRoomUserNameChangedComposer extends MessageComposer {
         String PrefixoFinal = "";
         String Username = habbo.getHabboInfo().getUsername();
 
+        if(Prefixo == null)
+            Prefixo = "";
+
+        if(CorNome == null)
+            CorNome = "";
+
+        if(CorPrefixo == null)
+            CorPrefixo = "";
 
         if(!Prefixo.equals("off")){
             if(CorPrefixo.equals("off")){

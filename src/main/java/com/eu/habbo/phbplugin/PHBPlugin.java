@@ -287,6 +287,23 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             UserInvisible(event.habbo);
         }
 
+
+
+        if(event.room.getName().toLowerCase().contains("cassino") || event.room.getName().toLowerCase().contains("cartel") ||
+                event.room.getName().toLowerCase().contains("aposta") || event.room.getName().toLowerCase().contains("dices") ||
+                event.room.getName().toLowerCase().contains("roleta")){
+            
+            if (event.room == null) 
+                return;
+            
+            if(!event.room.isPublicRoom()){
+                event.habbo.alert("Você está em um cassino não oficial!\nNós não nos responsabilizamos por roubos cometidos aqui!");
+            }
+
+        }
+
+
+
     }
 
     @EventHandler
@@ -364,9 +381,11 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("loteria", InteractionLoteria.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("prefixname", InteractionPrefixo.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("televisao", InteractionAlternativeYoutubeTV.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("trocadenome", InteractionTrocaDeNome.class));
 
         /// Websocket
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("websocket", InteractionWebsocket.class));
+
 
         /// Rank
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("phbplugin_vip", InteractionVipRank.class));
@@ -519,6 +538,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
                     event.habbo.getHabboStats().cache.put("sex_enabled", set.getString("sex_enabled"));
                     event.habbo.getHabboStats().cache.put("texto_cor", set.getString("texto_cor"));
                     event.habbo.getHabboStats().cache.put("game_level", set.getString("game_level"));
+                    event.habbo.getHabboStats().cache.put("promo_level", set.getString("promo_level"));
                     event.habbo.getHabboStats().cache.put("game_total_level", set.getString("game_total_level"));
                     event.habbo.getHabboStats().cache.put("nitro_enabled", set.getString("nitro_enabled"));
                     event.habbo.getHabboStats().cache.put("loginstaff_pin", set.getString("loginstaff_pin"));

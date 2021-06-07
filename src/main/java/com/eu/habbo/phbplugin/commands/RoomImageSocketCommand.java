@@ -22,7 +22,7 @@ public class RoomImageSocketCommand extends Command {
             return false;
         }
 
-        if (!strings[1].contains(".png") && !strings[1].contains(".jpg") || !strings[1].contains(".gif")) {
+        if (!strings[1].contains(".png") && !strings[1].contains(".jpg") && !strings[1].contains(".gif")) {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.description.cmd_roomimage.error"));
             return false;
         }

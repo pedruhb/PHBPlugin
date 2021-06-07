@@ -19,6 +19,15 @@ public class OverrideRequestWearingBadgesEvent extends MessageHandler {
         else {
             this.client.sendResponse(new UserBadgesComposer(habbo.getInventory().getBadgesComponent().getWearingBadges(), habbo.getHabboInfo().getId()));
 
+            if(habbo.getHabboInfo().getCurrentRoom() == null)
+                return;
+
+            if(this.client.getHabbo() == null)
+                return;
+
+            if(this.client.getHabbo().getHabboInfo().getCurrentRoom() == null)
+                return;
+
             if(habbo.getHabboInfo().getCurrentRoom().getId() == this.client.getHabbo().getHabboInfo().getCurrentRoom().getId()) {
                 Boolean isme = false;
                 if (this.client.getHabbo().getHabboInfo().getId() == habbo.getHabboInfo().getId())
