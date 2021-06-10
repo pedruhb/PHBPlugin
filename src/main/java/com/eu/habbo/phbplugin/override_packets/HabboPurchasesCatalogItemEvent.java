@@ -3,6 +3,7 @@ package com.eu.habbo.phbplugin.override_packets;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.catalog.CatalogItem;
 import com.eu.habbo.habbohotel.items.Item;
+import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.users.HabboBadge;
 import com.eu.habbo.habbohotel.users.HabboItem;
@@ -196,11 +197,29 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                     event.habbo.whisper(Emulator.getTexts().getValue("catalogo.interacoes.textos.trocanome"));
                 }
 
+                // Conquistas
+                if(itembuy.getInteractionType().getType() == InteractionConquistas.class){
+                    int amount;
+                    try {
+                        amount = Integer.valueOf(Integer.valueOf(itembuy.getCustomParams()));
+                    } catch (Exception e) {
+                        event.habbo.whisper(Emulator.getTexts().getValue("commands.error.cmd_giveachievement.invalid_amount"), RoomChatMessageBubbles.ALERT);
+                        return;
+                    }
+                    if (amount != 0) {
+                        event.habbo.getHabboStats().addAchievementScore(amount);
+                        if (event.habbo.getHabboInfo().getCurrentRoom() != null)
+                            event.habbo.whisper(Emulator.getTexts().getValue("commands.success.cmd_giveachievement.recebido").replace("%amount%", amount + ""), RoomChatMessageBubbles.ALERT);
+                    }
+                    return;
+                }
+
                 /// Remove emblema.
                 if(itembuy.getInteractionType().getType() == InteractionCorPrefixo.class || itembuy.getInteractionType().getType() == InteractionCorNome.class ||
                         itembuy.getInteractionType().getType() == InteractionWebsocket.class || itembuy.getInteractionType().getType() == InteractionVipRank.class ||
                         itembuy.getInteractionType().getType() == InteractionVipRankRemover.class ||
-                        itembuy.getInteractionType().getType() == InteractionTrocaDeNome.class){
+                        itembuy.getInteractionType().getType() == InteractionTrocaDeNome.class ||
+                        itembuy.getInteractionType().getType() == InteractionConquistas.class){
                     RemoveBadge(itembuy.getName(), event.habbo);
                 }
 
@@ -417,6 +436,27 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                 event.habbo.getClient().sendResponse(new UserDataComposer(event.habbo));
                 event.habbo.whisper(Emulator.getTexts().getValue("catalogo.interacoes.textos.trocanome"));
             }
+
+            // Conquistas
+            if(habboItem.getBaseItem().getInteractionType().getType() == InteractionConquistas.class){
+
+                RemoveFurni(habboItem.getId(), event.habbo); /// Remove o mobi
+
+                int amount;
+                try {
+                    amount = Integer.valueOf(Integer.valueOf(habboItem.getBaseItem().getCustomParams()));
+                } catch (Exception e) {
+                    event.habbo.whisper(Emulator.getTexts().getValue("commands.error.cmd_giveachievement.invalid_amount"), RoomChatMessageBubbles.ALERT);
+                    return;
+                }
+                if (amount != 0) {
+                    event.habbo.getHabboStats().addAchievementScore(amount);
+                    if (event.habbo.getHabboInfo().getCurrentRoom() != null)
+                        event.habbo.whisper(Emulator.getTexts().getValue("commands.success.cmd_giveachievement.recebido").replace("%amount%", amount + ""), RoomChatMessageBubbles.ALERT);
+                }
+                return;
+            }
+
 
         }
 

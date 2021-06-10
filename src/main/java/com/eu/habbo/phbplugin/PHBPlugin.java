@@ -373,6 +373,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("prefixname", InteractionPrefixo.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("televisao", InteractionAlternativeYoutubeTV.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("trocadenome", InteractionTrocaDeNome.class));
+        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("conquistas", InteractionConquistas.class));
 
         /// Websocket
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("websocket", InteractionWebsocket.class));
