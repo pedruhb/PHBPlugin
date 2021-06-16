@@ -100,7 +100,7 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_roomiframe", "'0', '1', '2'", "2", reloadPermissions);
         reloadPermissions = registerPermission("cmd_loginstaff", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_beijar", "'0', '1'", "1", reloadPermissions);
-
+        reloadPermissions = registerPermission("cmd_goto", "'0', '1'", "1", reloadPermissions);
 
         if (reloadPermissions)
         {

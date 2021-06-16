@@ -497,6 +497,11 @@ public class LoadTexts {
 
             Emulator.getTexts().register("catalogo.interacoes.textos.trocanome", "Você comprou a troca de nome! clique em você para trocar o nome.");
             Emulator.getTexts().register("phbplugin.cassinos.alerta", "Você está em um cassino não oficial!\nNós não nos responsabilizamos por roubos cometidos aqui!");
+
+            Emulator.getTexts().register("commands.keys.cmd_goto", "goto");
+            Emulator.getTexts().register("commands.description.cmd_goto", ":goto");
+            Emulator.getTexts().register("commands.texts.cmd_goto.invalido", "Quarto inválido!");
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }
