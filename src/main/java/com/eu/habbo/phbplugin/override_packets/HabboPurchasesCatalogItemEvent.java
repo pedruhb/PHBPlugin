@@ -215,12 +215,15 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                 }
 
                 /// Remove emblema.
-                if(itembuy.getInteractionType().getType() == InteractionCorPrefixo.class || itembuy.getInteractionType().getType() == InteractionCorNome.class ||
-                        itembuy.getInteractionType().getType() == InteractionWebsocket.class || itembuy.getInteractionType().getType() == InteractionVipRank.class ||
+                        if(itembuy.getInteractionType().getType() == InteractionCorPrefixo.class ||
+                        itembuy.getInteractionType().getType() == InteractionCorNome.class ||
+                        itembuy.getInteractionType().getType() == InteractionWebsocket.class ||
+                        itembuy.getInteractionType().getType() == InteractionVipRank.class ||
                         itembuy.getInteractionType().getType() == InteractionVipRankRemover.class ||
                         itembuy.getInteractionType().getType() == InteractionTrocaDeNome.class ||
                         itembuy.getInteractionType().getType() == InteractionConquistas.class){
-                    RemoveBadge(itembuy.getName(), event.habbo);
+                            RemoveBadge(itembuy.getName(), event.habbo);
+                            event.badges.clear();
                 }
 
             } else {
@@ -466,9 +469,8 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
         Emulator.getThreading().run(new Runnable() {
             @Override
             public void run() {
-                Integer repeat = 0;
-                while(repeat < 5) {
-                    repeat++;
+                Boolean repeat = true;
+                while(repeat) {
                     String username = habbo.getHabboInfo().getUsername();
                     Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(username);
                     if (habbo != null) {
@@ -477,8 +479,14 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                             habbo.getClient().sendResponse(new InventoryBadgesComposer(habbo));
                             if (habbo.getHabboInfo().getCurrentRoom() != null) {
                                 habbo.getHabboInfo().getCurrentRoom().sendComposer(new UserBadgesComposer(habbo.getInventory().getBadgesComponent().getWearingBadges(), habbo.getHabboInfo().getId()).compose());
+                            } else {
+                                repeat = false;
                             }
+                        } else {
+                            repeat = false;
                         }
+                    } else {
+                        repeat = false;
                     }
                     BadgesComponent.deleteBadge(username, badge);
                 }
