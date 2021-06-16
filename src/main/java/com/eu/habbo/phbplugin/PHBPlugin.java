@@ -304,7 +304,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
     }
 
     @EventHandler
-    public void MarketPlaceItemSoldEvent(MarketPlaceItemSoldEvent event){
+    public void MarketPlaceItemSoldEvent(MarketPlaceItemSoldEvent event) {
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
              PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phbplugin_marketplace_logs` (`item_id`, `base_item_id`, `vendedor`, `comprador`, `limited_sells`, `limited_stack`, `time`) VALUES (?, ?, ?, ?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
             pstmt.setInt(1, event.item.getId());

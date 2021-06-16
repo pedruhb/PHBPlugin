@@ -54,6 +54,7 @@ public class PluginDatabaseRegister {
         CriarTabelaYoutubeTv();
         CriarTabelaloteria();
         CriarTabelaRedeemLogs();
+        CriarTabelaWiredLogs();
 
     }
 
@@ -247,6 +248,18 @@ public class PluginDatabaseRegister {
             try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `phbplugin_redeem_logs` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NULL DEFAULT NULL,`item_id` INT(11) NULL DEFAULT NULL,`base_item_id` INT(11) NULL DEFAULT NULL,`type` INT(11) NULL DEFAULT NULL,`amount` INT(11) NULL DEFAULT NULL,`date` INT(11) NULL DEFAULT NULL,INDEX `id` (`id`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB AUTO_INCREMENT=0;")) {
                 statement.execute();
                 LOGGER.info("[PHB Plugin] - Criando tabela 'phbplugin_redeem_logs'...");
+                return true;
+            }
+        } catch (SQLException e) {
+        }
+        return false;
+    }
+
+    private static boolean CriarTabelaWiredLogs() {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
+            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `phbplugin_wired_logs` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NULL DEFAULT NULL,`room_id` INT(11) NULL DEFAULT NULL,`amount` INT(11) NULL DEFAULT NULL,`type` INT(11) NULL DEFAULT NULL,`timestamp` INT(11) NULL DEFAULT NULL,INDEX `id` (`id`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB;")) {
+                statement.execute();
+                LOGGER.info("[PHB Plugin] - Criando tabela 'phbplugin_wired_logs'...");
                 return true;
             }
         } catch (SQLException e) {

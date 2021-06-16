@@ -12,6 +12,7 @@ import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.wired.WiredEffectType;
 import com.eu.habbo.messages.ClientMessage;
 import com.eu.habbo.messages.ServerMessage;
+import com.eu.habbo.phbplugin.eventloader.PHBLogger;
 import com.eu.habbo.phbplugin.wireds.WiredHandler;
 import gnu.trove.procedure.TObjectProcedure;
 
@@ -99,6 +100,7 @@ public class WiredEffectGiveUserDiamonds extends InteractionWiredEffect {
                     if(value > 0) {
                         habbo.givePoints(5, value);
                         habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givediamonds.success").replace("%value%", value.toString()));
+                        PHBLogger.WiredCreditsLog(habbo.getHabboInfo().getId(), value, 5, habbo.getHabboInfo().getCurrentRoom().getId());
                     }
                 }
             }
