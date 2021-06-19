@@ -27,6 +27,7 @@ import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserShout
 import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserTalkEvent;
 import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserWhisperEvent;
 import com.eu.habbo.phbplugin.room.RoomLoaded;
+import com.eu.habbo.phbplugin.utils.RespectThread;
 import com.eu.habbo.phbplugin.utils.RoomCacheManager;
 import com.eu.habbo.phbplugin.utils.SimpleCacheManager;
 import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
@@ -88,6 +89,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         if (Emulator.isReady) {
             checkDatabase();
             checkPluginDB();
+            new RespectThread();
         }
     }
 
@@ -229,6 +231,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         checkPluginDB();
         loadAll();
         IncomingReplaces();
+        new RespectThread();
         LOGGER.info("[PHB Plugin] - O plugin foi iniciado!");
 
         // Furnidata command
@@ -478,9 +481,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     @EventHandler
     public void onUserDisconnectEvent(UserDisconnectEvent e) {
-        SimpleCacheManager.getInstance().put("respect-" + e.habbo.getHabboInfo().getId(), e.habbo.getHabboStats().respectPointsToGive);
-        SimpleCacheManager.getInstance().put("respectPet-" + e.habbo.getHabboInfo().getId(), e.habbo.getHabboStats().petRespectPointsToGive);
-
         WebSocketClient conn = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(e.habbo.getHabboInfo().getId());
         if(conn != null) {
             WebSocketManager.getInstance().getClientManager().disposeClient(conn);
@@ -538,18 +538,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         } catch (SQLException e) {
             Emulator.getLogging().logSQLException(e);
         }
-
-        /// Respeitos
-        if(SimpleCacheManager.getInstance().get("respect-"+event.habbo.getHabboInfo().getId()) == null) {
-            SimpleCacheManager.getInstance().put("respect-" + event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getRank().getVariables().get("respects"));
-            SimpleCacheManager.getInstance().put("respectPet-" + event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getRank().getVariables().get("respectspet"));
-            event.habbo.getHabboStats().respectPointsToGive = Integer.valueOf(event.habbo.getHabboInfo().getRank().getVariables().get("respects"));
-            event.habbo.getHabboStats().petRespectPointsToGive = Integer.valueOf(event.habbo.getHabboInfo().getRank().getVariables().get("respectspet"));
-        } else {
-            event.habbo.getHabboStats().respectPointsToGive = Integer.valueOf(SimpleCacheManager.getInstance().get("respect-"+event.habbo.getHabboInfo().getId()).toString());
-            event.habbo.getHabboStats().petRespectPointsToGive = Integer.valueOf(SimpleCacheManager.getInstance().get("respectPet-"+event.habbo.getHabboInfo().getId()).toString());
-        }
-
         if(event.habbo.getClient() != null)
          event.habbo.getClient().sendResponse(new UserDataComposer(event.habbo));
 
