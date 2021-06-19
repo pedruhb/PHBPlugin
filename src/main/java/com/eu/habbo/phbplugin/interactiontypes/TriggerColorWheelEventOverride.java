@@ -21,7 +21,7 @@ public class TriggerColorWheelEventOverride extends MessageHandler {
         String itemid = String.valueOf(item.getId());
 
         /// Item Wheel cooldown
-        if(client.getHabbo().getHabboInfo().getRank().getId() < 10) {
+        //if(client.getHabbo().getHabboInfo().getRank().getId() < 10) {
             if (item.getBaseItem().getInteractionType().getType() == InteractionColorWheel.class) {
                 if (SimpleCacheManager.getInstance().get(itemid) != null) {
                     Integer last_use = Integer.valueOf(SimpleCacheManager.getInstance().get(itemid).toString());
@@ -32,7 +32,7 @@ public class TriggerColorWheelEventOverride extends MessageHandler {
                     }
                 }
             }
-        }
+        //}
         if (item instanceof InteractionColorWheel) {
             SimpleCacheManager.getInstance().put(itemid, Emulator.getIntUnixTimestamp()); // Set last use *cooldown*
             item.onClick(this.client, room, null);
