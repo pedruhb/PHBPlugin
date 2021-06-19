@@ -7,12 +7,14 @@ import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.users.inventory.BadgesComponent;
+import com.eu.habbo.messages.ServerMessage;
 import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertComposer;
 import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertKeys;
 import com.eu.habbo.plugin.events.users.UserKickEvent;
 import gnu.trove.map.hash.THashMap;
 
 import java.sql.*;
+import java.util.Map;
 
 public class PremiarCommand extends Command {
     public PremiarCommand(String permission, String[] keys)
@@ -122,7 +124,16 @@ public class PremiarCommand extends Command {
             keys.put("display", "BUBBLE");
             keys.put("image", "${image.library.url}notifications/fig/"+habbo.getHabboInfo().getLook()+".png");
             keys.put("message", Emulator.getTexts().getValue("commands.text.cmd_premiar.bubble").replace("%username%", habbo.getHabboInfo().getUsername()));
-            Emulator.getGameServer().getGameClientManager().sendBroadcastResponse(new BubbleAlertComposer(BubbleAlertKeys.RECEIVED_BADGE.key, keys));
+            final ServerMessage bubble = new BubbleAlertComposer("bubblelogin", (THashMap)keys).compose();
+
+            for (Map.Entry<Integer, Habbo> set : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().entrySet()) {
+                Habbo habbo2 = set.getValue();
+                if(habbo2.getHabboStats().cache.get("habboair") == "true"){
+                    habbo2.whisper(Emulator.getTexts().getValue("commands.text.cmd_premiar.bubble").replace("%username%", habbo.getHabboInfo().getUsername()));
+                } else {
+                    habbo2.getClient().sendResponse(bubble);
+                }
+            }
 
         }
 

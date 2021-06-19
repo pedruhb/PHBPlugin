@@ -58,6 +58,7 @@ import java.lang.reflect.Field;
 import java.sql.*;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Map;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -571,7 +572,22 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
                         .replace("%itemname%", event.catalogItem.getName())
                         .replace("%username%", event.habbo.getHabboInfo().getUsername())
                         .replace("%amount%", event.itemsList.size() == 1 ? "o" : event.itemsList.size() + ""));
-                Emulator.getGameServer().getGameClientManager().sendBroadcastResponse((new BubbleAlertComposer("boughtfurniture", points_keys)));
+
+                final ServerMessage bubble = new BubbleAlertComposer("boughtfurniture", (THashMap)points_keys).compose();
+
+                for (Map.Entry<Integer, Habbo> set : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().entrySet()) {
+                    Habbo habbo2 = set.getValue();
+                    if(habbo2.getHabboStats().cache.get("habboair") == "true"){
+                        habbo2.whisper(Emulator.getTexts().getValue("generic.furniture.bought")
+                                .replace("%is_limited%", event.catalogItem.isLimited() ? " LTD " : " ")
+                                .replace("%limited_display%", event.catalogItem.isLimited() ? " " + firstItem.getLimitedSells() + "/" + event.catalogItem.getLimitedStack() : "")
+                                .replace("%itemname%", event.catalogItem.getName())
+                                .replace("%username%", event.habbo.getHabboInfo().getUsername())
+                                .replace("%amount%", event.itemsList.size() == 1 ? "o" : event.itemsList.size() + ""));
+                    } else {
+                        habbo2.getClient().sendResponse(bubble);
+                    }
+                }
             }
         }
     }
