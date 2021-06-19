@@ -5,7 +5,7 @@ import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.messages.outgoing.catalog.*;
-import com.eu.habbo.phbplugin.override_packets.outgoing.OverrideMarketplaceConfigComposer;
+import com.eu.habbo.phbplugin.composers.outgoing.OverrideMarketplaceConfigComposer;
 
 public class UpdateCatalogCommand extends Command {
 

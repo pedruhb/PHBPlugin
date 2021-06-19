@@ -9,27 +9,25 @@ import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.habbohotel.wired.WiredTriggerType;
 import com.eu.habbo.messages.ICallable;
 import com.eu.habbo.messages.PacketManager;
+import com.eu.habbo.messages.ServerMessage;
 import com.eu.habbo.messages.incoming.Incoming;
 import com.eu.habbo.messages.incoming.MessageHandler;
 import com.eu.habbo.messages.outgoing.generic.alerts.BubbleAlertComposer;
 import com.eu.habbo.messages.outgoing.rooms.users.RoomUserRemoveComposer;
 import com.eu.habbo.messages.outgoing.users.UserDataComposer;
+import com.eu.habbo.phbplugin.composers.outgoing.RoomUserNameChangedComposerPlugin;
 import com.eu.habbo.phbplugin.interactiontypes.*;
 import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemHead;
 import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemLegs;
 import com.eu.habbo.phbplugin.interactiontypes.botem.InteractionBotemPlanet;
-import com.eu.habbo.phbplugin.override_packets.FurnitureClickedEvent;
-import com.eu.habbo.phbplugin.override_packets.HabboPurchasesCatalogItemEvent;
-import com.eu.habbo.phbplugin.override_packets.incoming.*;
-import com.eu.habbo.phbplugin.override_packets.incoming.marketplace.OverrideBuyItemEvent;
-import com.eu.habbo.phbplugin.override_packets.incoming.marketplace.OverrideSellItemEvent;
-import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserShoutEvent;
-import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserTalkEvent;
-import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserWhisperEvent;
+import com.eu.habbo.phbplugin.composers.FurnitureClickedEvent;
+import com.eu.habbo.phbplugin.composers.HabboPurchasesCatalogItemEvent;
+import com.eu.habbo.phbplugin.composers.incoming.*;
+import com.eu.habbo.phbplugin.composers.incoming.marketplace.OverrideBuyItemEvent;
+import com.eu.habbo.phbplugin.composers.incoming.marketplace.OverrideSellItemEvent;
 import com.eu.habbo.phbplugin.room.RoomLoaded;
 import com.eu.habbo.phbplugin.utils.RespectThread;
 import com.eu.habbo.phbplugin.utils.RoomCacheManager;
-import com.eu.habbo.phbplugin.utils.SimpleCacheManager;
 import com.eu.habbo.phbplugin.websockets.PHBWebSocket;
 import com.eu.habbo.phbplugin.websockets.WebSocketManager;
 import com.eu.habbo.phbplugin.websockets.clients.WebSocketClient;
@@ -65,14 +63,14 @@ import java.util.TimerTask;
 
 import static com.eu.habbo.phbplugin.chat.SistemaMencao.Mencao;
 import static com.eu.habbo.phbplugin.eventloader.PluginDatabaseRegister.checkPluginDB;
-import static com.eu.habbo.phbplugin.eventloader.RegisterCommandsPermissions.checkDatabase;
+import static com.eu.habbo.phbplugin.eventloader.LoadPermissions.checkDatabase;
 import static com.eu.habbo.phbplugin.eventloader.loadAll.loadAll;
 
 public class PHBPlugin extends HabboPlugin implements EventListener {
     public static PHBPlugin INSTANCE = null;
     private static final Logger LOGGER = LoggerFactory.getLogger(PHBPlugin.class);
 
-    public String PHBPluginVersion = "1.5";
+    public String PHBPluginVersion = "1.7";
 
     public Integer UsersPeak = 0;
     public Integer UsersPeakLastInsert = 0;
@@ -103,12 +101,6 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
             f.setAccessible(true);
             incoming = (THashMap<Integer, Class<? extends MessageHandler>>)f.get(packetManager);
 
-            incoming.remove(Incoming.RoomUserTalkEvent);
-            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RoomUserTalkEvent, (Class) OverrideRoomUserTalkEvent.class);
-            incoming.remove(Incoming.RoomUserShoutEvent);
-            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RoomUserShoutEvent, (Class) OverrideRoomUserShoutEvent.class);
-            incoming.remove(Incoming.RoomUserWhisperEvent);
-            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RoomUserWhisperEvent, (Class) OverrideRoomUserWhisperEvent.class);
             incoming.remove(Incoming.RoomPickupItemEvent);
             Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RoomPickupItemEvent, (Class) OverrideRoomPickupItemEvent.class);
             incoming.remove(Incoming.TriggerColorWheelEvent);
@@ -276,6 +268,20 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
                 }
             }, 0, Emulator.getConfig().getInt("phbplugin.peak.time") * 1000);
         }
+
+        /// BlockCMD
+        /*
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM phbplugin_roomblockcmd")) {
+            try (ResultSet set = statement.executeQuery()) {
+                while (set.next()) {
+                    ///... refactoring
+                }
+            }
+        } catch (SQLException e) {
+            Emulator.getLogging().logSQLException(e);
+        }*/
+
     }
 
     @EventHandler
@@ -572,29 +578,133 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
     @EventHandler
     public static void onStaffCommands(UserCommandEvent event) {
+    }
 
-        String message = "";
-        for (String s : event.args) {
-            message += s + " ";
+    @EventHandler
+    public static void UserExecuteCommandEvent(UserExecuteCommandEvent e){
+
+        /// Sistema de desativar comandos no quarto
+        if(Emulator.getConfig().getInt("phbplugin.blockcmd.enabled") == 1) {
+            if (e.habbo.getHabboInfo().getRank().getPermissions().get("acc_override_blockcmd").setting == PermissionSetting.DISALLOWED) {
+              try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                   PreparedStatement statement = connection.prepareStatement("SELECT COUNT(id) as total FROM phbplugin_roomblockcmd WHERE room_id = ? AND comando = ?;")) {
+                  statement.setInt(1, e.habbo.getHabboInfo().getCurrentRoom().getId());
+                  statement.setString(2, e.command.permission);
+                  try (ResultSet set = statement.executeQuery()) {
+                      if (set.next()) {
+                          Integer total = set.getInt("total");
+                          if (total >= 1) {
+                              e.habbo.whisper(Emulator.getTexts().getValue("commands.text.cmd_blockcmd.command.error"));
+                              e.setCancelled(true);
+                              return;
+                          }
+                      }
+                  }
+              } catch (SQLException err) {
+                  System.out.println(err);
+              }
+            }
         }
 
-        Integer roomid = 0;
-        if(event.habbo.getHabboInfo().getCurrentRoom() != null)
-            roomid = event.habbo.getHabboInfo().getCurrentRoom().getId();
-
-        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("INSERT INTO phbcommandlogs (user_id, room_id, timestamp, command, params, succes) VALUES (?,?,?,?,?,?);")) {
-            statement.setInt(1, event.habbo.getHabboInfo().getId());
-            statement.setInt(2, roomid);
-            statement.setInt(3, Emulator.getIntUnixTimestamp());
-            statement.setString(4, "");
-            statement.setString(5, message);
-            statement.setString(6, event.succes ? "yes" : "no");
-            statement.executeUpdate();
-        } catch (SQLException e) {
-            LOGGER.error("Caught SQL exception", e);
+        /// Log Staff Commands
+        if (e.habbo.getHabboInfo().getRank().getPermissions().get("acc_command_logger").setting == PermissionSetting.ALLOWED) {
+            String message = "";
+            for (String s : e.params) {
+                message += s + " ";
+            }
+            Integer roomid = 0;
+            if(e.habbo.getHabboInfo().getCurrentRoom() != null)
+                roomid = e.habbo.getHabboInfo().getCurrentRoom().getId();
+            try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("INSERT INTO phbcommandlogs (user_id, room_id, timestamp, command, params, succes) VALUES (?,?,?,?,?,?);")) {
+                statement.setInt(1, e.habbo.getHabboInfo().getId());
+                statement.setInt(2, roomid);
+                statement.setInt(3, Emulator.getIntUnixTimestamp());
+                statement.setString(4, e.command.getClass().getSimpleName());
+                statement.setString(5, message);
+                statement.setString(6, "yes");
+                statement.executeUpdate();
+            } catch (SQLException err) {
+                LOGGER.error("Caught SQL exception", err);
+            }
         }
     }
 
+    @EventHandler
+    public static void usernameTalkEvent(final UsernameTalkEvent event) throws Exception {
+        final ServerMessage prefixMessage = new RoomUserNameChangedComposerPlugin(event.habbo, true).compose();
+        event.setCustomComposer(prefixMessage);
+    }
+
+    public static String obterNick(final Habbo habbo, final boolean prefixo) {
+
+        if (!prefixo) {
+            return habbo.getHabboInfo().getUsername();
+        }
+
+        if(habbo.getHabboStats().cache.containsKey("emoji_command")) {
+            habbo.getHabboStats().cache.remove("emoji_command");
+            habbo.getHabboStats().cache.remove("emoji_value");
+            if(habbo.getHabboStats().cache.get("emoji_command").equals("emoji")) {
+                return "<img src='"+ Emulator.getConfig().getValue("phbplugin.command.emoji.url").replace("%id%", habbo.getHabboStats().cache.get("emoji_value").toString())+"' height='"+Emulator.getConfig().getInt("phbplugin.command.emoji.tamanho")+"' width='"+Emulator.getConfig().getInt("phbplugin.command.emoji.tamanho")+"'><br><br>         ";
+            }
+            else {
+                return "<img src='"+ Emulator.getConfig().getValue("phbplugin.command.emoji.user.url").replace("%look%", habbo.getHabboStats().cache.get("emoji_value").toString()) +"'>                            <br><br><br><br><br>                      ";
+            }
+        }
+
+        String Prefixo = habbo.getHabboStats().cache.get("prefixo").toString();
+        String CorNome = habbo.getHabboStats().cache.get("nome_cor").toString();
+        String CorPrefixo = habbo.getHabboStats().cache.get("prefixo_cor").toString();
+        String PrefixoFinal = "";
+        String Username = habbo.getHabboInfo().getUsername();
+
+        if(Prefixo == null)
+            Prefixo = "";
+        if(CorNome == null)
+            CorNome = "";
+        if(CorPrefixo == null)
+            CorPrefixo = "";
+
+        /// Prefixo
+        if(!Prefixo.equals("off")){
+            if(CorPrefixo.equals("off")){
+                PrefixoFinal = "["+Prefixo+"] ";
+            } else if(CorPrefixo.contains("rainbow")){
+                String newPrefixo = "";
+                for (int i = 0;i < Prefixo.length(); i++){
+                    newPrefixo += "<font color='"+gerarCorAleatoria()+"'>"+Prefixo.charAt(i)+"</font>";
+                }
+                PrefixoFinal = "<font color='"+gerarCorAleatoria()+"'>["+newPrefixo+"]</font> ";
+            } else if(CorPrefixo.equals("aleatorio")){
+                PrefixoFinal = "<font color='"+gerarCorAleatoria()+"'>["+Prefixo+"]</font> ";
+            } else {
+                PrefixoFinal = "<font color='"+CorPrefixo+"'>["+Prefixo+"]</font> ";
+            }
+        }
+
+        /// Cores de nome
+        if(CorNome.contains("rainbow")){
+            String newUsername = "";
+            for (int i = 0;i < Username.length(); i++){
+                newUsername += "<font color='"+gerarCorAleatoria()+"'>"+Username.charAt(i)+"</font>";
+            }
+            Username = newUsername;
+        } else if(CorNome.equals("aleatorio")){
+            Username = "<font color='"+gerarCorAleatoria()+"'>"+Username+"</font>";
+        } else if(CorNome.equals("off")){
+        } else {
+            Username = "<font color='"+CorNome+"'>"+Username+"</font>";
+        }
+
+        return PrefixoFinal+Username;
+
+    }
+
+    private static String gerarCorAleatoria(){
+        String[] cores = {"#ff0000","#ffa500", "#ffff00", "#008000", "#0000ff", "#4b0082", "#ee82ee", "#0ec6c9", "#e3eb0e", "#ac0eeb", "#ac0eeb", "#0c8996"};
+        int randomIndex = (int)(Math.random()*cores.length);
+        return cores[randomIndex];
+    }
 
     public static void main(String[] args)
     {

@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.override_packets.incoming;
+package com.eu.habbo.phbplugin.composers.incoming;
 
 import com.eu.habbo.messages.incoming.rooms.items.youtube.YoutubeRequestPlaylists;
 

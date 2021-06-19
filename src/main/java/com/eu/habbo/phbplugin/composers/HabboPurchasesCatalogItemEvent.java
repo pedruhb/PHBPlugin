@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.override_packets;
+package com.eu.habbo.phbplugin.composers;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.catalog.CatalogItem;

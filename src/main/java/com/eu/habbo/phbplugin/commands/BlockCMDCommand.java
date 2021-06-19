@@ -2,6 +2,7 @@ package com.eu.habbo.phbplugin.commands;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
+import com.eu.habbo.habbohotel.commands.CommandHandler;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 
 import java.sql.Connection;
@@ -45,7 +46,9 @@ public class BlockCMDCommand extends Command
                 gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_loteria.error"));
                 return true;
             }
-            String comando = strings[2];
+
+            String comando = CommandHandler.getCommand(strings[2]).permission;
+
             try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
                  PreparedStatement statement = connection.prepareStatement("INSERT INTO `phbplugin_roomblockcmd` (`room_id`, `comando`, `timestamp`, `user`) VALUES (?, ?, ?, ?);")) {
                 statement.setInt(1, gameClient.getHabbo().getHabboInfo().getCurrentRoom().getId());

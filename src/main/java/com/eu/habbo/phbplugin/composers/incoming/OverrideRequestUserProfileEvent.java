@@ -1,10 +1,10 @@
-package com.eu.habbo.phbplugin.override_packets.incoming;
+package com.eu.habbo.phbplugin.composers.incoming;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.users.HabboManager;
 import com.eu.habbo.messages.incoming.MessageHandler;
-import com.eu.habbo.phbplugin.override_packets.outgoing.OverrideUserProfileComposer;
+import com.eu.habbo.phbplugin.composers.outgoing.OverrideUserProfileComposer;
 
 public class OverrideRequestUserProfileEvent extends MessageHandler {
     @Override

@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.override_packets.outgoing;
+package com.eu.habbo.phbplugin.composers.outgoing;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.gameclients.GameClient;

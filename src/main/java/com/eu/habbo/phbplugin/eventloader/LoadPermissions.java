@@ -10,7 +10,7 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 
-public class RegisterCommandsPermissions {
+public class LoadPermissions {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PHBPlugin.class);
 
@@ -101,6 +101,8 @@ public class RegisterCommandsPermissions {
         reloadPermissions = registerPermission("cmd_loginstaff", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_beijar", "'0', '1'", "1", reloadPermissions);
         reloadPermissions = registerPermission("cmd_goto", "'0', '1'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("acc_command_logger", "'0', '1'", "0", reloadPermissions);
+
 
         if (reloadPermissions)
         {

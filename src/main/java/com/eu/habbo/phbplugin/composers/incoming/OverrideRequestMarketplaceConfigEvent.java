@@ -1,7 +1,7 @@
-package com.eu.habbo.phbplugin.override_packets.incoming;
+package com.eu.habbo.phbplugin.composers.incoming;
 
 import com.eu.habbo.messages.incoming.MessageHandler;
-import com.eu.habbo.phbplugin.override_packets.outgoing.OverrideMarketplaceConfigComposer;
+import com.eu.habbo.phbplugin.composers.outgoing.OverrideMarketplaceConfigComposer;
 
 public class OverrideRequestMarketplaceConfigEvent extends MessageHandler {
     @Override

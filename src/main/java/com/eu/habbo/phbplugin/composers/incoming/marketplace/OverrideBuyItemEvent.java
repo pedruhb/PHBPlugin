@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.override_packets.incoming.marketplace;
+package com.eu.habbo.phbplugin.composers.incoming.marketplace;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.catalog.marketplace.MarketPlace;

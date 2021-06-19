@@ -5,7 +5,6 @@ import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.messages.ServerMessage;
 import com.eu.habbo.messages.outgoing.habboway.nux.NuxAlertComposer;
-import com.eu.habbo.phbplugin.override_packets.prefixonome.OverrideRoomUserNameChangedComposer;
 
 public class EmojiCommand extends Command
 {
@@ -38,14 +37,7 @@ public class EmojiCommand extends Command
 
                 gameClient.getHabbo().getHabboStats().cache.put("emoji_command", "user");
                 gameClient.getHabbo().getHabboStats().cache.put("emoji_value", look);
-
-                ServerMessage prefixMessage = new OverrideRoomUserNameChangedComposer(gameClient.getHabbo(), true).compose();
-                ServerMessage clearPrefixMessage = new OverrideRoomUserNameChangedComposer(gameClient.getHabbo()).compose();
-
-                gameClient.sendResponse(prefixMessage);
                 gameClient.getHabbo().talk(" ");
-                gameClient.sendResponse(clearPrefixMessage);
-
                 return true;
 
             }  if(strings[1].equals("lista")) {
@@ -74,12 +66,7 @@ public class EmojiCommand extends Command
                 gameClient.getHabbo().getHabboStats().cache.put("emoji_command", "emoji");
                 gameClient.getHabbo().getHabboStats().cache.put("emoji_value", emojiId);
 
-                ServerMessage prefixMessage = new OverrideRoomUserNameChangedComposer(gameClient.getHabbo(), true).compose();
-                ServerMessage clearPrefixMessage = new OverrideRoomUserNameChangedComposer(gameClient.getHabbo()).compose();
-
-                gameClient.sendResponse(prefixMessage);
                 gameClient.getHabbo().talk(" ");
-                gameClient.sendResponse(clearPrefixMessage);
 
             }
         } else {
