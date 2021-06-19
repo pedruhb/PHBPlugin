@@ -37,7 +37,13 @@ public class GetHotelRandomUser extends Command
             Habbo habbo = set.getValue();
             GameClient client = habbo.getClient();
             if (client != null) {
-                client.sendResponse(bubblemessage);
+
+                if(client.getHabbo().getHabboStats().cache.get("habboair") == "true"){
+                    client.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_roomrandomuser.bubble").replace("%gameclient%", gameClient.getHabbo().getHabboInfo().getUsername()).replace("%username%", usersorteado.getHabboInfo().getUsername()));
+                } else {
+                    client.sendResponse(bubblemessage);
+                }
+
             }
         }
 
