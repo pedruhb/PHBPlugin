@@ -55,6 +55,7 @@ public class PluginDatabaseRegister {
         CriarTabelaloteria();
         CriarTabelaRedeemLogs();
         CriarTabelaWiredLogs();
+        CriarTabelaWiredDiamante();
 
     }
 
@@ -266,5 +267,18 @@ public class PluginDatabaseRegister {
         }
         return false;
     }
+
+    private static boolean CriarTabelaWiredDiamante() {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
+            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `phbplugin_wired_diamonds_onetime` ( `id` INT NULL AUTO_INCREMENT, `wired_id` INT NULL, `user_id` INT NULL, `room_id` INT NULL, INDEX `id` (`id`)) COLLATE='latin1_swedish_ci';")) {
+                statement.execute();
+                LOGGER.info("[PHB Plugin] - Criando tabela 'phbplugin_wired_diamonds_onetime'...");
+                return true;
+            }
+        } catch (SQLException e) {
+        }
+        return false;
+    }
+
 
 }

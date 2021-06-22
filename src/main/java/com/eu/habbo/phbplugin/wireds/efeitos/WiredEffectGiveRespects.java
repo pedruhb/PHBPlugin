@@ -99,8 +99,7 @@ public class WiredEffectGiveRespects extends InteractionWiredEffect {
             if (habbo == null) {
                 return false;
             }
-            final HabboStats habboStats2;
-            final HabboStats habboStats = habboStats2 = habbo.getHabboStats();
+            final HabboStats habboStats2 = habbo.getHabboStats();
             habboStats2.respectPointsReceived += respects;
             AchievementManager.progressAchievement(habbo, Emulator.getGameEnvironment().getAchievementManager().getAchievement("RespectEarned"), respects);
             return true;

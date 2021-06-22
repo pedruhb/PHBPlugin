@@ -97,11 +97,9 @@ public class WiredEffectGiveUserDuckets extends InteractionWiredEffect {
             if (roomUnit != null) {
                 Habbo habbo = room.getHabbo(roomUnit);
                 if (habbo != null) {
-                    if(value > 0) {
                         habbo.givePoints(0, value);
                         habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.giveduckets.success").replace("%value%", value.toString()));
                         PHBLogger.WiredCreditsLog(habbo.getHabboInfo().getId(), value, 0, habbo.getHabboInfo().getCurrentRoom().getId());
-                    }
                 }
             }
         }

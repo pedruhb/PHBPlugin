@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class WiredEffectFreezeUnfreezeUserEffect extends InteractionWiredEffect {
-    public static final WiredEffectType type = WiredEffectType.SHOW_MESSAGE;
+    public static final WiredEffectType type = WiredEffectType.RESET_TIMERS;
 
     protected String message = "";
 

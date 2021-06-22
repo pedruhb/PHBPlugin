@@ -97,11 +97,9 @@ public class WiredEffectGiveUserDiamonds extends InteractionWiredEffect {
             if (roomUnit != null) {
                 Habbo habbo = room.getHabbo(roomUnit);
                 if (habbo != null) {
-                    if(value > 0) {
                         habbo.givePoints(5, value);
                         habbo.whisper(Emulator.getTexts().getValue("phbplugin.wireds.givediamonds.success").replace("%value%", value.toString()));
                         PHBLogger.WiredCreditsLog(habbo.getHabboInfo().getId(), value, 5, habbo.getHabboInfo().getCurrentRoom().getId());
-                    }
                 }
             }
         }

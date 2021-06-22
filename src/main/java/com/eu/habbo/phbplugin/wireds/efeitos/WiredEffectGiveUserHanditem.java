@@ -94,11 +94,12 @@ public class WiredEffectGiveUserHanditem extends InteractionWiredEffect {
         if (this.message.length() > 0) {
             if (roomUnit != null) {
                 Habbo habbo = room.getHabbo(roomUnit);
-
                 if (habbo != null) {
                     Integer handitem = Integer.valueOf(message);
-                    habbo.getHabboInfo().getCurrentRoom().giveHandItem(habbo, handitem);
-                    return true;
+                    if(handitem > 0) {
+                        habbo.getHabboInfo().getCurrentRoom().giveHandItem(habbo, handitem);
+                        return true;
+                    }
                 }
             }
         }

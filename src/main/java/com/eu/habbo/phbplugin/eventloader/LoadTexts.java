@@ -502,6 +502,10 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_goto", ":goto");
             Emulator.getTexts().register("commands.texts.cmd_goto.invalido", "Quarto inválido!");
 
+            Emulator.getTexts().register("phbplugin.wired.givediamonds.onetime.error", "Você já recebeu seu diamante!");
+
+            Emulator.getTexts().register("wired.effect.userunfreeze.descongelado", "Você foi descongelado");
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }
