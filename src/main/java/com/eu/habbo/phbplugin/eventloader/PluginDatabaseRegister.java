@@ -56,7 +56,7 @@ public class PluginDatabaseRegister {
         CriarTabelaRedeemLogs();
         CriarTabelaWiredLogs();
         CriarTabelaWiredDiamante();
-
+        CriarTabelaWiredPontos();
     }
 
     private static boolean registerPermissionInt(String name, Integer defaultValue) {
@@ -279,6 +279,19 @@ public class PluginDatabaseRegister {
         }
         return false;
     }
+
+    private static boolean CriarTabelaWiredPontos() {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
+            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `phbplugin_wired_pontos` (`id` INT NOT NULL AUTO_INCREMENT,`user_id` INT NULL,`room_id` INT NULL,`timestamp` INT NULL,PRIMARY KEY (`id`)) COLLATE='latin1_swedish_ci';")) {
+                statement.execute();
+                LOGGER.info("[PHB Plugin] - Criando tabela 'phbplugin_wired_pontos'...");
+                return true;
+            }
+        } catch (SQLException e) {
+        }
+        return false;
+    }
+
 
 
 }
