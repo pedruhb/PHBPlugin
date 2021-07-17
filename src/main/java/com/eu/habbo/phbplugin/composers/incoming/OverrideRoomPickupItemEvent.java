@@ -31,6 +31,14 @@ public class OverrideRoomPickupItemEvent extends MessageHandler {
             return;
 
 
+        /// Check Login Staff
+        if (this.client.getHabbo().getHabboInfo().getRank().getPermissions().get("cmd_loginstaff").setting == PermissionSetting.ALLOWED) {
+            if(!this.client.getHabbo().getHabboStats().cache.containsKey("loginstaff")) {
+                this.client.getHabbo().whisper("Login Staff????");
+                return;
+            }
+        }
+
         if(this.client.getHabbo().getHabboStats().cache.containsKey("ViewInventoryCommand")){
             this.client.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_inv.onpickitem"));
             return;

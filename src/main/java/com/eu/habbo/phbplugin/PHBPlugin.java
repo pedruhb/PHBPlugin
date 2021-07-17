@@ -631,7 +631,7 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
 
         /// Log Staff Commands
         if (e.habbo.getHabboInfo().getRank().getPermissions().get("acc_command_logger").setting == PermissionSetting.ALLOWED) {
-            String message = "";
+            String message = ":";
             for (String s : e.params) {
                 message += s + " ";
             }
