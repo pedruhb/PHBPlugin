@@ -1,0 +1,41 @@
+{
+    "debug": true,
+    "website_url": "http://localhost",
+    "websocket_url": "ws://127.0.0.1:8443",
+    "functions": {
+        "walk_with_keys": true,
+        "interaction_user_menu": true
+    },
+    "texts": {
+        "debug": {
+            "types": {
+                "event": "EVENT",
+                "info": "INFO",
+                "error": "ERROR",
+                "incoming": "INCOMING",
+                "outgoing": "OUTGOING"
+            },
+            "connected": "The connection to the Websocket server has been opened.",
+            "disconnected": "The connection to the Websocket server has been closed."
+        },
+        "mention": {
+            "closeall": "Close All",
+            "you": "You"
+        },
+        "eventalert": {
+            "subtitle": "To disable/enable nitro use :nitrar",
+            "close": "Close"
+        },
+        "youtubetv": {
+            "select": "Select a video to watch"
+        },
+        "interactionMenu": {
+            "kiss": "Kiss %username%",
+            "hug": "Hug %username%",
+            "slime": "Throw slime on %username%",
+            "pull": "Pull %username%",
+            "push": "Push %username%",
+            "bomb": "Explode %username%"
+        }
+    }
+}
