@@ -176,7 +176,7 @@ window.addEventListener("load", () => {
     pluginStyle.rel = "stylesheet";
     pluginStyle.type = "text/css";
     document.head.appendChild(pluginStyle);
-    console.log("%cPHBPlugin%c\n\nThanks⠀to⠀use⠀PHBPlugin.\nTo⠀buy⠀this⠀plugin⠀access⠀https://phb.services⠀or⠀https://discord.gg/GZY3EQ3hEH\n\n", "color: #7289DA; -webkit-text-stroke: 2px black; font-size: 72px; font-weight: bold;", "");
+    console.log("%cPHBPlugin%c\n\nThanks⠀to⠀use⠀PHBPlugin.\nTo⠀buy⠀this⠀plugin⠀access⠀phb.services⠀or⠀discord.gg/GZY3EQ3hEH\n\n", "color: #7289DA; -webkit-text-stroke: 2px black; font-size: 72px; font-weight: bold;", "");
 
     setTimeout(() => {
         $.ajax({ url: PHBPluginConfig.configurationUrl, async: false, dataType: 'json', success: (data) => { PHBSettings = data; } });
