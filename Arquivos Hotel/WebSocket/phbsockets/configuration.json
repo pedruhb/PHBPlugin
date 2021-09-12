@@ -1,10 +1,14 @@
 {
     "debug": true,
-    "website_url": "http://localhost",
-    "websocket_url": "ws://127.0.0.1:8443",
+    "website_url": "https://pt.hubbiz.biz",
+    "websocket_url": "wss://wss.hubbiz.biz:8443",
     "functions": {
         "walk_with_keys": true,
-        "interaction_user_menu": true
+        "interaction_user_menu": true,
+        "eventalert": {
+            "avatar_image": "https://habbo.city/habbo-imaging/avatarimage?figure=%figure%&headonly=1&head_direction=4",
+            "image": "https://i.imgur.com/Pxt6LY2.png"
+        }
     },
     "texts": {
         "debug": {
@@ -23,11 +27,14 @@
             "you": "You"
         },
         "eventalert": {
+            "title": "Um evento está acontecendo!",
             "subtitle": "To disable/enable nitro use :nitrar",
-            "close": "Close"
+            "close": "Close",
+            "go": "Go!"
         },
         "youtubetv": {
-            "select": "Select a video to watch"
+            "select": "Select a video to watch",
+            "play": "Play video"
         },
         "interactionMenu": {
             "kiss": "Kiss %username%",
@@ -35,7 +42,8 @@
             "slime": "Throw slime on %username%",
             "pull": "Pull %username%",
             "push": "Push %username%",
-            "bomb": "Explode %username%"
+            "bomb": "Explode %username%",
+            "sex": "Sex with %username%"
         }
     }
 }
