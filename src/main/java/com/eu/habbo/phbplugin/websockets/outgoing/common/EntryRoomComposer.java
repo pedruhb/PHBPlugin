@@ -5,8 +5,9 @@ import com.google.gson.JsonPrimitive;
 
 public class EntryRoomComposer extends OutgoingWebMessage {
 
-    public EntryRoomComposer(Integer roomId) {
+    public EntryRoomComposer(Integer roomId, String roomName) {
         super("entryroom");
         this.data.add("roomid", new JsonPrimitive(roomId));
+        this.data.add("roomname", new JsonPrimitive(roomName));
     }
 }
