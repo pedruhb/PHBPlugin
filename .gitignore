@@ -24,3 +24,7 @@ hs_err_pid*
 /target/*.*
 /target/maven-status/*
 target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst
+
+.idea/
+/.idea
+.idea
