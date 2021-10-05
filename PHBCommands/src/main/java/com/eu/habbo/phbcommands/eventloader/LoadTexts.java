@@ -51,12 +51,6 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_closeroom", ":closeroom - Close the current room");
             Emulator.getTexts().register("commands.text.cmd_closeroom.ok", "The room was closed!");
 
-            Emulator.getTexts().register("commands.text.cmd_namecolor.success", "Cor alterada!");
-            Emulator.getTexts().register("commands.cmd_namecolor.keys", "nomecor;cornome;namecolor");
-            Emulator.getTexts().register("commands.description.cmd_namecolor", ":namecolor [color]");
-            Emulator.getTexts().register("commands.text.cmd_namecolor.example", "You must type :name color");
-            Emulator.getTexts().register("commands.text.cmd_namecolor.color", "Choose from colors: black, green, red, yellow, blue, brown or purple, rainbow or random. You can also see more colors in the store.");
-
             Emulator.getTexts().register("commands.cmd_cataltd.keys", "cataltd");
             Emulator.getTexts().register("commands.description.cmd_eventosoff", ":cataltd");
             Emulator.getTexts().register("commands.text.cmd_cataltd.notification", "A new rare has been added to the hotel, hurry up to be the first to buy!");
