@@ -25,8 +25,6 @@ public class PHBWebSocket {
             if (habbo2.isOnline()) {
                 if (habbo2.getHabboStats().cache.get("event_alert").toString().equals("false")) {
                     habbo2.whisper(Emulator.getTexts().getValue("commands.text.cmd_eventalert.disabledtext"));
-                } else if (habbo2.getHabboInfo().getRank().getPermissions().get("cmd_nitro").setting == PermissionSetting.ALLOWED && habbo2.getHabboStats().cache.get("nitro_enabled").toString().equalsIgnoreCase("true")) {
-                    habbo2.goToRoom(roomId);
                 } else {
                     sendWSForUser(enviar, habbo2);
                 }

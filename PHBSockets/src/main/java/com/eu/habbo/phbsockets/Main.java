@@ -25,6 +25,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Field;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 import static com.eu.habbo.phbsockets.eventloader.LoadPermissions.checkDatabase;
 import static com.eu.habbo.phbsockets.eventloader.PluginDatabaseRegister.checkPluginDB;
@@ -111,6 +115,17 @@ public class Main extends HabboPlugin implements EventListener {
     @EventHandler
     public static void onUserLoginEvent(UserLoginEvent event){
         PHBWebSocket.sendWSForUser(new SessionDataComposer(event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getUsername(), event.habbo.getHabboInfo().getCredits(), event.habbo.getHabboInfo().getLook()), event.habbo);
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT event_alert FROM users WHERE id = ?")) {
+            statement.setInt(1, event.habbo.getHabboInfo().getId());
+            try (ResultSet set = statement.executeQuery()) {
+                if (set.next()) {
+                    event.habbo.getHabboStats().cache.put("event_alert", set.getString("event_alert"));
+                }
+            }
+        } catch (SQLException e) {
+           LOGGER.error(e.getMessage());
+        }
     }
 
     public static void main(String[] args)
