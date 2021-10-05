@@ -44,7 +44,7 @@
                     </descriptorRefs>
                     <archive>
                         <manifest>
-                            <mainClass>java.com.eu.habbo.phbplugin.Main</mainClass>
+                            <mainClass>java.com.eu.habbo.phbcommands.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
