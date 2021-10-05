@@ -41,12 +41,13 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_prefix.ok", "Your prefix has been changed!");
             Emulator.getTexts().register("commands.cmd_prefix.keys", "prefix;setprefix;prefixo;tag");
 
-            Emulator.getTexts().register("commands.keys.cmd_textcolor", "cortexto;textocor;saycolor;textcolor;speechcolor");
+            Emulator.getTexts().register("commands.cmd_textcolor.keys", "cortexto;textocor;saycolor;textcolor;speechcolor");
             Emulator.getTexts().register("commands.description.cmd_textcolor", ":textcolor - changes the color of your speech.");
             Emulator.getTexts().register("commands.text.cmd_textcolor.erro", "You must type :text [color]");
             Emulator.getTexts().register("commands.text.cmd_textcolor.example", "Choose from colors: black, green, red, blue, cyan or purple.");
             Emulator.getTexts().register("commands.text.cmd_textcolor.ok", "Color changed!");
 
+            Emulator.getConfig().register("phbprefix.textcolor.enabled", "1");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

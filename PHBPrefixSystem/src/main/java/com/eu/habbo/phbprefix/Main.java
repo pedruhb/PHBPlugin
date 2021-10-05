@@ -3,9 +3,13 @@ package com.eu.habbo.phbprefix;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.messages.ServerMessage;
+import com.eu.habbo.phbprefix.eventloader.LoadConfig;
+import com.eu.habbo.phbprefix.eventloader.LoadPlayerCommands;
+import com.eu.habbo.phbprefix.eventloader.LoadTexts;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
+import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
 import com.eu.habbo.plugin.events.users.UserLoginEvent;
 import com.eu.habbo.plugin.events.users.UserTalkEvent;
 import com.eu.habbo.plugin.events.users.UsernameTalkEvent;
@@ -28,10 +32,16 @@ public class Main extends HabboPlugin implements EventListener {
     public void onEnable() {
         INSTANCE = this;
         Emulator.getPluginManager().registerEvents(this, this);
-        if (Emulator.isReady) {
-            checkDatabase();
-            checkPluginDB();
-        }
+    }
+
+    @EventHandler
+    public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws Exception {
+        checkDatabase();
+        checkPluginDB();
+        LoadPlayerCommands.loadPlayerCommands();
+        LoadTexts.loadTexts();
+        LoadConfig.loadConfig();
+        LOGGER.info("[PHBPrefixSystem] - Started!");
     }
 
     @Override
