@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="9a1f9669-0103-4626-b32f-75c158f4abab" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitattributes" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/6.7/fileChanges/last-build.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/6.7/fileHashes/fileHashes.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/6.7/gc.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/cache.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/checksums/checksums.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/gc.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/vcs-1/gc.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/discord.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Habbo_3_0_0.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__com_eu_habbo_Habbo_3_0_0.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__net_sf_trove4j_trove4j_3_0_3.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/phb_plugin_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/uiDesigner.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/Arcturus.exe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/Habbo-3.0.0-jar-with-dependencies.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/allandesign.ini" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/plugins/Apollyon-swf-exploit-fix.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/plugins/CopyRooms.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/plugins/CustomWired-1.0-PREVIEW.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/plugins/NitroWebsockets-3.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/plugins/RevisionTest-1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/plugins/avatarpoof-1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/plugins/exportrooms-1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/plugins/gamecenter-1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/Emulador/run.bat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SQL/Catálogo/cor nome.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SQL/Catálogo/cor prefixo.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SQL/Catálogo/loteria.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SQL/Catálogo/sql wireds.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SQL/Catálogo/tags.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/000000.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/02cdc6.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/07c93d.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/2C2C2C.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/370ee7.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/373737.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/525252.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/5E68FF.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/5E9EFF.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/5ECCFF.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/5EFFA5.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/5EFFE7.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/6e1ed1.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/745EFF.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/75FF5E.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/777777.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/87bed7.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/9E1C25.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/A15EFF.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/A532EE.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/B5FF5E.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/C15EFF.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/E0FF5E.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/F79A28.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/FF5E6D.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/FF5E9E.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/FF6F5E.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/FFBF5E.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/a9f011.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/dcae10.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/ee8f32.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/album1584/ff00de.gif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/10.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/100.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/101.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/102.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/103.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/104.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/106.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/107.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/108.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/109.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/11.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/110.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/111.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/112.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/113.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/114.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/115.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/116.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/117.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/118.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/119.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/12.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/120.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/121.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/122.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/123.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/124.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/125.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/126.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/127.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/128.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/129.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/13.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/130.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/131.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/132.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/133.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/134.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/135.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/136.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/137.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/138.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/139.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/14.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/140.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/141.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/142.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/143.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/144.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/145.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/146.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/147.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/148.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/149.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/15.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/150.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/151.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/152.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/153.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/154.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/155.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/156.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/157.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/158.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/159.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/16.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/160.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/161.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/162.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/163.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/164.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/165.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/166.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/167.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/168.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/169.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/17.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/170.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/171.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/172.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/173.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/174.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/175.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/176.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/177.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/178.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/179.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/18.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/180.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/181.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/182.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/183.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/184.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/185.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/186.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/187.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/188.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/189.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/19.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/21.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/22.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/23.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/24.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/25.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/26.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/27.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/28.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/29.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/3.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/30.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/31.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/32.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/33.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/34.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/35.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/36.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/37.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/38.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/39.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/4.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/40.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/41.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/42.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/43.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/44.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/45.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/46.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/47.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/48.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/49.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/50.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/51.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/52.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/53.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/54.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/55.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/56.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/57.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/58.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/59.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/6.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/60.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/61.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/62.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/63.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/64.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/65.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/66.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/67.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/68.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/69.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/7.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/70.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/71.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/72.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/73.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/74.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/75.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/76.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/77.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/78.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/79.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/8.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/80.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/81.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/82.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/83.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/84.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/85.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/86.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/87.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/88.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/89.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/9.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/90.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/91.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/92.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/93.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/94.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/95.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/96.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/97.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/98.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/99.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/c_images/phbplugin_emojis/index.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/gamedata/furnidata wireds.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/gamedata/habbopages/chat/emoji.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/irinc_highscore_remove.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/irinc_highscore_remove_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/irinc_highscore_team_remove.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/irinc_highscore_team_remove_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/irinc_w_farclick.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/irinc_w_farclick_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/irinc_w_freeze_unfreeze.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/irinc_w_freeze_unfreeze_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/irinc_w_givebadge.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/irinc_w_givebadge_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_act_closes_dices.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_act_closes_dices_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_act_forwa.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_act_forwa_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_act_tiles.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_act_tiles_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_act_toggle_moodlight.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_act_toggle_moodlight_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cnd_habbo_has_diamondz.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cnd_habbo_has_diamondz_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cnd_habbo_not_danc.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cnd_habbo_not_danc_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cstm_dancee.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cstm_dancee_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cstm_enable.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cstm_enable_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cstm_freeze.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cstm_freeze_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cstm_fswalk.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cstm_fswalk_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cstm_hnitem.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_cstm_hnitem_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_give_coins1.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_give_coins1_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_give_diamod.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_give_diamod_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_give_ducket.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_give_ducket_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_give_furni1.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_give_furni1_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_trg_afkkkdormeur.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_trg_afkkkdormeur_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_trg_cls_user6.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_trg_cls_user6_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_trg_leave_room.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_trg_leave_room_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_userr_youtb.swf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/SWF/hof_furni/dcr/wf_userr_youtb_icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/OLD/Inserir na Client.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/OLD/box.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/OLD/illumina-close.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/OLD/power.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/OLD/websocket_phb_code_19883fb4398n23089fbn4389n2.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/OLD/ws.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/phbsockets/Append to client.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/phbsockets/box.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/phbsockets/configuration.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/phbsockets/habbfont.woff" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/phbsockets/habbfont.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/phbsockets/habbfont2.woff" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/phbsockets/illumina-close.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/phbsockets/phbsocket_ds4nfg4932gfn29fn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/phbsockets/power.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WebSocket/phbsockets/ws.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arquivos Hotel/WiredTriggerType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tutoriais/Adicionado a loteria no catálogo.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tutoriais/Adicionando a compra de tags no catálogo.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/phb-plugin.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/PHBPlugin.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/chat/SistemaMencao.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/AboutCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/AddVideoYoutubeTvCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/AfkCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/AmarrarCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/BaterCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/BeijarCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/BemVindoCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/BlockCMDCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/BuilderCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/BuyRoomCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/CataLTDCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/CholaMaisCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/CloseDiceCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/CloseRoomCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/ColorADDCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/CorNomeCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/CorTextoCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/DisableEventAlertCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/DisableSexCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/DjCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/EditItemCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/EmojiCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/EmptyInventoryPHBCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/EventAlertSocketCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/FlagUserCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/FurniDataCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/GetHotelRandomUser.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/GetRoomRandomUser.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/GiveAchievementScore.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/GiveCreditsCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/GivePointsCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/GoToRoomCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/HotelImageSocketCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/HotelOpenIframePopUpCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/HotelVideoSocketCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/HugCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/InvisibleCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/LayCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/LoginStaffCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/LoteriaCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/LoteriaComprarCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/MudarDonoDoQuartoCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/NitroCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/NukeCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/OndeTaCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/OpenRoomCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/PHBPluginCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/PayCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/PrefixoCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/PrefixoCorCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/PremiarCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/PromocaoPremiarCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/RankAlertCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/RollDiceCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/RoomCooldownCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/RoomImageSocketCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/RoomOpenIframePopUpCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/RoomVideoSocketCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/RoomYoutubeMusicSocketCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/SellRoomCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/SetRoomAsPublicRoomCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/SexCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/ShowOnlinesCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/SitCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/SlimeCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/StaffsOnCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/SuperPullCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/SuperPushCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/TeleportRoomToMeCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/TeleportToMeCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/UpdateCatalogCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/UserInfoCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/UsersOnCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/ViewFakesCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/ViewInventoryCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/YoutubeCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/commands/YoutubeTVPlaylistManagerCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/FurnitureClickedEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/HabboPurchasesCatalogItemEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/OverrideRedeemItemEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/OverrideRequestMarketplaceConfigEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/OverrideRequestUserProfileEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/OverrideRequestWearingBadgesEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/OverrideRoomPickupItemEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/OverrideTradeStartEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/OverrideYoutubeRequestPlaylists.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/incoming.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/marketplace/OverrideBuyItemEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/incoming/marketplace/OverrideSellItemEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/outgoing/OverrideMarketplaceConfigComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/outgoing/OverrideUserProfileComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/composers/outgoing/RoomUserNameChangedComposerPlugin.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/eventloader/LoadConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/eventloader/LoadPermissions.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/eventloader/LoadPlayerCommands.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/eventloader/LoadTexts.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/eventloader/PHBLogger.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/eventloader/PluginDatabaseRegister.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/eventloader/loadAll.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/InteractionAlternativeYoutubeTV.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/InteractionArcas.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/InteractionConquistas.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/InteractionCorNome.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/InteractionCorPrefixo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/InteractionLoteria.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/InteractionPrefixo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/InteractionTrocaDeNome.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/InteractionVipRank.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/InteractionVipRankRemover.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/InteractionWebsocket.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/TriggerColorWheelEventOverride.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/botem/InteractionBotemHead.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/botem/InteractionBotemLegs.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/interactiontypes/botem/InteractionBotemPlanet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/rconcommands/CataLTDCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/rconcommands/DesligarEmuladorCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/rconcommands/ObtemInformacoesCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/rconcommands/ReiniciarEmuladorCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/rconcommands/ResponderMencaoCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/room/IsForSale.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/room/RoomLoaded.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/utils/JsonFactory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/utils/RespectThread.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/utils/RoomCacheManager.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/utils/SimpleCacheManager.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/utils/UtilityMethods.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/PHBWebSocket.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/WebSocketChannelReadRunnable.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/WebSocketManager.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/WebSocketMessageHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/clients/WebSocketClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/clients/WebSocketClientManager.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/IncomingWebMessage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/AbracarCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/BeijarCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/EditTVEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/EditarItemEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/EmpurrarCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/EnableCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/ExplodirCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/IrQuartoEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/MoveAvatarEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/PongEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/PuxarCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/ResponderMencao.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/ResponderUser.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/SSOTicketEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/SexCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/incoming/common/SlimeCommand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/OutgoingWebMessage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/CatalogWebsocketComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/EditarItemComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/EntryRoomComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/EventAlertComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/ExitRoomComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/HelloWorldComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/ImageComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/MencaoComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/OpenUrlComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/PingComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/SessionDataComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/UpdateCreditsComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/UserClickEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/VideoComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/YoutubeMusicComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/outgoing/common/YoutubeTVComposer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/websockets/security/SSLCertificateLoader.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/WiredHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/ativadores/WiredTriggerDiceRolled.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/ativadores/WiredTriggerHabboExitsRoom.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/ativadores/WiredTriggerRoomLoaded.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/ativadores/WiredTriggerUserRoomVote.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/ativadores/WiredTriggerUserTalk.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionBattleBanzaiGameActive.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionFreezeGameActive.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionHabboHasCredits.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionHabboHasDiamonds.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionHabboHasDuckets.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionHabboHasRank.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionHabboIsAFK.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionHabboIsDancing.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionHabboIsNotAFK.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionHabboNotOwnsFurni.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionHabboNotRank.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionHabboOwnsBadge.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionHabboOwnsFurni.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionMottoContains.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionNotBattleBanzaiGameActive.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionNotFreezeGameActive.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionNotHabboHasCredits.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionNotHabboHasDiamonds.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionNotHabboHasDuckets.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionNotHabboIsDancing.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionNotHabboOwnsBadge.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/condicoes/WiredConditionNotMottoContains.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/PHBWiredEffectWhisper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectCloseDices.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectFreezeUnfreezeUserEffect.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectFreezeUserEffect.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveDiamondsOneTime.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveRespects.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveScore.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveUserAchievement.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveUserBadge.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveUserCredits.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveUserDance.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveUserDiamonds.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveUserDuckets.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveUserEffect.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveUserFurni.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveUserFurniOneTime.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveUserHanditem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectGiveUserPoints.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectLowerFurni.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectOpenHabboPages.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectOpenIframe.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectOpenNewTab.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectRaiseFurni.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectRemoveBadge.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectRemoveInventoryFurni.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectRollerSpeed.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectSendAlert.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectSendUserToRoom.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectSendUserVideoImage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectSetBodyRotation.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectShowBubbleAlert.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectToggleMoodlight.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectUnFreezeUserEffect.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectUserFastwalk.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectUserLay.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectUserMute.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectUserSit.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectUserUnMute.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectUserWalkToFurni.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/eu/habbo/phbplugin/wireds/efeitos/WiredEffectWhisperRoom.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/plugin.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/plugin.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectId" id="1yxs0bUzKFgAC9JifWFkTRECHUW" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/PHBSockets" />
+    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9a1f9669-0103-4626-b32f-75c158f4abab" name="Changes" comment="" />
+      <created>1633204353951</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1633204353951</updated>
+      <workItem from="1633204356272" duration="777000" />
+      <workItem from="1633205145381" duration="667000" />
+      <workItem from="1633206513288" duration="777000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="oldMeFiltersMigrated" value="true" />
+  </component>
+</project>
