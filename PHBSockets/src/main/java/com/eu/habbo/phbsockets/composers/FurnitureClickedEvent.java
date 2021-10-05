@@ -1,6 +1,5 @@
 package com.eu.habbo.phbsockets.composers;
 
-import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.messages.ICallable;
@@ -9,11 +8,6 @@ import com.eu.habbo.phbsockets.websockets.PHBWebSocket;
 import com.eu.habbo.phbsockets.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbsockets.websockets.outgoing.common.EditarItemComposer;
 import com.eu.habbo.phbsockets.websockets.outgoing.common.MencaoComposer;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 
 public class FurnitureClickedEvent implements ICallable
 {

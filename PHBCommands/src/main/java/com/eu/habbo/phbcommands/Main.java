@@ -28,10 +28,8 @@ public class Main extends HabboPlugin implements EventListener {
 
     @Override
     public void onEnable() {
-        if (Emulator.isReady) {
-            checkDatabase();
-            checkPluginDB();
-        }
+        INSTANCE = this;
+        Emulator.getPluginManager().registerEvents(this, this);
     }
 
     @Override
@@ -44,11 +42,10 @@ public class Main extends HabboPlugin implements EventListener {
     }
 
     @EventHandler
-    public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws Exception {
+    public static void onEmulatorLoaded(EmulatorLoadedEvent event){
         checkDatabase();
         checkPluginDB();
         loadAll();
-
         LOGGER.info("[PHBCommands] - Plugin Started!");
 
         final ICallable callable1 = (ICallable)new FurnitureClickedEvent();

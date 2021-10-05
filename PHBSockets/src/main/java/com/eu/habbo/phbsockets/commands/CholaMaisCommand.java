@@ -8,7 +8,7 @@ import com.eu.habbo.phbsockets.websockets.outgoing.common.VideoComposer;
 
 public class CholaMaisCommand extends Command {
     public CholaMaisCommand() {
-        super(null, Emulator.getTexts().getValue("commands.keys.cmd_cholamais").split(";"));
+        super(null, "cholamais".split(";"));
     }
 
     @Override

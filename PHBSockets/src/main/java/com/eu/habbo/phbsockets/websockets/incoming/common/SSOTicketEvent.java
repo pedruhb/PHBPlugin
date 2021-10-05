@@ -21,7 +21,7 @@ public class SSOTicketEvent extends IncomingWebMessage<SSOTicketEvent.JSONSSOTic
             return;
         }
 
-        LOGGER.info("[PHB Plugin - WebSocket] - "+client.getHabbo().getHabboInfo().getUsername() + " se conectou ao servidor WebSocket.");
+        LOGGER.info("[PHBSockets] - "+client.getHabbo().getHabboInfo().getUsername() + " connected to the WebSocket server.");
 
         /// Envia json welcome
         WebSocketClient wsClient = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(client.getHabbo().getHabboInfo().getId());

@@ -9,11 +9,13 @@ import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
+import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import static com.eu.habbo.phblotto.eventloader.LoadPermissions.checkDatabase;
 import static com.eu.habbo.phblotto.eventloader.PluginDatabaseRegister.checkPluginDB;
+import static com.eu.habbo.phblotto.eventloader.loadAll.loadAll;
 
 public class Main extends HabboPlugin implements EventListener {
     public static Main INSTANCE = null;
@@ -24,11 +26,14 @@ public class Main extends HabboPlugin implements EventListener {
         INSTANCE = this;
         Emulator.getPluginManager().registerEvents(this, this);
         Emulator.getPluginManager().registerEvents(INSTANCE, new HabboPurchasesCatalogItemEvent());
+    }
 
-        if (Emulator.isReady) {
-            checkDatabase();
-            checkPluginDB();
-        }
+    @EventHandler
+    public static void onEmulatorLoaded(EmulatorLoadedEvent event) {
+        checkDatabase();
+        checkPluginDB();
+        loadAll();
+        LOGGER.info("[PHBLotto] - Started!");
     }
 
     @Override

@@ -1,26 +1,23 @@
 package com.eu.habbo.phbsockets;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.items.ItemInteraction;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.messages.ICallable;
 import com.eu.habbo.messages.PacketManager;
 import com.eu.habbo.messages.incoming.Incoming;
 import com.eu.habbo.messages.incoming.MessageHandler;
-import com.eu.habbo.phbsockets.interactiontypes.*;
 import com.eu.habbo.phbsockets.composers.FurnitureClickedEvent;
-import com.eu.habbo.phbsockets.composers.HabboPurchasesCatalogItemEvent;
-import com.eu.habbo.phbsockets.composers.incoming.*;
+import com.eu.habbo.phbsockets.composers.incoming.OverrideYoutubeRequestPlaylists;
 import com.eu.habbo.phbsockets.websockets.PHBWebSocket;
 import com.eu.habbo.phbsockets.websockets.WebSocketManager;
 import com.eu.habbo.phbsockets.websockets.clients.WebSocketClient;
-import com.eu.habbo.phbsockets.websockets.outgoing.OutgoingWebMessage;
-import com.eu.habbo.phbsockets.websockets.outgoing.common.*;
-import com.eu.habbo.phbsockets.wireds.effects.*;
+import com.eu.habbo.phbsockets.websockets.outgoing.common.EntryRoomComposer;
+import com.eu.habbo.phbsockets.websockets.outgoing.common.ExitRoomComposer;
+import com.eu.habbo.phbsockets.websockets.outgoing.common.SessionDataComposer;
+import com.eu.habbo.phbsockets.websockets.outgoing.common.UpdateCreditsComposer;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
-import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
 import com.eu.habbo.plugin.events.users.*;
 import gnu.trove.map.hash.THashMap;
@@ -28,11 +25,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Field;
-import java.sql.*;
 
-import static com.eu.habbo.phbsockets.chat.MentionSystem.Mencao;
-import static com.eu.habbo.phbsockets.eventloader.PluginDatabaseRegister.checkPluginDB;
 import static com.eu.habbo.phbsockets.eventloader.LoadPermissions.checkDatabase;
+import static com.eu.habbo.phbsockets.eventloader.PluginDatabaseRegister.checkPluginDB;
 import static com.eu.habbo.phbsockets.eventloader.loadAll.loadAll;
 
 public class Main extends HabboPlugin implements EventListener {
@@ -43,7 +38,6 @@ public class Main extends HabboPlugin implements EventListener {
     public void onEnable() {
         INSTANCE = this;
         Emulator.getPluginManager().registerEvents(this, this);
-        Emulator.getPluginManager().registerEvents(INSTANCE, new HabboPurchasesCatalogItemEvent());
 
         if (Emulator.isReady) {
             checkDatabase();
@@ -53,6 +47,8 @@ public class Main extends HabboPlugin implements EventListener {
 
     @Override
     public void onDisable() {
+        WebSocketManager.getInstance().stop();
+        WebSocketManager.getInstance().Dispose();
     }
 
     @Override
@@ -65,25 +61,55 @@ public class Main extends HabboPlugin implements EventListener {
         checkDatabase();
         checkPluginDB();
         loadAll();
-        LOGGER.info("[PHBCommands ] - Plugin Started!");
+
+        // Furnidata command
+        final ICallable callable1 = (ICallable)new FurnitureClickedEvent();
+        Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(99), callable1);
+        Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(210), callable1);
+
+        /// Websocket
+        WebSocketManager.Init();
+        WebSocketManager.getInstance().initializePipeline();
+        WebSocketManager.getInstance().connect();
+
+        LOGGER.info("[PHBSockets] - Websocket server started in " +
+                (WebSocketManager.getInstance().isSSL() ? "wss" : "ws") + "://" +
+                WebSocketManager.getInstance().getHost() + ":" + WebSocketManager.getInstance().getPort());
+
+        //replacing youtube tv packet
+        PacketManager packetManager = Emulator.getGameServer().getPacketManager();
+        Field f = PacketManager.class.getDeclaredField("incoming");
+        f.setAccessible(true);
+        THashMap<Integer, Class<? extends MessageHandler>> incoming = (THashMap<Integer, Class<? extends MessageHandler>>)f.get(packetManager);
+        incoming.remove(Incoming.YoutubeRequestPlaylists);
+        Emulator.getGameServer().getPacketManager().registerHandler(Incoming.YoutubeRequestPlaylists, OverrideYoutubeRequestPlaylists.class);
     }
 
+    @EventHandler
+    public void onUserCreditsEvent(UserCreditsEvent e) throws InterruptedException {
+        PHBWebSocket.sendWSForUser(new UpdateCreditsComposer(e.credits), e.habbo);
+    }
+
+    @EventHandler
+    public void UserEnterRoomEvent(UserEnterRoomEvent event) throws InterruptedException {
+        PHBWebSocket.sendWSForUser(new EntryRoomComposer(event.room.getId(), event.room.getName()), event.habbo);
+    }
+
+    @EventHandler
+    public void UserEnterRoomEvent(UserExitRoomEvent event) throws InterruptedException {
+        PHBWebSocket.sendWSForUser(new ExitRoomComposer(), event.habbo);
+    }
+
+    @EventHandler
+    public void onUserDisconnectEvent(UserDisconnectEvent e) {
+        WebSocketClient conn = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(e.habbo.getHabboInfo().getId());
+        if(conn != null) {
+            WebSocketManager.getInstance().getClientManager().disposeClient(conn);
+        }
+    }
 
     @EventHandler
     public static void onUserLoginEvent(UserLoginEvent event){
-
-        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT sex_enabled FROM users WHERE id = ?")) {
-            statement.setInt(1, event.habbo.getHabboInfo().getId());
-            try (ResultSet set = statement.executeQuery()) {
-                if (set.next()) {
-                    event.habbo.getHabboStats().cache.put("sex_enabled", set.getString("sex_enabled"));
-                }
-            }
-        } catch (SQLException e) {
-            Emulator.getLogging().logSQLException(e);
-        }
-
         PHBWebSocket.sendWSForUser(new SessionDataComposer(event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getUsername(), event.habbo.getHabboInfo().getCredits(), event.habbo.getHabboInfo().getLook()), event.habbo);
     }
 

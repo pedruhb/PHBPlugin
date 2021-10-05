@@ -2,17 +2,18 @@ package com.eu.habbo.phbrconcommands;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.users.Habbo;
+import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
+import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import static com.eu.habbo.phbrconcommands.eventloader.LoadPermissions.checkDatabase;
-import static com.eu.habbo.phbrconcommands.eventloader.PluginDatabaseRegister.checkPluginDB;
+import static com.eu.habbo.phbrconcommands.eventloader.loadAll.loadAll;
 
-public class PHBPlugin extends HabboPlugin implements EventListener {
-    public static PHBPlugin INSTANCE = null;
-    private static final Logger LOGGER = LoggerFactory.getLogger(PHBPlugin.class);
+public class Main extends HabboPlugin implements EventListener {
+    public static Main INSTANCE = null;
+    private static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
 
     @Override
     public void onEnable() {
@@ -20,9 +21,13 @@ public class PHBPlugin extends HabboPlugin implements EventListener {
         Emulator.getPluginManager().registerEvents(this, this);
 
         if (Emulator.isReady) {
-            checkDatabase();
-            checkPluginDB();
+            loadAll();
         }
+    }
+
+    @EventHandler
+    public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws Exception {
+       loadAll();
     }
 
     @Override

@@ -31,6 +31,7 @@ public class Main extends HabboPlugin implements EventListener {
     @Override
     public void onEnable() {
         INSTANCE = this;
+        Emulator.getPluginManager().registerEvents(this, this);
     }
 
     @Override
@@ -45,6 +46,18 @@ public class Main extends HabboPlugin implements EventListener {
 
     @EventHandler
     public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws Exception {
+
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
+            try (PreparedStatement statement = connection.prepareStatement("CREATE TABLE `graficos_phbplugin` (`id` INT(11) NOT NULL AUTO_INCREMENT,`onlines` INT(11) NULL DEFAULT NULL,`timestamp` INT(11) NULL DEFAULT NULL,PRIMARY KEY (`id`) USING BTREE,UNIQUE INDEX `timestamp` (`timestamp`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB ROW_FORMAT=COMPACT AUTO_INCREMENT=0;")) {
+                statement.execute();
+            }
+        } catch (SQLException e) {
+        }
+
+        Emulator.getConfig().register("phbplugin.peak.time.seconds", "10");
+
+        LOGGER.info("[PHBPeakSystem] Started!   Function time -> "+Emulator.getConfig().getInt("phbplugin.peak.time.seconds", 10));
+
         Timer timer = new Timer();
         timer.schedule(new TimerTask() {
             public void run() {

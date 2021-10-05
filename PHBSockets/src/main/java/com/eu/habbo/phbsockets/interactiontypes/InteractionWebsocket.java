@@ -1,7 +1,8 @@
 package com.eu.habbo.phbsockets.interactiontypes;
 
 import com.eu.habbo.habbohotel.items.Item;
-import com.eu.habbo.habbohotel.rooms.*;
+import com.eu.habbo.habbohotel.rooms.Room;
+import com.eu.habbo.habbohotel.rooms.RoomUnit;
 import com.eu.habbo.habbohotel.users.HabboItem;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

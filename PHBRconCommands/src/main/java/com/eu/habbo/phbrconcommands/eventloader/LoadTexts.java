@@ -1,12 +1,12 @@
 package com.eu.habbo.phbrconcommands.eventloader;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.phbrconcommands.PHBPlugin;
+import com.eu.habbo.phbrconcommands.Main;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class LoadTexts {
-    private static final Logger LOGGER = LoggerFactory.getLogger(PHBPlugin.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
 
     public static void loadTexts() {
         try {

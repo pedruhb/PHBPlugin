@@ -24,7 +24,7 @@ public class WebSocketManager extends Server {
     private final boolean SSL;
 
     public WebSocketManager() throws Exception {
-        super("WebSocket Server", Emulator.getConfig().getValue("ws.host", "127.0.0.1"), Emulator.getConfig().getInt("ws.port", 2053), 1, 2);
+        super("PHBSockets", Emulator.getConfig().getValue("phbsockets.host", "127.0.0.1"), Emulator.getConfig().getInt("phbsockets.port", 8443), 1, 2);
         this.clientManager = new WebSocketClientManager();
         this.incomingMessages = new THashMap<>();
         context = SSLCertificateLoader.getContext(Emulator.getConfig().getValue("ws.cert.pass", ""));

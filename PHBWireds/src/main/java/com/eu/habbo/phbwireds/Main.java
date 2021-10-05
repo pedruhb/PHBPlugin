@@ -12,6 +12,7 @@ import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
+import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,6 +36,13 @@ public class Main extends HabboPlugin implements EventListener {
     @Override
     public void onDisable() throws Exception {
 
+    }
+
+    @EventHandler
+    public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws Exception {
+        LoadTexts.loadTexts();
+        LoadConfig.loadConfig();
+        checkPluginDB();
     }
 
     @Override

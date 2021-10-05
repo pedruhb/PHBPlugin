@@ -112,7 +112,7 @@ public class WebSocketClientManager {
 
         if (client != null) {
             if(client.getHabbo() != null)
-                LOGGER.info("[PHB Plugin - WebSocket] - "+client.getHabbo().getHabboInfo().getUsername() + " foi desconectado do servidor WebSocket.");
+                LOGGER.info("[PHBSockets] - "+client.getHabbo().getHabboInfo().getUsername() + " has been disconnected from the websocket server.");
             client.dispose();
         }
         channel.deregister();

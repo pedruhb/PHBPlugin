@@ -48,6 +48,8 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_textcolor.ok", "Color changed!");
 
             Emulator.getConfig().register("phbprefix.textcolor.enabled", "1");
+
+            Emulator.getTexts().register("commands.description.cmd_prefix", ":prefix [prefix] - Set Prefix");
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }

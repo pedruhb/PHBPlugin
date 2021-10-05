@@ -1,17 +1,11 @@
 package com.eu.habbo.phbsockets.websockets.incoming.common;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.permissions.PermissionSetting;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.phbsockets.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbsockets.websockets.incoming.IncomingWebMessage;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 
 public class HugCommand extends IncomingWebMessage<HugCommand.JSONAbracarCommand> {
 

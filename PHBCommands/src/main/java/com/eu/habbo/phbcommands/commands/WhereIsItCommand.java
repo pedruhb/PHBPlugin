@@ -18,11 +18,11 @@ public class WhereIsItCommand extends Command implements EventListener
     public boolean handle(final GameClient gameClient, final String[] strings) throws Exception {
         if (gameClient.getHabbo().getHabboStats().cache.containsKey("whereisit")) {
             gameClient.getHabbo().getHabboStats().cache.remove("whereisit");
-            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_ondeta.disabled"));
+            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_whereisit.disabled"));
         }
         else {
             gameClient.getHabbo().getHabboStats().cache.put("whereisit", true);
-            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_ondeta.how"));
+            gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_whereisit.how"));
         }
         return true;
     }

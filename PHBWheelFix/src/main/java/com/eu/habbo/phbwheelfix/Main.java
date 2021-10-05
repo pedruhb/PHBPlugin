@@ -37,6 +37,8 @@ public class Main extends HabboPlugin implements EventListener {
     @EventHandler
     public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws Exception {
 
+        LOGGER.info("[PHBWheelFix] Started!");
+
         final PacketManager packetManager = Emulator.getGameServer().getPacketManager();
         Field f = null;
         THashMap<Integer, Class<? extends MessageHandler>> incoming = null;

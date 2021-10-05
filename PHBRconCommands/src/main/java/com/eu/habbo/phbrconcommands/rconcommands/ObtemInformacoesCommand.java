@@ -2,7 +2,6 @@ package com.eu.habbo.phbrconcommands.rconcommands;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.messages.rcon.RCONMessage;
-import com.eu.habbo.phbrconcommands.PHBPlugin;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;

@@ -12,11 +12,11 @@ public class LoadTexts {
         try {
             LOGGER.info("[PHBSockets] - Loading texts...");
 
-            Emulator.getTexts().register("fun.cmd_eventalert.keys", "eha;evento");
+            Emulator.getTexts().register("commands.cmd_eventalert.keys", "eha;evento");
             Emulator.getTexts().register("commands.description.cmd_eventalert", ":eha - Event Alert");
             Emulator.getTexts().register("commands.text.cmd_eventalert.disabledtext", "A new event is rolling, use the command :eventsoff to receive alerts.");
 
-            Emulator.getTexts().register("fun.cmd_roomvideo.keys", "roomvideo");
+            Emulator.getTexts().register("commands.cmd_roomvideo.keys", "roomvideo");
             Emulator.getTexts().register("commands.description.cmd_roomvideo", ":roomvideo - Opens a video popup in the room");
             Emulator.getTexts().register("commands.text.cmd_roomvideo.error", "You have not entered a valid link (Youtube, Twitch, Facebook, Xvideos or PornHUB)");
             Emulator.getTexts().register("commands.text.cmd_roomvideo.owner", "You cannot use this command here.");
@@ -24,10 +24,10 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.cmd_hotelvideo.keys", "hotelvideo");
             Emulator.getTexts().register("commands.description.cmd_hotelvideo", ":hotelvideo link");
 
-            Emulator.getTexts().register("commands.cmd_eventosoff.keys", "eventsoff");
-            Emulator.getTexts().register("commands.description.cmd_eventosoff", ":eventsoff");
-            Emulator.getTexts().register("commands.text.cmd_eventosoff.disabled", "You will now no longer receive event alerts!");
-            Emulator.getTexts().register("commands.text.cmd_eventosoff.enabled", "You will now return to receiving event alerts!");
+            Emulator.getTexts().register("commands.cmd_disablealertevent.keys", "eventsoff");
+            Emulator.getTexts().register("commands.description.cmd_disablealertevent", ":eventsoff");
+            Emulator.getTexts().register("commands.text.cmd_disablealertevent.disabled", "You will now no longer receive event alerts!");
+            Emulator.getTexts().register("commands.text.cmd_disablealertevent.enabled", "You will now return to receiving event alerts!");
 
             Emulator.getTexts().register("commands.description.cmd_furnidata", ":furnidata");
             Emulator.getTexts().register("commands.cmd_furnidata.keys", "furnidata");
@@ -39,15 +39,15 @@ public class LoadTexts {
             Emulator.getTexts().register("phbsockets.mention.reply", "The next message sent will be addressed to user %username%.");
             Emulator.getTexts().register("phbsockets.mention.replied", "Your message has been sent to %username%.");
 
-            Emulator.getTexts().register("commands.keys.cmd_roomimage", "roomimage");
+            Emulator.getTexts().register("commands.cmd_roomimage.keys", "roomimage");
             Emulator.getTexts().register("commands.description.cmd_roomimage", ":roomimage - Opens an image popup in the room");
             Emulator.getTexts().register("commands.text.cmd_roomimage.url", "You have not entered a valid image url.");
             Emulator.getTexts().register("commands.text.cmd_roomimage.owner", "You cannot use this command here.");
 
-            Emulator.getTexts().register("commands.keys.cmd_hotelimage", "hotelimage");
+            Emulator.getTexts().register("commands.cmd_hotelimage.keys", "hotelimage");
             Emulator.getTexts().register("commands.description.cmd_hotelimage", ":hotelimage - Opens an image popup in the entire hotel");
 
-            Emulator.getTexts().register("commands.keys.cmd_edititem", "edititem");
+            Emulator.getTexts().register("commands.cmd_edititem.keys", "edititem");
             Emulator.getTexts().register("commands.description.cmd_edititem", ":edititem - Edit item");
             Emulator.getTexts().register("commands.text.cmd_edititem.invalidfurni", "Item %id% does not exist!");
             Emulator.getTexts().register("commands.text.cmd_edititem.invalidparam", "Invalid parameter!");
@@ -63,39 +63,40 @@ public class LoadTexts {
             Emulator.getTexts().register("phbsockets.youtube.api.error", "Error with Youtube API, please try again later.");
             Emulator.getTexts().register("phbsockets.youtube.api.config", "YouTube API has not been configured, configure in emulator_settings.");
 
-            Emulator.getTexts().register("commands.keys.cmd_youtube", "youtube");
+            Emulator.getTexts().register("commands.cmd_youtube.keys", "youtube");
             Emulator.getTexts().register("commands.description.cmd_youtube", ":youtube - Search a Youtube video");
             Emulator.getTexts().register("commands.texts.cmd_youtube.error", "You have not entered the name of the video you would like to play.");
             Emulator.getTexts().register("commands.texts.cmd_youtube.success", "Playing %title% video in the room.");
 
-            Emulator.getTexts().register("commands.keys.cmd_addvideo", "addvideo");
-            Emulator.getTexts().register("commands.description.cmd_addvideo", ":addvideo - Add video to your youtube tv playlist");
-            Emulator.getTexts().register("commands.cmd_addvideo.error", "You have not entered the name of the video you would like to add to your tv.");
-            Emulator.getTexts().register("commands.cmd_addvideo.success", "The video %title% from channel %channel% has been added to your playlist.");
+            Emulator.getTexts().register("commands.cmd_addvideo_youtubetv.keys", "addvideo");
+            Emulator.getTexts().register("commands.description.cmd_addvideo_youtubetv", ":addvideo - Add video to your youtube tv playlist");
+            Emulator.getTexts().register("commands.cmd_addvideo_youtubetv.error", "You have not entered the name of the video you would like to add to your tv.");
+            Emulator.getTexts().register("commands.cmd_addvideo_youtubetv.success", "The video %title% from channel %channel% has been added to your playlist.");
 
-            Emulator.getTexts().register("commands.keys.cmd_gerenciartv", "managetv");
-            Emulator.getTexts().register("commands.description.cmd_gerenciartv", ":managetv - Manage your Youtube Tv Playlist");
-            Emulator.getTexts().register("commands.text.cmd_managetv.list", "list");
-            Emulator.getTexts().register("commands.text.cmd_managetv.remove", "remove");
-            Emulator.getTexts().register("commands.text.cmd_managetv.error", "You must type :managetv list or :managetv remove id.");
-            Emulator.getTexts().register("commands.text.cmd_managetv.listing", "Listing videos in your playlist:");
-            Emulator.getTexts().register("commands.text.cmd_managetv.howremove", "To remove a video use :managetv remove id");
-            Emulator.getTexts().register("commands.text.cmd_managetv.removed", "The video has been removed from your playlist.");
+            Emulator.getTexts().register("commands.cmd_manage_youtubetv.keys", "managetv");
+            Emulator.getTexts().register("commands.description.cmd_manage_youtubetv", ":managetv - Manage your Youtube Tv Playlist");
+            Emulator.getTexts().register("commands.text.cmd_manage_youtubetv.list", "list");
+            Emulator.getTexts().register("commands.text.cmd_manage_youtubetv.remove", "remove");
+            Emulator.getTexts().register("commands.text.cmd_manage_youtubetv.error", "You must type :managetv list or :managetv remove id.");
+            Emulator.getTexts().register("commands.text.cmd_manage_youtubetv.listing", "Listing videos in your playlist:");
+            Emulator.getTexts().register("commands.text.cmd_manage_youtubetv.howremove", "To remove a video use :managetv remove id");
+            Emulator.getTexts().register("commands.text.cmd_manage_youtubetv.removed", "The video has been removed from your playlist.");
 
-            Emulator.getTexts().register("commands.keys.cmd_youtubemusic", "roommusic;musica;music;youtubemusic;musicayoutube");
+            Emulator.getTexts().register("commands.cmd_youtubemusic.keys", "roommusic;musica;music;youtubemusic;musicayoutube");
             Emulator.getTexts().register("commands.description.cmd_youtubemusic", ":roommusic");
             Emulator.getTexts().register("commands.text.cmd_youtubemusic.success", "Opening %title% song in the room.");
 
-            Emulator.getTexts().register("commands.keys.cmd_roomiframe", "roomiframe");
+            Emulator.getTexts().register("commands.cmd_roomiframe.keys", "roomiframe");
+            Emulator.getTexts().register("commands.description.cmd_roomiframe", ":roomiframe");
             Emulator.getTexts().register("commands.text.cmd_roomiframe", ":roomiframe");
             Emulator.getTexts().register("commands.text.cmd_roomiframe.error", "You must use :roomiframe url");
             Emulator.getTexts().register("commands.text.cmd_roomiframe.owner", "You are not allowed to use the command in this room.");
 
-            Emulator.getTexts().register("commands.keys.cmd_hoteliframe", "hoteliframe");
+            Emulator.getTexts().register("commands.cmd_hoteliframe.keys", "hoteliframe");
             Emulator.getTexts().register("commands.text.cmd_hoteliframe", ":hoteliframe - Open an iframe popup");
             Emulator.getTexts().register("commands.text.cmd_hoteliframe.error", "You must use :hoteliframe url");
 
-            Emulator.getTexts().register("commands.keys.cmd_disablesex", "disablesex");
+            Emulator.getTexts().register("commands.cmd_disablesex.keys", "disablesex");
             Emulator.getTexts().register("commands.description.cmd_disablesex", ":disablesex - Disable sex command");
             Emulator.getTexts().register("commands.text.cmd_disablesex.disabled", "Now you can't have sex anymore!");
             Emulator.getTexts().register("commands.text.cmd_disablesex.enabled", "Now you will be able to get laid again!");
@@ -166,7 +167,11 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_hug.hugger", "* Hugs %huggedperson% tightly *");
             Emulator.getTexts().register("commands.text.cmd_hug.tofar", "%huggedperson% is too far to hug. Get a bit closer and try again!");
 
+            Emulator.getTexts().register("commands.cmd_coloradd.keys", "coloradd");
+            Emulator.getTexts().register("commands.description.cmd_coloradd", ":coloradd - Assistance for the colorblind");
 
+            Emulator.getTexts().register("commands.description.cmd_cataltd", ":cataltd - Update catalog and send new ltd alert.");
+            Emulator.getTexts().register("commands.cmd_cataltd.keys", "cataltd");
         } catch (Exception ex) {
            LOGGER.info(ex.getMessage());
         }

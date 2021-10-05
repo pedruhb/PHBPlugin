@@ -92,10 +92,10 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_hit.2", "*Take this punch in the face %username%*");
 
             Emulator.getTexts().register("commands.cmd_whereisit.keys", "whereisit;whereitis;ondeta");
-            Emulator.getTexts().register("commands.description.cmd_ondeta", ":whereisit + double click in furni ");
-            Emulator.getTexts().register("commands.text.cmd_ondeta.disabled", "The command has been disabled!");
-            Emulator.getTexts().register("commands.text.cmd_ondeta.how", "Double click on the furni you want to know where it is in the catalog, to disable this function just use the command again.");
-            Emulator.getTexts().register("commands.text.cmd_ondeta.message", "You can find this furni in the store, visit the page \"%pagename%\".");
+            Emulator.getTexts().register("commands.description.cmd_whereisit", ":whereisit + double click in furni ");
+            Emulator.getTexts().register("commands.text.cmd_whereisit.disabled", "The command has been disabled!");
+            Emulator.getTexts().register("commands.text.cmd_whereisit.how", "Double click on the furni you want to know where it is in the catalog, to disable this function just use the command again.");
+            Emulator.getTexts().register("commands.text.cmd_whereisit.message", "You can find this furni in the store, visit the page \"%pagename%\".");
 
             Emulator.getTexts().register("phbplugin.generic.userinvalid", "Invalid User!");
 
@@ -256,6 +256,13 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_roomrandomuser", ":roomrandomuser - Pick random online user");
             Emulator.getTexts().register("commands.text.cmd_roomrandomuser.bubble", "%gameclient% raffled user %username%!");
             Emulator.getTexts().register("commands.text.cmd_roomrandomuser.whisper", "You have chosen the user %username%!");
+
+            Emulator.getTexts().register("commands.cmd_sit.keys", "sit;sentar");
+            Emulator.getTexts().register("commands.cmd_hit.keys", "hit;bater");
+
+            Emulator.getTexts().register("commands.description.cmd_hidewired", ":hidewired - Hide wired furni in room");
+            Emulator.getTexts().register("commands.description.cmd_superpush", ":superpush - Push user");
+            Emulator.getTexts().register("commands.cmd_hit.keys", "hit;bater");
 
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);

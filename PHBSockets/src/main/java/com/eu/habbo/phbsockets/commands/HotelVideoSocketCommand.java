@@ -3,7 +3,6 @@ package com.eu.habbo.phbsockets.commands;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
-import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.phbsockets.websockets.PHBWebSocket;
 import com.eu.habbo.phbsockets.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbsockets.websockets.outgoing.common.VideoComposer;

@@ -3,7 +3,6 @@ package com.eu.habbo.phbsockets.composers;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.catalog.CatalogItem;
 import com.eu.habbo.habbohotel.items.Item;
-import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.users.HabboBadge;
 import com.eu.habbo.habbohotel.users.HabboItem;
@@ -11,8 +10,7 @@ import com.eu.habbo.habbohotel.users.inventory.BadgesComponent;
 import com.eu.habbo.messages.outgoing.inventory.InventoryBadgesComposer;
 import com.eu.habbo.messages.outgoing.inventory.InventoryRefreshComposer;
 import com.eu.habbo.messages.outgoing.users.UserBadgesComposer;
-import com.eu.habbo.messages.outgoing.users.UserDataComposer;
-import com.eu.habbo.phbsockets.interactiontypes.*;
+import com.eu.habbo.phbsockets.interactiontypes.InteractionWebsocket;
 import com.eu.habbo.phbsockets.websockets.PHBWebSocket;
 import com.eu.habbo.phbsockets.websockets.outgoing.common.CatalogWebsocketComposer;
 import com.eu.habbo.plugin.EventHandler;
@@ -22,7 +20,6 @@ import gnu.trove.set.hash.THashSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.sql.*;
 import java.util.List;
 
 public class HabboPurchasesCatalogItemEvent implements EventListener {
