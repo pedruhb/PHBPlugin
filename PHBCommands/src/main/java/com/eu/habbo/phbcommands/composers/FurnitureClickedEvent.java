@@ -25,7 +25,11 @@ public class FurnitureClickedEvent implements ICallable
                      statement.setInt(1, item.getBaseItem().getId());
                     try (ResultSet set = statement.executeQuery()) {
                         while (set.next()) {
-                            messageHandler.client.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_whereisit.message").replace("%pagename%", set.getString("pagename")));
+                            if(set.getString("pagename") != null) {
+                                messageHandler.client.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_whereisit.message").replace("%pagename%", set.getString("pagename")));
+                            } else {
+                                messageHandler.client.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_whereisit.unknow"));
+                            }
                         }
                     }
                 } catch (SQLException e) {

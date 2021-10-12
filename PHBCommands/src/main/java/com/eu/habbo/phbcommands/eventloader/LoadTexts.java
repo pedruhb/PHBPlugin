@@ -96,6 +96,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.text.cmd_whereisit.disabled", "The command has been disabled!");
             Emulator.getTexts().register("commands.text.cmd_whereisit.how", "Double click on the furni you want to know where it is in the catalog, to disable this function just use the command again.");
             Emulator.getTexts().register("commands.text.cmd_whereisit.message", "You can find this furni in the store, visit the page \"%pagename%\".");
+            Emulator.getTexts().register("commands.text.cmd_whereisit.unknow", "Unknow furni!");
 
             Emulator.getTexts().register("phbplugin.generic.userinvalid", "Invalid User!");
 
