@@ -6,8 +6,8 @@ import com.eu.habbo.messages.ICallable;
 import com.eu.habbo.messages.incoming.MessageHandler;
 import com.eu.habbo.phbsockets.websockets.PHBWebSocket;
 import com.eu.habbo.phbsockets.websockets.outgoing.OutgoingWebMessage;
-import com.eu.habbo.phbsockets.websockets.outgoing.common.EditarItemComposer;
-import com.eu.habbo.phbsockets.websockets.outgoing.common.MencaoComposer;
+import com.eu.habbo.phbsockets.websockets.outgoing.common.EditItemComposer;
+import com.eu.habbo.phbsockets.websockets.outgoing.common.MentionComposer;
 
 public class FurnitureClickedEvent implements ICallable
 {
@@ -53,7 +53,7 @@ public class FurnitureClickedEvent implements ICallable
                 message = message + "\r\n<b>items/room</b>\r\n- item id: " + item.getId() + "\r- user id: " + item.getUserId() + "\r- x:  " + item.getX() + "\r- y:  " + item.getY() + "\r- z:  " + item.getZ() + "\r- State:  " + state + "\r";
                 messageHandler.client.getHabbo().alert(message);
 
-                PHBWebSocket.sendWSForUser(new MencaoComposer("Item: " + item.getBaseItem().getFullName() + "\r\nBaseId: "+item.getBaseItem().getId(),":furnidata",0),messageHandler.client.getHabbo());
+                PHBWebSocket.sendWSForUser(new MentionComposer("Item: " + item.getBaseItem().getFullName() + "\r\nBaseId: "+item.getBaseItem().getId(),":furnidata",0),messageHandler.client.getHabbo());
             }
         }
 
@@ -64,7 +64,7 @@ public class FurnitureClickedEvent implements ICallable
             final HabboItem item = room.getHabboItem(itemId);
             messageHandler.isCancelled = true;
             if (room != null) {
-                OutgoingWebMessage socket = new EditarItemComposer(item.getBaseItem().getId());
+                OutgoingWebMessage socket = new EditItemComposer(item.getBaseItem().getId());
                 PHBWebSocket.sendWSForUser(socket, messageHandler.client.getHabbo());
             }
         }

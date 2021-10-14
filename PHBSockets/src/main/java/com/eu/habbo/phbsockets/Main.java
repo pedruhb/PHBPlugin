@@ -7,6 +7,7 @@ import com.eu.habbo.messages.PacketManager;
 import com.eu.habbo.messages.incoming.Incoming;
 import com.eu.habbo.messages.incoming.MessageHandler;
 import com.eu.habbo.phbsockets.composers.FurnitureClickedEvent;
+import com.eu.habbo.phbsockets.composers.incoming.OverrideRequestWearingBadgesEvent;
 import com.eu.habbo.phbsockets.composers.incoming.OverrideYoutubeRequestPlaylists;
 import com.eu.habbo.phbsockets.websockets.PHBWebSocket;
 import com.eu.habbo.phbsockets.websockets.WebSocketManager;
@@ -66,6 +67,22 @@ public class Main extends HabboPlugin implements EventListener {
         checkPluginDB();
         loadAll();
 
+        // Incoming replace
+        final PacketManager packetManager = Emulator.getGameServer().getPacketManager();
+        Field f = null;
+        THashMap<Integer, Class<? extends MessageHandler>> incoming = null;
+        try {
+            f = PacketManager.class.getDeclaredField("incoming");
+            f.setAccessible(true);
+            incoming = (THashMap<Integer, Class<? extends MessageHandler>>) f.get(packetManager);
+            incoming.remove(Incoming.RequestWearingBadgesEvent);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RequestWearingBadgesEvent, OverrideRequestWearingBadgesEvent.class);
+            incoming.remove(Incoming.YoutubeRequestPlaylists);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.YoutubeRequestPlaylists, OverrideYoutubeRequestPlaylists.class);
+        } catch (Exception e) {
+            LOGGER.error(e.getMessage());
+        }
+
         // Furnidata command
         final ICallable callable1 = (ICallable)new FurnitureClickedEvent();
         Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(99), callable1);
@@ -79,14 +96,6 @@ public class Main extends HabboPlugin implements EventListener {
         LOGGER.info("[PHBSockets] - Websocket server started in " +
                 (WebSocketManager.getInstance().isSSL() ? "wss" : "ws") + "://" +
                 WebSocketManager.getInstance().getHost() + ":" + WebSocketManager.getInstance().getPort());
-
-        //replacing youtube tv packet
-        PacketManager packetManager = Emulator.getGameServer().getPacketManager();
-        Field f = PacketManager.class.getDeclaredField("incoming");
-        f.setAccessible(true);
-        THashMap<Integer, Class<? extends MessageHandler>> incoming = (THashMap<Integer, Class<? extends MessageHandler>>)f.get(packetManager);
-        incoming.remove(Incoming.YoutubeRequestPlaylists);
-        Emulator.getGameServer().getPacketManager().registerHandler(Incoming.YoutubeRequestPlaylists, OverrideYoutubeRequestPlaylists.class);
     }
 
     @EventHandler
@@ -116,11 +125,12 @@ public class Main extends HabboPlugin implements EventListener {
     public static void onUserLoginEvent(UserLoginEvent event){
         PHBWebSocket.sendWSForUser(new SessionDataComposer(event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getUsername(), event.habbo.getHabboInfo().getCredits(), event.habbo.getHabboInfo().getLook()), event.habbo);
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT event_alert FROM users WHERE id = ?")) {
+             PreparedStatement statement = connection.prepareStatement("SELECT event_alert, sex_enabled FROM users WHERE id = ?")) {
             statement.setInt(1, event.habbo.getHabboInfo().getId());
             try (ResultSet set = statement.executeQuery()) {
                 if (set.next()) {
                     event.habbo.getHabboStats().cache.put("event_alert", set.getString("event_alert"));
+                    event.habbo.getHabboStats().cache.put("sex_enabled", set.getString("sex_enabled"));
                 }
             }
         } catch (SQLException e) {

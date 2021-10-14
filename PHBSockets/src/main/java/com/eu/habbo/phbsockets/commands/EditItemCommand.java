@@ -7,7 +7,7 @@ import com.eu.habbo.habbohotel.items.Item;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.messages.outgoing.rooms.RoomRelativeMapComposer;
 import com.eu.habbo.phbsockets.websockets.PHBWebSocket;
-import com.eu.habbo.phbsockets.websockets.outgoing.common.EditarItemComposer;
+import com.eu.habbo.phbsockets.websockets.outgoing.common.EditItemComposer;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -133,7 +133,7 @@ public class EditItemCommand extends Command
                     gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_edititem.invalidfurni").replace("%id%", itemid.toString()));
                     return true;
                  } else {
-                        PHBWebSocket.sendWSForUser(new EditarItemComposer(baseItem.getId()), gameClient.getHabbo());
+                        PHBWebSocket.sendWSForUser(new EditItemComposer(baseItem.getId()), gameClient.getHabbo());
                     return true;
                     }
                 }

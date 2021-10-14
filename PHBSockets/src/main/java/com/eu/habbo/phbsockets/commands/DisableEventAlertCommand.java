@@ -32,7 +32,7 @@ public class DisableEventAlertCommand extends Command
         /// Altera na DB
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
              PreparedStatement pstmt = connection.prepareStatement("UPDATE users SET event_alert = ? WHERE id = ? LIMIT 1", Statement.RETURN_GENERATED_KEYS)) {
-            pstmt.setString(1, gameClient.getHabbo().getHabboStats().cache.get("event_alert").toString());
+            pstmt.setString(1, gameClient.getHabbo().getHabboStats().cache.get("sex_enabled").toString());
             pstmt.setInt(2, gameClient.getHabbo().getHabboInfo().getId());
             pstmt.execute();
         } catch (SQLException e) {

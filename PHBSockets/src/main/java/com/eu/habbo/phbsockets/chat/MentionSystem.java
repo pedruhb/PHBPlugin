@@ -6,7 +6,7 @@ import com.eu.habbo.habbohotel.permissions.PermissionSetting;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.phbsockets.websockets.PHBWebSocket;
 import com.eu.habbo.phbsockets.websockets.outgoing.OutgoingWebMessage;
-import com.eu.habbo.phbsockets.websockets.outgoing.common.MencaoComposer;
+import com.eu.habbo.phbsockets.websockets.outgoing.common.MentionComposer;
 
 public class MentionSystem {
 
@@ -21,7 +21,7 @@ public class MentionSystem {
             Habbo habbo2 = Emulator.getGameEnvironment().getHabboManager().getHabbo(event.habbo.getHabboStats().cache.get("respondermencao").toString());
             if (habbo2 != null) {
 
-                PHBWebSocket.sendWSForUser(new MencaoComposer("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem, fromPlayer, roomid), habbo2);
+                PHBWebSocket.sendWSForUser(new MentionComposer("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem, fromPlayer, roomid), habbo2);
 
                 event.habbo.whisper(Emulator.getTexts().getValue("phbsockets.mention.replied").replace("%username%", habbo2.getHabboInfo().getUsername()));
                 event.setCancelled(true);
@@ -42,7 +42,7 @@ public class MentionSystem {
                 String mensagemCortada = mensagem.substring(1);
                 String[] mensagemsplitada = mensagemCortada.split(" ");
                 String para = mensagemsplitada[0];
-                OutgoingWebMessage enviar = new MencaoComposer(mensagem, fromPlayer, roomid);
+                OutgoingWebMessage enviar = new MentionComposer(mensagem, fromPlayer, roomid);
 
                 /// @everyone
                 if (event.habbo.getHabboInfo().getRank().getPermissions().get("acc_mention_everyone").setting == PermissionSetting.ALLOWED && para.equalsIgnoreCase("everyone")) {

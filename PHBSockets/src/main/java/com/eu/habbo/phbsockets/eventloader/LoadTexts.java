@@ -172,6 +172,13 @@ public class LoadTexts {
 
             Emulator.getTexts().register("commands.description.cmd_cataltd", ":cataltd - Update catalog and send new ltd alert.");
             Emulator.getTexts().register("commands.cmd_cataltd.keys", "cataltd");
+
+            Emulator.getTexts().register("commands.texts.cmd_kiss.kiss", "*Kissing %username%*");
+
+            Emulator.getTexts().register("commands.text.cmd_disablesex.enabled", "Sex enabled!");
+            Emulator.getTexts().register("commands.text.cmd_disablesex.disabled", "Sex disabled!");
+            Emulator.getTexts().register("commands.cmd_disablesex.keys", "disablesex;enablesex");
+            Emulator.getTexts().register("commands.description.cmd_disablesex", ":disablesex - Enable/disable sex command.");
         } catch (Exception ex) {
            LOGGER.info(ex.getMessage());
         }

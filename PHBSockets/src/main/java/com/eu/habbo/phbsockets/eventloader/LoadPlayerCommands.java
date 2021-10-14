@@ -2,6 +2,7 @@ package com.eu.habbo.phbsockets.eventloader;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.CommandHandler;
+import com.eu.habbo.phbplugin.commands.DisableSexCommand;
 import com.eu.habbo.phbsockets.Main;
 import com.eu.habbo.phbsockets.commands.*;
 import org.slf4j.Logger;
@@ -24,13 +25,14 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new CholaMaisCommand());
             CommandHandler.addCommand(new YoutubeCommand("cmd_youtube", Emulator.getTexts().getValue("commands.cmd_youtube.keys").split(";")));
             CommandHandler.addCommand(new AddVideoYoutubeTvCommand("cmd_addvideo_youtubetv", Emulator.getTexts().getValue("commands.cmd_addvideo_youtubetv.keys").split(";")));
-            CommandHandler.addCommand(new YoutubeTVPlaylistManagerCommand("cmd_manage_youtubetv", Emulator.getTexts().getValue("commands.cmd_gerenciartv.keys").split(";")));
+            CommandHandler.addCommand(new YoutubeTVPlaylistManagerCommand("cmd_manage_youtubetv", Emulator.getTexts().getValue("commands.cmd_manage_youtubetv.keys").split(";")));
             CommandHandler.addCommand(new RoomYoutubeMusicSocketCommand("cmd_youtubemusic", Emulator.getTexts().getValue("commands.cmd_youtubemusic.keys").split(";")));
             CommandHandler.addCommand(new RoomOpenIframePopUpCommand("cmd_roomiframe", Emulator.getTexts().getValue("commands.cmd_roomiframe.keys").split(";")));
             CommandHandler.addCommand(new HotelOpenIframePopUpCommand("cmd_hoteliframe", Emulator.getTexts().getValue("commands.cmd_hoteliframe.keys").split(";")));
             CommandHandler.addCommand(new DisableEventAlertCommand("cmd_disablealertevent", Emulator.getTexts().getValue("commands.cmd_disablealertevent.keys").split(";")));
+            CommandHandler.addCommand(new DisableSexCommand("cmd_disablesex", Emulator.getTexts().getValue("commands.cmd_disablesex.keys").split(";")));
         } catch (Exception ex) {
-            Emulator.getLogging().logErrorLine(ex);
+            LOGGER.error(ex.getMessage());
         }
     }
 }

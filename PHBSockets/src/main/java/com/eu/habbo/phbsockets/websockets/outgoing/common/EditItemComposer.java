@@ -9,9 +9,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class EditarItemComposer extends OutgoingWebMessage {
+public class EditItemComposer extends OutgoingWebMessage {
 
-    public EditarItemComposer(Integer id) {
+    public EditItemComposer(Integer id) {
         super("editar_item");
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
              PreparedStatement statement = connection.prepareStatement("SELECT * FROM items_base WHERE id = ?")) {

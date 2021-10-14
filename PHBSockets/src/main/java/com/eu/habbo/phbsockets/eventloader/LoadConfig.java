@@ -27,9 +27,10 @@ public class LoadConfig {
             Emulator.getConfig().register("phbsockets.pull.cooldown", "5");
             Emulator.getConfig().register("phbsockets.hug.cooldown", "5");
             Emulator.getConfig().register("phbsockets.sex.enable", "507");
+            Emulator.getConfig().register("phbsockets.kiss.cooldown", "5");
             Emulator.getConfig().register("phbsockets.hug.enable", "10");
         } catch (Exception ex) {
-            Emulator.getLogging().logErrorLine(ex);
+           LOGGER.error(ex.getMessage());
         }
     }
 }

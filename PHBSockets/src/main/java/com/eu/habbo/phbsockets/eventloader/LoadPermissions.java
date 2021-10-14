@@ -36,6 +36,9 @@ public class LoadPermissions {
         reloadPermissions = registerPermission("acc_mention_user", "'0', '1'", "1", reloadPermissions);
         reloadPermissions = registerPermission("cmd_youtubemusic", "'0', '1', '2'", "2", reloadPermissions);
         reloadPermissions = registerPermission("cmd_roomiframe", "'0', '1', '2'", "2", reloadPermissions);
+        reloadPermissions = registerPermission("acc_override_sex", "'0', '1'", "0", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_disablesex", "'0', '1', '2'", "2", reloadPermissions);
+
 
         if (reloadPermissions)
         {
