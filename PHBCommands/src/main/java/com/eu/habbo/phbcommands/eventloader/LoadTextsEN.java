@@ -5,7 +5,7 @@ import com.eu.habbo.phbcommands.Main;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class LoadTexts {
+public class LoadTextsEN {
     private static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
 
     public static void loadTexts() {
@@ -266,7 +266,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.cmd_hit.keys", "hit;bater");
 
         } catch (Exception ex) {
-            Emulator.getLogging().logErrorLine(ex);
+            LOGGER.error(ex.getMessage());
         }
     }
 }

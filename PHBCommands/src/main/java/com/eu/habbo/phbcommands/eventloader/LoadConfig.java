@@ -28,6 +28,7 @@ public class LoadConfig {
 
             Emulator.getConfig().register("phbplugin.cmd_tie.enable", "995");
 
+
         } catch (Exception ex) {
             Emulator.getLogging().logErrorLine(ex);
         }
